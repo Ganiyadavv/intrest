@@ -8,8 +8,10 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
+  ImageBackground,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { StatusBar } from 'expo-status-bar';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AuthStackParamList } from '../types/navigation';
 import { ErrorMessage } from '../components/ErrorMessage';
@@ -96,153 +98,162 @@ export const LoginScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
-      {/* Top navigation / Back to Public Dashboard (Fixed at the top) */}
-      <View style={styles.topNavRow}>
-        <TouchableOpacity
-          style={styles.backButton}
-          onPress={() => navigation.navigate('PublicHome')}
-          activeOpacity={0.7}
-        >
-          <Ionicons name="arrow-back" size={22} color="#1E293B" />
-        </TouchableOpacity>
-      </View>
+      <StatusBar style="light" />
 
-      <KeyboardAvoidingView
-        style={styles.keyboardView}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      <ImageBackground
+        source={require('../../assets/public-home-bg.jpg')}
+        style={styles.bgImage}
+        resizeMode="cover"
       >
-        <ScrollView
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
-          bounces={false}
+        {/* Top navigation / Back to Public Dashboard (Fixed at the top) */}
+        <View style={styles.topNavRow}>
+          <TouchableOpacity
+            style={styles.backButton}
+            onPress={() => navigation.navigate('PublicHome')}
+            activeOpacity={0.7}
+          >
+            <Ionicons name="arrow-back" size={20} color="#FFFFFF" />
+          </TouchableOpacity>
+        </View>
+
+        <KeyboardAvoidingView
+          style={styles.keyboardView}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
-          {/* BRAND HEADER: DhanaMitra (Rupee icon first, DhanaMitra name below) */}
-          <View style={styles.brandContainer}>
-            <View style={styles.logoCircle}>
-              <Text style={styles.rupeeSymbol}>₹</Text>
-              <View style={styles.leafIconContainer}>
-                <Ionicons name="leaf" size={13} color="#056B38" />
+          <ScrollView
+            contentContainerStyle={styles.scrollContent}
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            bounces={false}
+          >
+            {/* BRAND HEADER: DhanaMitra (Rupee icon first, DhanaMitra name below) */}
+            <View style={styles.brandContainer}>
+              <View style={styles.logoCircle}>
+                <Text style={styles.rupeeSymbol}>₹</Text>
+                <View style={styles.leafIconContainer}>
+                  <Ionicons name="leaf" size={12} color="#056B38" />
+                </View>
               </View>
-            </View>
-            <View style={styles.brandTextGroup}>
-              <Text style={styles.brandTitle}>DhanaMitra</Text>
-            </View>
-          </View>
-
-          {/* WELCOME BACK TITLE */}
-          <View style={styles.welcomeContainer}>
-            <View style={styles.welcomeTitleRow}>
-              <Text style={styles.welcomeTitle}>Welcome Back!</Text>
-              <Text style={styles.wavingEmoji}> 👋</Text>
-            </View>
-            <Text style={styles.welcomeSubtitle}>Sign in to continue</Text>
-          </View>
-
-          {/* ERROR MESSAGE IF ANY */}
-          {error ? <ErrorMessage message={error} /> : null}
-
-          {/* INPUT FORM */}
-          <View style={styles.formContainer}>
-            {/* Email Field (Replaced Phone Number with Email as requested) */}
-            <View style={styles.fieldGroup}>
-              <Text style={styles.inputLabel}>Email</Text>
-              <View
-                style={[
-                  styles.inputWrapper,
-                  isEmailFocused && styles.inputWrapperFocused,
-                ]}
-              >
-                <TextInput
-                  style={[styles.input, { outlineStyle: 'none' } as any]}
-                  placeholder="Enter your email"
-                  placeholderTextColor="#94A3B8"
-                  value={email}
-                  onChangeText={(text) => setEmail(text.toLowerCase())}
-                  keyboardType="email-address"
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  onFocus={() => setIsEmailFocused(true)}
-                  onBlur={() => setIsEmailFocused(false)}
-                />
+              <View style={styles.brandTextGroup}>
+                <Text style={styles.brandTitle}>DhanaMitra</Text>
               </View>
             </View>
 
-            {/* Password Field with "Forgot?" on top right */}
-            <View style={styles.fieldGroup}>
-              <View style={styles.passwordLabelRow}>
-                <Text style={styles.inputLabel}>Password</Text>
-                <TouchableOpacity
-                  onPress={() => navigation.navigate('ForgotPassword')}
-                  activeOpacity={0.7}
+            {/* WELCOME BACK TITLE */}
+            <View style={styles.welcomeContainer}>
+              <View style={styles.welcomeTitleRow}>
+                <Text style={styles.welcomeTitle}>Welcome Back!</Text>
+                <Text style={styles.wavingEmoji}> 👋</Text>
+              </View>
+              <Text style={styles.welcomeSubtitle}>Sign in to continue</Text>
+            </View>
+
+            {/* ERROR MESSAGE IF ANY */}
+            {error ? <ErrorMessage message={error} /> : null}
+
+            {/* INPUT FORM */}
+            <View style={styles.formContainer}>
+              {/* Email Field (Replaced Phone Number with Email as requested) */}
+              <View style={styles.fieldGroup}>
+                <Text style={styles.inputLabel}>Email</Text>
+                <View
+                  style={[
+                    styles.inputWrapper,
+                    isEmailFocused && styles.inputWrapperFocused,
+                  ]}
                 >
-                  <Text style={styles.forgotText}>Forgot?</Text>
-                </TouchableOpacity>
-              </View>
-              <View
-                style={[
-                  styles.inputWrapper,
-                  isPasswordFocused && styles.inputWrapperFocused,
-                ]}
-              >
-                <TextInput
-                  style={[styles.input, { outlineStyle: 'none' } as any]}
-                  placeholder="Enter your password"
-                  placeholderTextColor="#94A3B8"
-                  value={password}
-                  onChangeText={setPassword}
-                  secureTextEntry={!showPassword}
-                  onFocus={() => setIsPasswordFocused(true)}
-                  onBlur={() => setIsPasswordFocused(false)}
-                />
-                <TouchableOpacity
-                  style={styles.eyeBtn}
-                  onPress={() => setShowPassword(!showPassword)}
-                  activeOpacity={0.7}
-                >
-                  <Ionicons
-                    name={showPassword ? 'eye-outline' : 'eye-off-outline'}
-                    size={20}
-                    color="#94A3B8"
+                  <TextInput
+                    style={[styles.input, { outlineStyle: 'none' } as any]}
+                    placeholder="Enter your email"
+                    placeholderTextColor="#94A3B8"
+                    value={email}
+                    onChangeText={(text) => setEmail(text.toLowerCase())}
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    onFocus={() => setIsEmailFocused(true)}
+                    onBlur={() => setIsEmailFocused(false)}
                   />
+                </View>
+              </View>
+
+              {/* Password Field with "Forgot?" on top right */}
+              <View style={styles.fieldGroup}>
+                <View style={styles.passwordLabelRow}>
+                  <Text style={styles.inputLabel}>Password</Text>
+                  <TouchableOpacity
+                    onPress={() => navigation.navigate('ForgotPassword')}
+                    activeOpacity={0.7}
+                  >
+                    <Text style={styles.forgotText}>Forgot?</Text>
+                  </TouchableOpacity>
+                </View>
+                <View
+                  style={[
+                    styles.inputWrapper,
+                    isPasswordFocused && styles.inputWrapperFocused,
+                  ]}
+                >
+                  <TextInput
+                    style={[styles.input, { outlineStyle: 'none' } as any]}
+                    placeholder="Enter your password"
+                    placeholderTextColor="#94A3B8"
+                    value={password}
+                    onChangeText={setPassword}
+                    secureTextEntry={!showPassword}
+                    onFocus={() => setIsPasswordFocused(true)}
+                    onBlur={() => setIsPasswordFocused(false)}
+                  />
+                  <TouchableOpacity
+                    style={styles.eyeBtn}
+                    onPress={() => setShowPassword(!showPassword)}
+                    activeOpacity={0.7}
+                  >
+                    <Ionicons
+                      name={showPassword ? 'eye-outline' : 'eye-off-outline'}
+                      size={20}
+                      color="#94A3B8"
+                    />
+                  </TouchableOpacity>
+                </View>
+              </View>
+
+              {/* Primary Action Button: "Sign In" */}
+              <TouchableOpacity
+                style={[styles.signInBtn, loading && styles.signInBtnDisabled]}
+                onPress={handleLogin}
+                disabled={loading}
+                activeOpacity={0.85}
+              >
+                <Text style={styles.signInBtnText}>
+                  {loading
+                    ? takingLonger
+                      ? 'Connecting to Server...'
+                      : 'Signing In...'
+                    : 'Sign In'}
+                </Text>
+              </TouchableOpacity>
+
+              {takingLonger && (
+                <Text style={styles.takingLongerHint}>
+                  Waking up cloud server, please wait a moment...
+                </Text>
+              )}
+
+              {/* Footer: "Don't have an account? Sign Up" */}
+              <View style={styles.footerRow}>
+                <Text style={styles.footerText}>Don't have an account? </Text>
+                <TouchableOpacity
+                  onPress={() => navigation.navigate('Register')}
+                  activeOpacity={0.7}
+                >
+                  <Text style={styles.signUpText}>Sign Up</Text>
                 </TouchableOpacity>
               </View>
             </View>
-
-            {/* Primary Action Button: "Sign In" */}
-            <TouchableOpacity
-              style={[styles.signInBtn, loading && styles.signInBtnDisabled]}
-              onPress={handleLogin}
-              disabled={loading}
-              activeOpacity={0.85}
-            >
-              <Text style={styles.signInBtnText}>
-                {loading
-                  ? takingLonger
-                    ? 'Connecting to Server...'
-                    : 'Signing In...'
-                  : 'Sign In'}
-              </Text>
-            </TouchableOpacity>
-
-            {takingLonger && (
-              <Text style={styles.takingLongerHint}>
-                Waking up cloud server, please wait a moment...
-              </Text>
-            )}
-
-            {/* Footer: "Don't have an account? Sign Up" */}
-            <View style={styles.footerRow}>
-              <Text style={styles.footerText}>Don't have an account? </Text>
-              <TouchableOpacity
-                onPress={() => navigation.navigate('Register')}
-                activeOpacity={0.7}
-              >
-                <Text style={styles.signUpText}>Sign Up</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
+          </ScrollView>
+        </KeyboardAvoidingView>
+      </ImageBackground>
     </SafeAreaView>
   );
 };
@@ -250,7 +261,12 @@ export const LoginScreen: React.FC<Props> = ({ navigation, route }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#0F6037',
+  },
+  bgImage: {
+    flex: 1,
+    width: '100%',
+    height: '100%',
   },
   keyboardView: {
     flex: 1,
@@ -259,8 +275,8 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: 'center',
     paddingHorizontal: 24,
-    paddingTop: 12,
-    paddingBottom: 36,
+    paddingTop: 8,
+    paddingBottom: 32,
     maxWidth: 420,
     width: '100%',
     alignSelf: 'center',
@@ -269,17 +285,19 @@ const styles = StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     justifyContent: 'flex-start',
-    paddingHorizontal: 24,
-    paddingTop: 24,
-    paddingBottom: 8,
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    paddingBottom: 6,
     maxWidth: 420,
     alignSelf: 'center',
   },
   backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: '#F1F5F9',
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.25)',
+    backgroundColor: 'rgba(255, 255, 255, 0.16)',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -287,19 +305,19 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 24,
-    marginTop: 4,
+    marginBottom: 16,
+    marginTop: 2,
   },
   logoCircle: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
+    width: 58,
+    height: 58,
+    borderRadius: 29,
     borderWidth: 2,
     borderColor: '#056B38',
-    backgroundColor: '#F4FAF6',
+    backgroundColor: '#DFF0E0',
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 10,
+    marginBottom: 8,
     position: 'relative',
     ...Platform.select({
       ios: {
@@ -317,20 +335,20 @@ const styles = StyleSheet.create({
     }),
   },
   rupeeSymbol: {
-    fontSize: 32,
+    fontSize: 28,
     fontWeight: '800',
     color: '#056B38',
   },
   leafIconContainer: {
     position: 'absolute',
-    bottom: 5,
-    right: 5,
+    bottom: 4,
+    right: 4,
   },
   brandTextGroup: {
     alignItems: 'center',
   },
   brandTitle: {
-    fontSize: 26,
+    fontSize: 24,
     fontWeight: '800',
     color: '#0F472B',
     letterSpacing: 0.3,
@@ -344,25 +362,25 @@ const styles = StyleSheet.create({
   },
   welcomeContainer: {
     alignItems: 'center',
-    marginBottom: 28,
+    marginBottom: 22,
   },
   welcomeTitleRow: {
     flexDirection: 'row',
     alignItems: 'center',
   },
   welcomeTitle: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: '800',
     color: '#1E293B',
     letterSpacing: 0.2,
   },
   wavingEmoji: {
-    fontSize: 24,
+    fontSize: 22,
   },
   welcomeSubtitle: {
-    fontSize: 14,
+    fontSize: 13.5,
     color: '#64748B',
-    marginTop: 6,
+    marginTop: 4,
     fontWeight: '500',
   },
   formContainer: {

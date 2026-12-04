@@ -6,6 +6,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Image,
+  ImageBackground,
   Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -33,236 +34,212 @@ export const PublicHomeScreen: React.FC<Props> = ({ navigation }) => {
     <SafeAreaView style={styles.safeContainer} edges={['top', 'left', 'right']}>
       <StatusBar style="light" />
 
-      {/* 1. TOP APP BAR */}
-      <View style={styles.topAppBar}>
-        {/* Brand Logo & Title */}
-        <View style={styles.brandRow}>
-          <View style={styles.brandLogoCircle}>
-            <Text style={styles.brandRupeeText}>₹</Text>
-            <Ionicons name="leaf" size={11} color="#16A34A" style={styles.brandLeafIcon} />
-          </View>
-          <View style={styles.brandTextCol}>
-            <Text style={styles.brandTitleText}>DhanaMitra</Text>
-          </View>
-        </View>
-
-        {/* Right Actions: Language Selector + Profile Login Icon */}
-        <View style={styles.headerActions}>
-          <TouchableOpacity
-            style={styles.languagePill}
-            onPress={() => setLanguage(language === 'en' ? 'te' : 'en')}
-            activeOpacity={0.7}
-          >
-            <Ionicons name="globe-outline" size={14} color="#FFFFFF" style={{ marginRight: 4 }} />
-            <Text style={styles.languagePillText}>
-              {language === 'en' ? 'English' : 'తెలుగు'}
-            </Text>
-            <Ionicons name="chevron-down" size={12} color="#FFFFFF" style={{ marginLeft: 3 }} />
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.profileCircleBtn}
-            onPress={() => navigation.navigate('Login')}
-            activeOpacity={0.7}
-          >
-            <Ionicons name="person" size={18} color="#FFFFFF" />
-          </TouchableOpacity>
-        </View>
-      </View>
-
-      {/* 2. MAIN SCROLLABLE CONTENT */}
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
+      <ImageBackground
+        source={require('../../assets/public-home-bg.jpg')}
+        style={styles.bgImage}
+        resizeMode="cover"
       >
-        {/* HERO BANNER CARD */}
-        <View style={styles.heroCard}>
-          <Image
-            source={require('../../assets/hero-money-bag.png')}
-            style={styles.heroImage}
-            resizeMode="contain"
-          />
-
-          <View style={styles.heroTextCol}>
-            <Text style={styles.heroTitle}>
-              {language === 'en' ? (
-                <>
-                  Smart Interest{' '}
-                  <Text style={styles.heroTitleHighlight}>Management</Text>
-                </>
-              ) : (
-                t('dashboard.smartInterest')
-              )}
-            </Text>
-            <Text style={styles.heroSubtitle}>
-              {t('dashboard.trackLoans')}
-            </Text>
-          </View>
-        </View>
-
-        {/* 3. QUICK TOOLS CARD (4-IN-A-ROW HORIZONTAL) */}
-        <View style={styles.toolsCard}>
-          <View style={styles.toolsRow}>
-            {/* Tool 1: Simple Interest */}
-            <TouchableOpacity
-              style={styles.toolItem}
-              onPress={() => navigation.navigate('InterestCalculator')}
-              activeOpacity={0.7}
-            >
-              <View style={[styles.toolIconBox, { backgroundColor: '#FFF7ED' }]}>
-                <Ionicons name="sunny" size={34} color="#F97316" />
-              </View>
-              <Text style={styles.toolLabel} numberOfLines={2}>
-                {t('tools.simpleInterest')}
-              </Text>
-            </TouchableOpacity>
-
-            {/* Tool 2: Compound Interest */}
-            <TouchableOpacity
-              style={styles.toolItem}
-              onPress={() => navigation.navigate('CompoundInterest')}
-              activeOpacity={0.7}
-            >
-              <View style={[styles.toolIconBox, { backgroundColor: '#ECFDF5' }]}>
-                <Ionicons name="trending-up" size={34} color="#10B981" />
-              </View>
-              <Text style={styles.toolLabel} numberOfLines={2}>
-                {t('tools.compoundInterest')}
-              </Text>
-            </TouchableOpacity>
-
-            {/* Tool 3: EMI Calculator */}
-            <TouchableOpacity
-              style={styles.toolItem}
-              onPress={() => navigation.navigate('EMICalculator')}
-              activeOpacity={0.7}
-            >
-              <View style={[styles.toolIconBox, { backgroundColor: '#EEF2FF' }]}>
-                <Ionicons name="calculator" size={34} color="#2563EB" />
-              </View>
-              <Text style={styles.toolLabel} numberOfLines={2}>
-                {t('tools.emiCalculator')}
-              </Text>
-            </TouchableOpacity>
-
-            {/* Tool 4: Rate Calculator */}
-            <TouchableOpacity
-              style={styles.toolItem}
-              onPress={() => navigation.navigate('RateCalculator')}
-              activeOpacity={0.7}
-            >
-              <View style={[styles.toolIconBox, { backgroundColor: '#F5F3FF' }]}>
-                <Ionicons name="pie-chart" size={32} color="#7C3AED" />
-              </View>
-              <Text style={styles.toolLabel} numberOfLines={2}>
-                {t('tools.rateCalculator')}
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        {/* 4. WANT TO MANAGE YOUR RECORDS CARD */}
-        <View style={styles.manageCard}>
-          {/* Floating Top Lock Badge */}
-          <View style={styles.floatingLockBadge}>
-            <Ionicons name="lock-closed" size={25} color="#FFFFFF" />
+        {/* 1. TOP APP BAR */}
+        <View style={styles.topAppBar}>
+          {/* Brand Logo & Title */}
+          <View style={styles.brandRow}>
+            <View style={styles.brandLogoCircle}>
+              <Text style={styles.brandRupeeText}>₹</Text>
+              <Ionicons name="leaf" size={11} color="#16A34A" style={styles.brandLeafIcon} />
+            </View>
+            <View style={styles.brandTextCol}>
+              <Text style={styles.brandTitleText}>DhanaMitra</Text>
+            </View>
           </View>
 
-          {/* Card Title & Subtitle */}
-          <Text style={styles.manageTitle}>{t('home.wantToManage')}</Text>
-          <Text style={styles.manageSubtitle}>{t('home.wantToManageSubtitle')}</Text>
-
-          {/* Mini Cards Row (Side by Side) */}
-          <View style={styles.miniCardsRow}>
-            {/* Lender Records */}
+          {/* Right Actions: Language Selector + Profile Login Icon */}
+          <View style={styles.headerActions}>
             <TouchableOpacity
-              style={styles.miniCardLender}
+              style={styles.languagePill}
+              onPress={() => setLanguage(language === 'en' ? 'te' : 'en')}
+              activeOpacity={0.7}
+            >
+              <Ionicons name="globe-outline" size={14} color="#FFFFFF" style={{ marginRight: 4 }} />
+              <Text style={styles.languagePillText}>
+                {language === 'en' ? 'English' : 'తెలుగు'}
+              </Text>
+              <Ionicons name="chevron-down" size={12} color="#FFFFFF" style={{ marginLeft: 3 }} />
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.profileCircleBtn}
               onPress={() => navigation.navigate('Login')}
               activeOpacity={0.7}
             >
-              <View style={styles.miniIconCircleBlue}>
-                <Ionicons name="person" size={19} color="#FFFFFF" />
-              </View>
-              <Text style={styles.miniCardText} numberOfLines={2}>
-                {t('home.lenderRecords')}
-              </Text>
-              <Ionicons name="chevron-forward" size={15} color="#94A3B8" style={{ marginLeft: 'auto' }} />
+              <Ionicons name="person" size={18} color="#FFFFFF" />
             </TouchableOpacity>
+          </View>
+        </View>
 
-            {/* Borrower Records */}
+        {/* 2. MAIN SCROLLABLE CONTENT */}
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+        >
+          {/* HERO BANNER */}
+          <View style={styles.heroCard}>
+            <Image
+              source={require('../../assets/hero-money-bag-nobg.png')}
+              style={styles.heroImage}
+              resizeMode="contain"
+            />
+
+            <View style={styles.heroTextCol}>
+              <Text style={styles.heroTitle}>
+                {language === 'en' ? (
+                  <>
+                    {'Smart Interest\n'}
+                    <Text style={styles.heroTitleHighlight}>Management</Text>
+                  </>
+                ) : (
+                  t('dashboard.smartInterest')
+                )}
+              </Text>
+              <Text style={styles.heroSubtitle}>
+                {t('dashboard.trackLoans')}
+              </Text>
+            </View>
+          </View>
+
+          {/* 3. QUICK TOOLS CARD (2x2 GRID) */}
+          <View style={styles.toolsCard}>
+            <View style={styles.toolsGrid}>
+              {/* Row 1 */}
+              <View style={styles.toolsGridRow}>
+                {/* Tool 1: Simple Interest */}
+                <TouchableOpacity
+                  style={[styles.toolPillCard, styles.toolPillOrange]}
+                  onPress={() => navigation.navigate('InterestCalculator')}
+                  activeOpacity={0.75}
+                >
+                  <View style={[styles.toolIconSquare, { backgroundColor: '#F97316' }]}>
+                    <Ionicons name="sunny" size={19} color="#FFFFFF" />
+                  </View>
+                  <Text style={styles.toolPillLabel} numberOfLines={2}>
+                    {t('tools.simpleInterest').replace(/\n/g, ' ')}
+                  </Text>
+                  <Ionicons name="chevron-forward" size={14} color="#64748B" />
+                </TouchableOpacity>
+
+                {/* Tool 2: Compound Interest */}
+                <TouchableOpacity
+                  style={[styles.toolPillCard, styles.toolPillGreen]}
+                  onPress={() => navigation.navigate('CompoundInterest')}
+                  activeOpacity={0.75}
+                >
+                  <View style={[styles.toolIconSquare, { backgroundColor: '#16A34A' }]}>
+                    <Ionicons name="trending-up" size={20} color="#FFFFFF" />
+                  </View>
+                  <Text style={styles.toolPillLabel} numberOfLines={2}>
+                    {t('tools.compoundInterest')}
+                  </Text>
+                  <Ionicons name="chevron-forward" size={14} color="#64748B" />
+                </TouchableOpacity>
+              </View>
+
+              {/* Row 2 */}
+              <View style={styles.toolsGridRow}>
+                {/* Tool 3: EMI Calculator */}
+                <TouchableOpacity
+                  style={[styles.toolPillCard, styles.toolPillBlue]}
+                  onPress={() => navigation.navigate('EMICalculator')}
+                  activeOpacity={0.75}
+                >
+                  <View style={[styles.toolIconSquare, { backgroundColor: '#2563EB' }]}>
+                    <Ionicons name="calculator" size={20} color="#FFFFFF" />
+                  </View>
+                  <Text style={styles.toolPillLabel} numberOfLines={2}>
+                    {t('tools.emiCalculator')}
+                  </Text>
+                  <Ionicons name="chevron-forward" size={14} color="#64748B" />
+                </TouchableOpacity>
+
+                {/* Tool 4: Rate Calculator */}
+                <TouchableOpacity
+                  style={[styles.toolPillCard, styles.toolPillPurple]}
+                  onPress={() => navigation.navigate('RateCalculator')}
+                  activeOpacity={0.75}
+                >
+                  <View style={[styles.toolIconSquare, { backgroundColor: '#7C3AED' }]}>
+                    <Ionicons name="pie-chart" size={20} color="#FFFFFF" />
+                  </View>
+                  <Text style={styles.toolPillLabel} numberOfLines={2}>
+                    {t('tools.rateCalculator')}
+                  </Text>
+                  <Ionicons name="chevron-forward" size={14} color="#64748B" />
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+
+          {/* 4. WANT TO MANAGE YOUR RECORDS CARD */}
+          <View style={styles.manageCard}>
+            {/* Floating Top Lock Badge */}
+            <View style={styles.floatingLockBadge}>
+              <Ionicons name="lock-closed" size={24} color="#FFFFFF" />
+            </View>
+
+            {/* Card Title & Subtitle */}
+            <Text style={styles.manageTitle}>{t('home.wantToManage')}</Text>
+            <Text style={styles.manageSubtitle}>{t('home.wantToManageSubtitle')}</Text>
+
+            {/* Mini Cards Row (Side by Side) */}
+            <View style={styles.miniCardsRow}>
+              {/* Lender Records */}
+              <TouchableOpacity
+                style={styles.miniCardLender}
+                onPress={() => navigation.navigate('Login')}
+                activeOpacity={0.7}
+              >
+                <View style={styles.miniIconCircleBlue}>
+                  <Ionicons name="person" size={19} color="#FFFFFF" />
+                </View>
+                <Text style={styles.miniCardText} numberOfLines={2}>
+                  {t('home.lenderRecords')}
+                </Text>
+                <Ionicons name="chevron-forward" size={15} color="#94A3B8" style={{ marginLeft: 'auto' }} />
+              </TouchableOpacity>
+
+              {/* Borrower Records */}
+              <TouchableOpacity
+                style={styles.miniCardBorrower}
+                onPress={() => navigation.navigate('Login')}
+                activeOpacity={0.7}
+              >
+                <View style={styles.miniIconCircleGreen}>
+                  <Ionicons name="people" size={19} color="#FFFFFF" />
+                </View>
+                <Text style={styles.miniCardText} numberOfLines={2}>
+                  {t('home.borrowerRecords')}
+                </Text>
+                <Ionicons name="chevron-forward" size={15} color="#94A3B8" style={{ marginLeft: 'auto' }} />
+              </TouchableOpacity>
+            </View>
+
+            {/* Primary Action Button */}
             <TouchableOpacity
-              style={styles.miniCardBorrower}
+              style={styles.signInButton}
               onPress={() => navigation.navigate('Login')}
-              activeOpacity={0.7}
+              activeOpacity={0.85}
             >
-              <View style={styles.miniIconCircleGreen}>
-                <Ionicons name="people" size={19} color="#FFFFFF" />
-              </View>
-              <Text style={styles.miniCardText} numberOfLines={2}>
-                {t('home.borrowerRecords')}
-              </Text>
-              <Ionicons name="chevron-forward" size={15} color="#94A3B8" style={{ marginLeft: 'auto' }} />
+              <Ionicons name="log-in-outline" size={22} color="#FFFFFF" style={{ marginRight: 8 }} />
+              <Text style={styles.signInButtonText}>{t('home.signInOrCreate')}</Text>
             </TouchableOpacity>
           </View>
 
-          {/* Primary Action Button */}
-          <TouchableOpacity
-            style={styles.signInButton}
-            onPress={() => navigation.navigate('Login')}
-            activeOpacity={0.85}
-          >
-            <Ionicons name="log-in-outline" size={22} color="#FFFFFF" style={{ marginRight: 8 }} />
-            <Text style={styles.signInButtonText}>{t('home.signInOrCreate')}</Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* 5. WHY DHANAMITRA / TRUST & FEATURE HIGHLIGHTS */}
-        <View style={styles.featuresCard}>
-          {/* Feature 1: 100% Secure & Private */}
-          <View style={styles.featureItem}>
-            <View style={[styles.featureIconBadge, { backgroundColor: 'rgba(16, 185, 129, 0.16)' }]}>
-              <Ionicons name="shield-checkmark" size={20} color="#10B981" />
-            </View>
-            <View style={styles.featureTextCol}>
-              <Text style={styles.featureTitle}>{t('home.featureSecure')}</Text>
-              <Text style={styles.featureDesc}>{t('home.featureSecureDesc')}</Text>
-            </View>
+          {/* 5. SUBTLE FOOTER TRUST BADGE */}
+          <View style={styles.footerNote}>
+            <Ionicons name="shield-checkmark-outline" size={14} color="#056B38" />
+            <Text style={styles.footerText}>{t('home.trustedPlatform')}</Text>
           </View>
-
-          <View style={styles.featureDivider} />
-
-          {/* Feature 2: Instant Calculations */}
-          <View style={styles.featureItem}>
-            <View style={[styles.featureIconBadge, { backgroundColor: 'rgba(245, 158, 11, 0.16)' }]}>
-              <Ionicons name="flash" size={20} color="#F59E0B" />
-            </View>
-            <View style={styles.featureTextCol}>
-              <Text style={styles.featureTitle}>{t('home.featureCalculators')}</Text>
-              <Text style={styles.featureDesc}>{t('home.featureCalculatorsDesc')}</Text>
-            </View>
-          </View>
-
-          <View style={styles.featureDivider} />
-
-          {/* Feature 3: Sync Across Devices */}
-          <View style={styles.featureItem}>
-            <View style={[styles.featureIconBadge, { backgroundColor: 'rgba(59, 130, 246, 0.16)' }]}>
-              <Ionicons name="cloud-done" size={20} color="#3B82F6" />
-            </View>
-            <View style={styles.featureTextCol}>
-              <Text style={styles.featureTitle}>{t('home.featureSync')}</Text>
-              <Text style={styles.featureDesc}>{t('home.featureSyncDesc')}</Text>
-            </View>
-          </View>
-        </View>
-
-        {/* 6. SUBTLE FOOTER TRUST BADGE */}
-        <View style={styles.footerNote}>
-          <Ionicons name="shield-checkmark-outline" size={14} color="rgba(255, 255, 255, 0.65)" />
-          <Text style={styles.footerText}>{t('home.trustedPlatform')}</Text>
-        </View>
-      </ScrollView>
+        </ScrollView>
+      </ImageBackground>
     </SafeAreaView>
   );
 };
@@ -270,16 +247,21 @@ export const PublicHomeScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   safeContainer: {
     flex: 1,
-    backgroundColor: '#044E28',
+    backgroundColor: '#0F6037',
+  },
+  bgImage: {
+    flex: 1,
+    width: '100%',
+    height: '100%',
   },
   topAppBar: {
     paddingHorizontal: 16,
-    paddingTop: 10,
-    paddingBottom: 14,
+    paddingTop: 12,
+    paddingBottom: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#044E28',
+    backgroundColor: 'transparent',
   },
   brandRow: {
     flexDirection: 'row',
@@ -366,80 +348,60 @@ const styles = StyleSheet.create({
   },
   scrollView: {
     flex: 1,
-    backgroundColor: '#044E28',
-    ...Platform.select({
-      web: {
-        backgroundImage: 'radial-gradient(circle at 85% 15%, #086638 0%, #044E28 50%, #02361A 100%)',
-      },
-    }),
+    backgroundColor: 'transparent',
   },
   scrollContent: {
     paddingHorizontal: 16,
-    paddingTop: 14,
+    paddingTop: 12,
     paddingBottom: 28,
   },
   heroCard: {
-    backgroundColor: 'rgba(2, 60, 32, 0.72)',
-    borderRadius: 20,
-    padding: 14,
+    backgroundColor: 'transparent',
+    paddingVertical: 10,
+    paddingHorizontal: 6,
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: 4,
-    marginBottom: 16,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.16)',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.15,
-        shadowRadius: 8,
-      },
-      android: {
-        elevation: 3,
-      },
-      web: {
-        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.12)',
-      },
-    }),
+    marginBottom: 14,
   },
   heroImage: {
-    width: 86,
-    height: 82,
-    borderRadius: 12,
+    width: 112,
+    height: 104,
+    marginLeft: -4,
   },
   heroTextCol: {
     flex: 1,
-    paddingLeft: 12,
+    paddingLeft: 6,
   },
   heroTitle: {
-    color: '#FFFFFF',
-    fontSize: 17,
+    color: '#0F172A',
+    fontSize: 18.5,
     fontWeight: '800',
-    lineHeight: 22,
+    lineHeight: 23,
+    textAlign: 'left',
   },
   heroTitleHighlight: {
-    color: '#FBBF24',
+    color: '#C48414',
   },
   heroSubtitle: {
-    color: 'rgba(255, 255, 255, 0.82)',
-    fontSize: 11.5,
-    lineHeight: 16,
-    marginTop: 5,
+    color: '#334155',
+    fontSize: 12.2,
+    lineHeight: 17,
+    marginTop: 6,
+    textAlign: 'left',
   },
   toolsCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 24,
-    paddingVertical: 24,
-    paddingHorizontal: 6,
-    marginBottom: 16,
+    padding: 15,
+    marginBottom: 18,
     borderWidth: 1,
     borderColor: '#E2E8F0',
     ...Platform.select({
       ios: {
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.08,
+        shadowOpacity: 0.06,
         shadowRadius: 8,
       },
       android: {
@@ -450,38 +412,62 @@ const styles = StyleSheet.create({
       },
     }),
   },
-  toolsRow: {
+  toolsGrid: {
+    gap: 11,
+  },
+  toolsGridRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    gap: 11,
   },
-  toolItem: {
+  toolPillCard: {
     flex: 1,
+    flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 2,
+    borderRadius: 14,
+    paddingVertical: 13,
+    paddingHorizontal: 9,
+    borderWidth: 1,
   },
-  toolIconBox: {
-    width: 66,
-    height: 66,
-    borderRadius: 18,
+  toolPillOrange: {
+    backgroundColor: '#FFF7ED',
+    borderColor: '#FFEDD5',
+  },
+  toolPillGreen: {
+    backgroundColor: '#ECFDF5',
+    borderColor: '#D1FAE5',
+  },
+  toolPillBlue: {
+    backgroundColor: '#EFF6FF',
+    borderColor: '#DBEAFE',
+  },
+  toolPillPurple: {
+    backgroundColor: '#F5F3FF',
+    borderColor: '#EDE9FE',
+  },
+  toolIconSquare: {
+    width: 36,
+    height: 36,
+    borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 10,
+    marginRight: 7,
   },
-  toolLabel: {
-    fontSize: 13,
+  toolPillLabel: {
+    flex: 1,
+    fontSize: 11.8,
     fontWeight: '700',
     color: '#1E293B',
-    textAlign: 'center',
-    lineHeight: 17,
+    lineHeight: 15.5,
+    marginRight: 2,
   },
   manageCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 26,
-    padding: 22,
-    paddingTop: 36,
-    marginTop: 28,
-    marginBottom: 16,
+    padding: 20,
+    paddingTop: 40,
+    paddingBottom: 24,
+    marginTop: 32,
+    marginBottom: 20,
     position: 'relative',
     borderWidth: 1,
     borderColor: '#E2E8F0',
@@ -623,73 +609,23 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     letterSpacing: 0.3,
   },
-  featuresCard: {
-    backgroundColor: 'rgba(2, 60, 32, 0.72)',
-    borderRadius: 22,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    marginBottom: 16,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.14)',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.15,
-        shadowRadius: 8,
-      },
-      android: {
-        elevation: 3,
-      },
-      web: {
-        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.12)',
-      },
-    }),
-  },
-  featureItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 8,
-  },
-  featureIconBadge: {
-    width: 38,
-    height: 38,
-    borderRadius: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 12,
-  },
-  featureTextCol: {
-    flex: 1,
-  },
-  featureTitle: {
-    color: '#FFFFFF',
-    fontSize: 13.5,
-    fontWeight: '700',
-    letterSpacing: 0.2,
-  },
-  featureDesc: {
-    color: 'rgba(255, 255, 255, 0.75)',
-    fontSize: 11.5,
-    lineHeight: 16,
-    marginTop: 2,
-  },
-  featureDivider: {
-    height: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    marginVertical: 4,
-  },
   footerNote: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    alignSelf: 'center',
     gap: 6,
-    paddingBottom: 20,
-    opacity: 0.85,
+    backgroundColor: 'rgba(255, 255, 255, 0.92)',
+    paddingHorizontal: 14,
+    paddingVertical: 7,
+    borderRadius: 20,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
   },
   footerText: {
-    color: 'rgba(255, 255, 255, 0.65)',
+    color: '#056B38',
     fontSize: 12,
-    fontWeight: '500',
+    fontWeight: '600',
   },
 });

@@ -8,8 +8,10 @@ import {
   Platform,
   TouchableOpacity,
   TextInput,
+  ImageBackground,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { StatusBar } from 'expo-status-bar';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Ionicons } from '@expo/vector-icons';
 import { ErrorMessage } from '../components/ErrorMessage';
@@ -265,42 +267,48 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
 
   return (
     <SafeAreaView style={styles.safeContainer} edges={['top', 'left', 'right']}>
-      {/* 1. TOP APP BAR (DhanaMitra Dark Green Header matching Pic 1) */}
-      <View style={styles.topAppBar}>
-        <TouchableOpacity
-          onPress={() => navigation.goBack()}
-          style={styles.headerIconBtn}
-          activeOpacity={0.7}
-        >
-          <Ionicons name="arrow-back" size={22} color="#FFFFFF" />
-        </TouchableOpacity>
+      <StatusBar style="dark" />
+      <ImageBackground
+        source={require('../../assets/calculator-bg.jpg')}
+        style={styles.bgImage}
+        resizeMode="cover"
+      >
+        {/* 1. TOP APP BAR */}
+        <View style={styles.topAppBar}>
+          <TouchableOpacity
+            onPress={() => navigation.goBack()}
+            style={styles.headerIconBtn}
+            activeOpacity={0.7}
+          >
+            <Ionicons name="arrow-back" size={21} color="#064E29" />
+          </TouchableOpacity>
 
-        {/* Brand Center */}
-        <View style={styles.brandCenter}>
-          <View style={styles.brandLogoCircle}>
-            <Text style={styles.brandRupeeText}>₹</Text>
-            <Ionicons name="leaf" size={10} color="#4ADE80" style={styles.brandLeafIcon} />
+          {/* Brand Center */}
+          <View style={styles.brandCenter}>
+            <View style={styles.brandLogoCircle}>
+              <Text style={styles.brandRupeeText}>₹</Text>
+              <Ionicons name="leaf" size={10} color="#16A34A" style={styles.brandLeafIcon} />
+            </View>
+            <View style={styles.brandTextCol}>
+              <Text style={styles.brandTitleText}>DhanaMitra</Text>
+            </View>
           </View>
-          <View style={styles.brandTextCol}>
-            <Text style={styles.brandTitleText}>DhanaMitra</Text>
-          </View>
+
+          <TouchableOpacity onPress={handleReset} style={styles.headerIconBtn} activeOpacity={0.7}>
+            <Ionicons name="reload" size={18} color="#064E29" />
+          </TouchableOpacity>
         </View>
 
-        <TouchableOpacity onPress={handleReset} style={styles.headerIconBtn} activeOpacity={0.7}>
-          <Ionicons name="reload" size={18} color="#FFFFFF" />
-        </TouchableOpacity>
-      </View>
-
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
-        <ScrollView
-          style={styles.scrollView}
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
-          bounces={false}
+        <KeyboardAvoidingView
+          style={{ flex: 1 }}
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
+          <ScrollView
+            style={styles.scrollView}
+            contentContainerStyle={styles.scrollContent}
+            showsVerticalScrollIndicator={false}
+            bounces={false}
+          >
           {/* 2. TITLE SECTION WITH GRAPHIC ILLUSTRATION (Matching Pic 1) */}
           <View style={styles.titleSection}>
             <View style={styles.titleLeftCol}>
@@ -611,8 +619,8 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                   <Ionicons name="time-outline" size={14} color="#056B38" />
                   <Text style={styles.durationPreviewText}>
                     {(parseInt(years, 10) || 0) === 0 &&
-                    (parseInt(months, 10) || 0) === 0 &&
-                    (parseInt(days, 10) || 0) === 0
+                      (parseInt(months, 10) || 0) === 0 &&
+                      (parseInt(days, 10) || 0) === 0
                       ? 'Duration: 0 Years, 0 Months, 0 Days'
                       : `Duration: ${years || 0} Yrs, ${months || 0} Mos, ${days || 0} Days`}
                   </Text>
@@ -893,8 +901,9 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
               <Text style={styles.formulaMath}>SI = (P × R × T) / 100</Text>
             </Text>
           </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
+          </ScrollView>
+        </KeyboardAvoidingView>
+      </ImageBackground>
     </SafeAreaView>
   );
 };
@@ -902,27 +911,30 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
 const styles = StyleSheet.create({
   safeContainer: {
     flex: 1,
-    backgroundColor: '#056B38',
+    backgroundColor: '#DCEADC',
+  },
+  bgImage: {
+    flex: 1,
+    width: '100%',
+    height: '100%',
   },
   topAppBar: {
-    backgroundColor: '#056B38',
+    backgroundColor: 'transparent',
     paddingHorizontal: 16,
     paddingVertical: 12,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(255, 255, 255, 0.08)',
   },
   headerIconBtn: {
     width: 38,
     height: 38,
     borderRadius: 19,
-    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.15)',
+    borderColor: '#D6E4D6',
   },
   brandCenter: {
     flexDirection: 'row',
@@ -933,15 +945,29 @@ const styles = StyleSheet.create({
     height: 34,
     borderRadius: 17,
     borderWidth: 1.5,
-    borderColor: '#4ADE80',
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: '#CBE0CB',
+    backgroundColor: '#FFFFFF',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 8,
     position: 'relative',
+    ...Platform.select({
+      ios: {
+        shadowColor: '#044E28',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.1,
+        shadowRadius: 3,
+      },
+      android: {
+        elevation: 2,
+      },
+      web: {
+        boxShadow: '0 2px 6px rgba(4, 78, 40, 0.1)',
+      },
+    }),
   },
   brandRupeeText: {
-    color: '#FFFFFF',
+    color: '#064E29',
     fontSize: 17,
     fontWeight: '800',
   },
@@ -954,20 +980,20 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   brandTitleText: {
-    color: '#FFFFFF',
-    fontSize: 17,
+    color: '#064E29',
+    fontSize: 18,
     fontWeight: '800',
     letterSpacing: 0.3,
   },
   brandSubtitleText: {
-    color: '#4ADE80',
+    color: '#059669',
     fontSize: 11,
     fontWeight: '700',
     marginTop: -2,
   },
   scrollView: {
     flex: 1,
-    backgroundColor: '#F8FAF8',
+    backgroundColor: 'transparent',
   },
   scrollContent: {
     paddingBottom: 36,
@@ -1176,12 +1202,12 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   formCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255, 255, 255, 0.94)',
     borderRadius: 20,
     padding: 20,
     marginHorizontal: 16,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#DCE8DC',
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -1627,9 +1653,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#F0FDF4',
+    backgroundColor: 'rgba(240, 253, 244, 0.92)',
     borderWidth: 1,
-    borderColor: '#DCFCE7',
+    borderColor: '#BBF7D0',
     borderRadius: 14,
     paddingVertical: 12,
     paddingHorizontal: 16,

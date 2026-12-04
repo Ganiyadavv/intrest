@@ -8,8 +8,10 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
+  ImageBackground,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { StatusBar } from 'expo-status-bar';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AuthStackParamList } from '../types/navigation';
 import { ErrorMessage } from '../components/ErrorMessage';
@@ -112,199 +114,208 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
-      {/* Top Back Navigation Button (Fixed at the top) */}
-      <View style={styles.topNavRow}>
-        <TouchableOpacity
-          style={styles.backButton}
-          onPress={() => navigation.navigate('Login')}
-          activeOpacity={0.7}
-        >
-          <Ionicons name="arrow-back" size={22} color="#1E293B" />
-        </TouchableOpacity>
-      </View>
+      <StatusBar style="light" />
 
-      <KeyboardAvoidingView
-        style={styles.keyboardView}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      <ImageBackground
+        source={require('../../assets/public-home-bg.jpg')}
+        style={styles.bgImage}
+        resizeMode="cover"
       >
-        <ScrollView
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
-          bounces={false}
+        {/* Top Back Navigation Button (Fixed at the top) */}
+        <View style={styles.topNavRow}>
+          <TouchableOpacity
+            style={styles.backButton}
+            onPress={() => navigation.navigate('Login')}
+            activeOpacity={0.7}
+          >
+            <Ionicons name="arrow-back" size={20} color="#FFFFFF" />
+          </TouchableOpacity>
+        </View>
+
+        <KeyboardAvoidingView
+          style={styles.keyboardView}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
-          {/* Title Header */}
-          <View style={styles.headerContainer}>
-            <Text style={styles.title}>Create Account</Text>
-            <Text style={styles.subtitle}>Let's get you started</Text>
-          </View>
-
-          {/* Feedback Messages */}
-          {error ? <ErrorMessage message={error} /> : null}
-          {success ? <SuccessMessage message={success} /> : null}
-
-          {/* Form Fields */}
-          <View style={styles.formContainer}>
-            {/* Full Name */}
-            <View style={styles.fieldGroup}>
-              <Text style={styles.inputLabel}>Full Name</Text>
-              <View
-                style={[
-                  styles.inputWrapper,
-                  isNameFocused && styles.inputWrapperFocused,
-                ]}
-              >
-                <TextInput
-                  style={[styles.input, { outlineStyle: 'none' } as any]}
-                  placeholder="Enter your full name"
-                  placeholderTextColor="#94A3B8"
-                  value={fullName}
-                  onChangeText={setFullName}
-                  onFocus={() => setIsNameFocused(true)}
-                  onBlur={() => setIsNameFocused(false)}
-                />
-              </View>
+          <ScrollView
+            contentContainerStyle={styles.scrollContent}
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            bounces={false}
+          >
+            {/* Title Header */}
+            <View style={styles.headerContainer}>
+              <Text style={styles.title}>Create Account</Text>
+              <Text style={styles.subtitle}>Let's get you started</Text>
             </View>
 
-            {/* Email Address */}
-            <View style={styles.fieldGroup}>
-              <Text style={styles.inputLabel}>Email Address</Text>
-              <View
-                style={[
-                  styles.inputWrapper,
-                  isEmailFocused && styles.inputWrapperFocused,
-                ]}
-              >
-                <TextInput
-                  style={[styles.input, { outlineStyle: 'none' } as any]}
-                  placeholder="Enter your email"
-                  placeholderTextColor="#94A3B8"
-                  value={email}
-                  onChangeText={(text) => setEmail(text.toLowerCase())}
-                  keyboardType="email-address"
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  onFocus={() => setIsEmailFocused(true)}
-                  onBlur={() => setIsEmailFocused(false)}
-                />
-              </View>
-            </View>
+            {/* Feedback Messages */}
+            {error ? <ErrorMessage message={error} /> : null}
+            {success ? <SuccessMessage message={success} /> : null}
 
-            {/* Password */}
-            <View style={styles.fieldGroup}>
-              <Text style={styles.inputLabel}>Password</Text>
-              <View
-                style={[
-                  styles.inputWrapper,
-                  isPasswordFocused && styles.inputWrapperFocused,
-                ]}
-              >
-                <TextInput
-                  style={[styles.input, { outlineStyle: 'none' } as any]}
-                  placeholder="Create a password"
-                  placeholderTextColor="#94A3B8"
-                  value={password}
-                  onChangeText={setPassword}
-                  secureTextEntry={!showPassword}
-                  onFocus={() => setIsPasswordFocused(true)}
-                  onBlur={() => setIsPasswordFocused(false)}
-                />
-                <TouchableOpacity
-                  style={styles.eyeBtn}
-                  onPress={() => setShowPassword(!showPassword)}
-                  activeOpacity={0.7}
+            {/* Form Fields */}
+            <View style={styles.formContainer}>
+              {/* Full Name */}
+              <View style={styles.fieldGroup}>
+                <Text style={styles.inputLabel}>Full Name</Text>
+                <View
+                  style={[
+                    styles.inputWrapper,
+                    isNameFocused && styles.inputWrapperFocused,
+                  ]}
                 >
-                  <Ionicons
-                    name={showPassword ? 'eye-outline' : 'eye-off-outline'}
-                    size={20}
-                    color="#94A3B8"
+                  <TextInput
+                    style={[styles.input, { outlineStyle: 'none' } as any]}
+                    placeholder="Enter your full name"
+                    placeholderTextColor="#94A3B8"
+                    value={fullName}
+                    onChangeText={setFullName}
+                    onFocus={() => setIsNameFocused(true)}
+                    onBlur={() => setIsNameFocused(false)}
                   />
-                </TouchableOpacity>
+                </View>
               </View>
-            </View>
 
-            {/* Confirm Password */}
-            <View style={styles.fieldGroup}>
-              <Text style={styles.inputLabel}>Confirm Password</Text>
-              <View
-                style={[
-                  styles.inputWrapper,
-                  isConfirmPasswordFocused && styles.inputWrapperFocused,
-                ]}
-              >
-                <TextInput
-                  style={[styles.input, { outlineStyle: 'none' } as any]}
-                  placeholder="Confirm your password"
-                  placeholderTextColor="#94A3B8"
-                  value={confirmPassword}
-                  onChangeText={setConfirmPassword}
-                  secureTextEntry={!showConfirmPassword}
-                  onFocus={() => setIsConfirmPasswordFocused(true)}
-                  onBlur={() => setIsConfirmPasswordFocused(false)}
-                />
-                <TouchableOpacity
-                  style={styles.eyeBtn}
-                  onPress={() => setShowConfirmPassword(!showConfirmPassword)}
-                  activeOpacity={0.7}
+              {/* Email Address */}
+              <View style={styles.fieldGroup}>
+                <Text style={styles.inputLabel}>Email Address</Text>
+                <View
+                  style={[
+                    styles.inputWrapper,
+                    isEmailFocused && styles.inputWrapperFocused,
+                  ]}
                 >
-                  <Ionicons
-                    name={showConfirmPassword ? 'eye-outline' : 'eye-off-outline'}
-                    size={20}
-                    color="#94A3B8"
+                  <TextInput
+                    style={[styles.input, { outlineStyle: 'none' } as any]}
+                    placeholder="Enter your email"
+                    placeholderTextColor="#94A3B8"
+                    value={email}
+                    onChangeText={(text) => setEmail(text.toLowerCase())}
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    onFocus={() => setIsEmailFocused(true)}
+                    onBlur={() => setIsEmailFocused(false)}
                   />
-                </TouchableOpacity>
+                </View>
               </View>
-            </View>
 
-            {/* Terms and Conditions Checkbox */}
-            <TouchableOpacity
-              style={styles.checkboxRow}
-              onPress={() => setAgreed(!agreed)}
-              activeOpacity={0.7}
-            >
-              <View style={[styles.checkboxBox, agreed && styles.checkboxBoxChecked]}>
-                {agreed && <Ionicons name="checkmark" size={14} color="#FFFFFF" />}
+              {/* Password */}
+              <View style={styles.fieldGroup}>
+                <Text style={styles.inputLabel}>Password</Text>
+                <View
+                  style={[
+                    styles.inputWrapper,
+                    isPasswordFocused && styles.inputWrapperFocused,
+                  ]}
+                >
+                  <TextInput
+                    style={[styles.input, { outlineStyle: 'none' } as any]}
+                    placeholder="Create a password"
+                    placeholderTextColor="#94A3B8"
+                    value={password}
+                    onChangeText={setPassword}
+                    secureTextEntry={!showPassword}
+                    onFocus={() => setIsPasswordFocused(true)}
+                    onBlur={() => setIsPasswordFocused(false)}
+                  />
+                  <TouchableOpacity
+                    style={styles.eyeBtn}
+                    onPress={() => setShowPassword(!showPassword)}
+                    activeOpacity={0.7}
+                  >
+                    <Ionicons
+                      name={showPassword ? 'eye-outline' : 'eye-off-outline'}
+                      size={20}
+                      color="#94A3B8"
+                    />
+                  </TouchableOpacity>
+                </View>
               </View>
-              <Text style={styles.checkboxText}>
-                I agree to the{' '}
-                <Text style={styles.termsHighlight}>Terms & Conditions</Text>
-              </Text>
-            </TouchableOpacity>
 
-            {/* Sign Up Button */}
-            <TouchableOpacity
-              style={[styles.signUpBtn, loading && styles.signUpBtnDisabled]}
-              onPress={handleRegister}
-              disabled={loading}
-              activeOpacity={0.85}
-            >
-              <Text style={styles.signUpBtnText}>
-                {loading
-                  ? takingLonger
-                    ? 'Connecting to Server...'
-                    : 'Creating Account...'
-                  : 'Sign Up'}
-              </Text>
-            </TouchableOpacity>
+              {/* Confirm Password */}
+              <View style={styles.fieldGroup}>
+                <Text style={styles.inputLabel}>Confirm Password</Text>
+                <View
+                  style={[
+                    styles.inputWrapper,
+                    isConfirmPasswordFocused && styles.inputWrapperFocused,
+                  ]}
+                >
+                  <TextInput
+                    style={[styles.input, { outlineStyle: 'none' } as any]}
+                    placeholder="Confirm your password"
+                    placeholderTextColor="#94A3B8"
+                    value={confirmPassword}
+                    onChangeText={setConfirmPassword}
+                    secureTextEntry={!showConfirmPassword}
+                    onFocus={() => setIsConfirmPasswordFocused(true)}
+                    onBlur={() => setIsConfirmPasswordFocused(false)}
+                  />
+                  <TouchableOpacity
+                    style={styles.eyeBtn}
+                    onPress={() => setShowConfirmPassword(!showConfirmPassword)}
+                    activeOpacity={0.7}
+                  >
+                    <Ionicons
+                      name={showConfirmPassword ? 'eye-outline' : 'eye-off-outline'}
+                      size={20}
+                      color="#94A3B8"
+                    />
+                  </TouchableOpacity>
+                </View>
+              </View>
 
-            {takingLonger && (
-              <Text style={styles.takingLongerHint}>
-                Waking up cloud server, please wait a moment...
-              </Text>
-            )}
-
-            {/* Footer */}
-            <View style={styles.footerRow}>
-              <Text style={styles.footerText}>Already have an account? </Text>
+              {/* Terms and Conditions Checkbox */}
               <TouchableOpacity
-                onPress={() => navigation.navigate('Login')}
+                style={styles.checkboxRow}
+                onPress={() => setAgreed(!agreed)}
                 activeOpacity={0.7}
               >
-                <Text style={styles.signInLink}>Sign In</Text>
+                <View style={[styles.checkboxBox, agreed && styles.checkboxBoxChecked]}>
+                  {agreed && <Ionicons name="checkmark" size={14} color="#FFFFFF" />}
+                </View>
+                <Text style={styles.checkboxText}>
+                  I agree to the{' '}
+                  <Text style={styles.termsHighlight}>Terms & Conditions</Text>
+                </Text>
               </TouchableOpacity>
+
+              {/* Sign Up Button */}
+              <TouchableOpacity
+                style={[styles.signUpBtn, loading && styles.signUpBtnDisabled]}
+                onPress={handleRegister}
+                disabled={loading}
+                activeOpacity={0.85}
+              >
+                <Text style={styles.signUpBtnText}>
+                  {loading
+                    ? takingLonger
+                      ? 'Connecting to Server...'
+                      : 'Creating Account...'
+                    : 'Sign Up'}
+                </Text>
+              </TouchableOpacity>
+
+              {takingLonger && (
+                <Text style={styles.takingLongerHint}>
+                  Waking up cloud server, please wait a moment...
+                </Text>
+              )}
+
+              {/* Footer */}
+              <View style={styles.footerRow}>
+                <Text style={styles.footerText}>Already have an account? </Text>
+                <TouchableOpacity
+                  onPress={() => navigation.navigate('Login')}
+                  activeOpacity={0.7}
+                >
+                  <Text style={styles.signInLink}>Sign In</Text>
+                </TouchableOpacity>
+              </View>
             </View>
-          </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
+          </ScrollView>
+        </KeyboardAvoidingView>
+      </ImageBackground>
     </SafeAreaView>
   );
 };
@@ -312,7 +323,12 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#0F6037',
+  },
+  bgImage: {
+    flex: 1,
+    width: '100%',
+    height: '100%',
   },
   keyboardView: {
     flex: 1,
@@ -321,8 +337,8 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: 'center',
     paddingHorizontal: 24,
-    paddingTop: 16,
-    paddingBottom: 36,
+    paddingTop: 8,
+    paddingBottom: 32,
     maxWidth: 420,
     width: '100%',
     alignSelf: 'center',
@@ -331,17 +347,19 @@ const styles = StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     justifyContent: 'flex-start',
-    paddingHorizontal: 24,
-    paddingTop: 24,
-    paddingBottom: 8,
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    paddingBottom: 6,
     maxWidth: 420,
     alignSelf: 'center',
   },
   backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: '#F1F5F9',
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.25)',
+    backgroundColor: 'rgba(255, 255, 255, 0.16)',
     justifyContent: 'center',
     alignItems: 'center',
   },
