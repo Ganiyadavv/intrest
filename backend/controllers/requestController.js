@@ -15,7 +15,6 @@ exports.getIncomingRequests = async (req, res) => {
     const [lenderRecords, personRecords] = await Promise.all([
       LenderRecord.findAll({
         where: { targetUserId: userId },
-        attributes: { exclude: ['paymentScreenshot'] },
         include: [
           { model: User, as: 'owner', attributes: ['id', 'userId', 'fullName', 'email'] }
         ],
@@ -23,7 +22,6 @@ exports.getIncomingRequests = async (req, res) => {
       }),
       PersonRecord.findAll({
         where: { targetUserId: userId },
-        attributes: { exclude: ['paymentScreenshot'] },
         include: [
           { model: User, as: 'owner', attributes: ['id', 'userId', 'fullName', 'email'] }
         ],
@@ -112,7 +110,6 @@ exports.getSentRequests = async (req, res) => {
           ownerId: userId,
           targetUserId: { [Op.ne]: null }
         },
-        attributes: { exclude: ['paymentScreenshot'] },
         include: [
           { model: User, as: 'targetUser', attributes: ['id', 'userId', 'fullName', 'email'] }
         ],
@@ -123,7 +120,6 @@ exports.getSentRequests = async (req, res) => {
           ownerId: userId,
           targetUserId: { [Op.ne]: null }
         },
-        attributes: { exclude: ['paymentScreenshot'] },
         include: [
           { model: User, as: 'targetUser', attributes: ['id', 'userId', 'fullName', 'email'] }
         ],

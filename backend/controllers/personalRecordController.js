@@ -271,7 +271,6 @@ exports.addRepayment = async (req, res) => {
     // Recalculate total returned and remaining balance
     const allRepayments = await PersonalRecordRepayment.findAll({
       where: { personalRecordId: id },
-      attributes: ["amount"],
     });
 
     const totalReturned = allRepayments.reduce((sum, r) => sum + parseFloat(r.amount || 0), 0);
@@ -339,7 +338,6 @@ exports.deleteRepayment = async (req, res) => {
     // Recalculate total returned
     const allRepayments = await PersonalRecordRepayment.findAll({
       where: { personalRecordId: id },
-      attributes: ["amount"],
     });
 
     const totalReturned = allRepayments.reduce((sum, r) => sum + parseFloat(r.amount || 0), 0);

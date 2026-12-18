@@ -1,6 +1,5 @@
 const express = require("express");
 const cors = require("cors");
-const compression = require("compression");
 const dotenv = require("dotenv");
 const path = require("path");
 
@@ -22,8 +21,7 @@ const requestRoutes = require("./routes/requestRoutes");
 
 const app = express();
 
-app.use(compression());
-app.use(cors({ maxAge: 86400 }));
+app.use(cors());
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ limit: "50mb", extended: true }));
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
@@ -120,24 +118,6 @@ sequelize.authenticate()
       await LenderRecordRepayment.sync();
     } catch (syncErr) {
       console.warn("Background records sync notice:", syncErr.message);
-    }
-    // Ensure performance indexes exist on frequently queried columns
-    try {
-      const indexQueries = [
-        'CREATE INDEX IF NOT EXISTS idx_person_records_owner_created ON person_records ("ownerId", "createdAt" DESC)',
-        'CREATE INDEX IF NOT EXISTS idx_person_records_target ON person_records ("targetUserId")',
-        'CREATE INDEX IF NOT EXISTS idx_lender_records_owner_created ON lender_records ("ownerId", "createdAt" DESC)',
-        'CREATE INDEX IF NOT EXISTS idx_lender_records_target ON lender_records ("targetUserId")',
-        'CREATE INDEX IF NOT EXISTS idx_personal_records_owner_created ON personal_records ("ownerId", "createdAt" DESC)',
-        'CREATE INDEX IF NOT EXISTS idx_person_repayments_record ON person_record_repayments ("personRecordId")',
-        'CREATE INDEX IF NOT EXISTS idx_lender_repayments_record ON lender_record_repayments ("lenderRecordId")',
-        'CREATE INDEX IF NOT EXISTS idx_personal_repayments_record ON personal_record_repayments ("personalRecordId")',
-        'CREATE INDEX IF NOT EXISTS idx_notifications_recipient_created ON notifications ("recipientId", "createdAt" DESC)',
-        'CREATE INDEX IF NOT EXISTS idx_users_email_lower ON users (LOWER(email))'
-      ];
-      await Promise.all(indexQueries.map((q) => sequelize.query(q).catch(() => {})));
-    } catch (idxErr) {
-      console.warn("Background index notice:", idxErr.message);
     }
     // In local non-production development, sync models in background
     if (process.env.NODE_ENV !== "production") {
