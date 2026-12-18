@@ -270,7 +270,7 @@ class LenderRecordService {
     const { amount, returnDate, notes, paymentScreenshot } = data;
 
     const record = await LenderRecord.findByPk(recordId, {
-      include: [{ model: LenderRecordRepayment, as: 'repayments' }]
+      include: [{ model: LenderRecordRepayment, as: 'repayments', attributes: ['id', 'amount'] }]
     });
 
     if (!record) {
@@ -351,7 +351,8 @@ class LenderRecordService {
     await repayment.destroy();
 
     const remainingRepayments = await LenderRecordRepayment.findAll({
-      where: { lenderRecordId: recordId }
+      where: { lenderRecordId: recordId },
+      attributes: ['amount']
     });
     const newTotalReturned = remainingRepayments.reduce((sum, r) => sum + Number(r.amount || 0), 0);
 

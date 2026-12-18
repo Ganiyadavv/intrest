@@ -45,25 +45,34 @@ exports.getNotificationPersonDetails = async (req, res) => {
     let record = null;
     let recordType = null;
 
+    const senderPromise = notification.senderId
+      ? User.findByPk(notification.senderId, {
+          attributes: ['id', 'userId', 'fullName', 'email']
+        })
+      : Promise.resolve(null);
+
+    let sender = null;
     if (notification.personRecordId) {
-      record = await PersonRecord.findByPk(notification.personRecordId, {
-        include: [{ model: User, as: 'owner', attributes: ['id', 'userId', 'fullName'] }]
-      });
+      [record, sender] = await Promise.all([
+        PersonRecord.findByPk(notification.personRecordId, {
+          include: [{ model: User, as: 'owner', attributes: ['id', 'userId', 'fullName'] }]
+        }),
+        senderPromise
+      ]);
       recordType = 'PERSON_RECORD';
     } else if (notification.lenderRecordId) {
-      record = await LenderRecord.findByPk(notification.lenderRecordId, {
-        include: [{ model: User, as: 'owner', attributes: ['id', 'userId', 'fullName'] }]
-      });
+      [record, sender] = await Promise.all([
+        LenderRecord.findByPk(notification.lenderRecordId, {
+          include: [{ model: User, as: 'owner', attributes: ['id', 'userId', 'fullName'] }]
+        }),
+        senderPromise
+      ]);
       recordType = 'LENDER_RECORD';
     }
 
     if (!record) {
       return sendResponse(res, 404, "ERROR", "Associated record not found");
     }
-
-    const sender = await User.findByPk(notification.senderId, {
-      attributes: ['id', 'userId', 'fullName', 'email']
-    });
 
     const resolvedSender = sender ? {
       id: sender.id,

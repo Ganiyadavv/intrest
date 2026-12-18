@@ -360,7 +360,7 @@ exports.addPersonRepayment = async (req, res) => {
     const { amount, returnDate, notes } = req.body;
 
     const record = await PersonRecord.findByPk(recordId, {
-      include: [{ model: PersonRecordRepayment, as: 'repayments' }]
+      include: [{ model: PersonRecordRepayment, as: 'repayments', attributes: ['id', 'amount'] }]
     });
 
     if (!record) {
@@ -461,7 +461,8 @@ exports.deletePersonRepayment = async (req, res) => {
     await repayment.destroy();
 
     const remainingRepayments = await PersonRecordRepayment.findAll({
-      where: { personRecordId: recordId }
+      where: { personRecordId: recordId },
+      attributes: ['amount']
     });
     const newTotalReturned = remainingRepayments.reduce((sum, r) => sum + Number(r.amount || 0), 0);
 
