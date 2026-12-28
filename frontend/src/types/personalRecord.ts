@@ -1,5 +1,6 @@
 export type PersonalRelationship = 'Friend' | 'Family' | 'Relative' | 'Other';
 export type PersonalRecordType = 'INTEREST_FREE' | 'GIFT';
+export type PersonalDirection = 'GIVEN' | 'RECEIVED';
 export type PersonalRecordStatus = 'PENDING' | 'PARTIALLY_RETURNED' | 'FULLY_RETURNED' | 'GIFT';
 
 export interface PersonalRecordRepayment {
@@ -20,6 +21,7 @@ export interface PersonalRecord {
   relationship: PersonalRelationship | string;
   phoneNumber?: string | null;
   recordType: PersonalRecordType;
+  direction?: PersonalDirection;
   amount: number | string;
   givenDate: string;
   expectedReturnDate?: string | null;

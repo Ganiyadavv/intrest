@@ -20,7 +20,7 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { MainStackParamList } from '../types/navigation';
 import { personalRecordService } from '../services/personalRecordService';
 import { useLanguage } from '../contexts/LanguageContext';
-import { PersonalRelationship, PersonalRecordType } from '../types/personalRecord';
+import { PersonalRelationship, PersonalRecordType, PersonalDirection } from '../types/personalRecord';
 import { CustomAlertModal, AlertType } from '../components/CustomAlertModal';
 
 type AddPersonalRecordNavigationProp = NativeStackNavigationProp<MainStackParamList, 'AddPersonalRecord'>;
@@ -40,6 +40,7 @@ export const AddPersonalRecordScreen: React.FC<Props> = ({ navigation }) => {
   const { language } = useLanguage();
 
   const [name, setName] = useState('');
+  const [direction, setDirection] = useState<PersonalDirection>('GIVEN');
   const [relationship, setRelationship] = useState<PersonalRelationship>('Friend');
   const [showRelDropdown, setShowRelDropdown] = useState(false);
   const [phoneNumber, setPhoneNumber] = useState('');
@@ -160,6 +161,7 @@ export const AddPersonalRecordScreen: React.FC<Props> = ({ navigation }) => {
         formData.append('phoneNumber', phoneNumber.trim());
       }
       formData.append('recordType', 'INTEREST_FREE');
+      formData.append('direction', direction);
       formData.append('amount', amount.trim());
       formData.append('givenDate', toISODate(givenDate));
 
@@ -235,6 +237,60 @@ export const AddPersonalRecordScreen: React.FC<Props> = ({ navigation }) => {
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.formCard}>
+          {/* 0. MONEY GIVEN / MONEY RECEIVED SELECTOR */}
+          <View style={styles.fieldGroup}>
+            <Text style={styles.fieldLabel}>Transaction Type</Text>
+            <View style={styles.directionRow}>
+              <TouchableOpacity
+                style={[
+                  styles.directionBtn,
+                  direction === 'GIVEN' && styles.directionBtnActive,
+                ]}
+                onPress={() => setDirection('GIVEN')}
+                activeOpacity={0.8}
+              >
+                <Ionicons
+                  name="arrow-up-circle-outline"
+                  size={19}
+                  color={direction === 'GIVEN' ? '#FFFFFF' : '#056B38'}
+                  style={{ marginRight: 6 }}
+                />
+                <Text
+                  style={[
+                    styles.directionBtnText,
+                    direction === 'GIVEN' && styles.directionBtnTextActive,
+                  ]}
+                >
+                  Money Given
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[
+                  styles.directionBtn,
+                  direction === 'RECEIVED' && styles.directionBtnActive,
+                ]}
+                onPress={() => setDirection('RECEIVED')}
+                activeOpacity={0.8}
+              >
+                <Ionicons
+                  name="arrow-down-circle-outline"
+                  size={19}
+                  color={direction === 'RECEIVED' ? '#FFFFFF' : '#056B38'}
+                  style={{ marginRight: 6 }}
+                />
+                <Text
+                  style={[
+                    styles.directionBtnText,
+                    direction === 'RECEIVED' && styles.directionBtnTextActive,
+                  ]}
+                >
+                  Money Received
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+
           {/* 1. PERSON NAME */}
           <View style={styles.fieldGroup}>
             <Text style={styles.fieldLabel}>
@@ -394,9 +450,11 @@ export const AddPersonalRecordScreen: React.FC<Props> = ({ navigation }) => {
             {!!errors.amount && <Text style={styles.errorText}>{errors.amount}</Text>}
           </View>
 
-          {/* 5. DATE GIVEN */}
+          {/* 5. DATE GIVEN / RECEIVED */}
           <View style={styles.fieldGroup}>
-            <Text style={styles.fieldLabel}>Date Given</Text>
+            <Text style={styles.fieldLabel}>
+              {direction === 'RECEIVED' ? 'Date Received' : 'Date Given'}
+            </Text>
             {Platform.OS === 'web' ? (
               React.createElement('input', {
                 type: 'date',
@@ -649,6 +707,34 @@ const styles = StyleSheet.create({
   },
   fieldGroup: {
     marginBottom: 18,
+  },
+  directionRow: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  directionBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 46,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    borderColor: '#A7F3D0',
+    backgroundColor: '#F0FDF4',
+    paddingHorizontal: 10,
+  },
+  directionBtnActive: {
+    backgroundColor: '#056B38',
+    borderColor: '#056B38',
+  },
+  directionBtnText: {
+    fontSize: 13.5,
+    fontWeight: '700',
+    color: '#056B38',
+  },
+  directionBtnTextActive: {
+    color: '#FFFFFF',
   },
   fieldLabel: {
     fontSize: 13,
