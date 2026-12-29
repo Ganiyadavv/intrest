@@ -86,7 +86,7 @@ export const IncomingRequestDetailsScreen: React.FC<Props> = ({ navigation, rout
     iconColor: '#15803D',
     iconBg: '#DCFCE7',
     showCancel: false,
-    onConfirm: () => {},
+    onConfirm: () => { },
   });
 
   const fetchDetails = async () => {
@@ -137,12 +137,12 @@ export const IncomingRequestDetailsScreen: React.FC<Props> = ({ navigation, rout
       // Prioritize explicit non-generic sender name
       const finalName =
         paramSenderName &&
-        paramSenderName.toLowerCase() !== 'sender' &&
-        paramSenderName.toLowerCase() !== 'user'
+          paramSenderName.toLowerCase() !== 'sender' &&
+          paramSenderName.toLowerCase() !== 'user'
           ? paramSenderName
           : senderInfo.name && senderInfo.name.toLowerCase() !== 'sender'
-          ? senderInfo.name
-          : paramSenderName || senderInfo.name || 'Sender';
+            ? senderInfo.name
+            : paramSenderName || senderInfo.name || 'Sender';
 
       const finalUserId = paramSenderUserId || senderInfo.userId;
 
