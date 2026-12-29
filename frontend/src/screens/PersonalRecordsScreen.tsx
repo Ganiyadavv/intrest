@@ -123,7 +123,6 @@ export const PersonalRecordsScreen: React.FC<Props> = ({ navigation }) => {
 
   const renderItem = ({ item }: { item: PersonalRecord }) => {
     const isGift = item.recordType === 'GIFT';
-    const isReceived = item.direction === 'RECEIVED';
     const principal = parseFloat(String(item.amount)) || 0;
     const returned = parseFloat(String(item.totalReturned)) || 0;
     const remaining = parseFloat(String(item.remainingAmount)) || 0;
@@ -153,7 +152,7 @@ export const PersonalRecordsScreen: React.FC<Props> = ({ navigation }) => {
             </View>
 
             <Text style={styles.cardDate}>
-              {isReceived ? 'Received' : 'Given'} on {formatDate(item.givenDate)}
+              Given on {formatDate(item.givenDate)}
             </Text>
           </View>
 
@@ -163,7 +162,7 @@ export const PersonalRecordsScreen: React.FC<Props> = ({ navigation }) => {
         {/* Amounts & Status */}
         <View style={styles.cardAmountsRow}>
           <View style={styles.amountCol}>
-            <Text style={styles.amountSub}>{isReceived ? 'Received' : 'Given'}</Text>
+            <Text style={styles.amountSub}>Given</Text>
             <Text style={styles.amountMain}>{formatCurrency(principal)}</Text>
           </View>
 

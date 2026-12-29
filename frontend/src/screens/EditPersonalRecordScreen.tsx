@@ -20,7 +20,7 @@ import * as ImagePicker from 'expo-image-picker';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { MainStackParamList } from '../types/navigation';
 import { personalRecordService } from '../services/personalRecordService';
-import { PersonalRelationship, PersonalDirection } from '../types/personalRecord';
+import { PersonalRelationship } from '../types/personalRecord';
 import { CustomAlertModal, AlertType } from '../components/CustomAlertModal';
 
 type EditPersonalRecordNavigationProp = NativeStackNavigationProp<
@@ -47,7 +47,6 @@ export const EditPersonalRecordScreen: React.FC<Props> = ({ navigation, route })
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [name, setName] = useState('');
-  const [direction, setDirection] = useState<PersonalDirection>('GIVEN');
   const [relationship, setRelationship] = useState<PersonalRelationship>('Friend');
   const [showRelDropdown, setShowRelDropdown] = useState(false);
   const [phoneNumber, setPhoneNumber] = useState('');
@@ -91,7 +90,6 @@ export const EditPersonalRecordScreen: React.FC<Props> = ({ navigation, route })
       try {
         const data = await personalRecordService.getPersonalRecordById(id);
         setName(data.name || '');
-        setDirection((data.direction as PersonalDirection) || 'GIVEN');
         setRelationship((data.relationship as PersonalRelationship) || 'Friend');
         setPhoneNumber(data.phoneNumber || '');
         setAmount(String(data.amount || ''));
@@ -169,7 +167,6 @@ export const EditPersonalRecordScreen: React.FC<Props> = ({ navigation, route })
       setSaving(true);
       const formData = new FormData();
       formData.append('name', name.trim());
-      formData.append('direction', direction);
       formData.append('relationship', relationship);
       if (phoneNumber.trim()) {
         formData.append('phoneNumber', phoneNumber.trim());
@@ -245,60 +242,6 @@ export const EditPersonalRecordScreen: React.FC<Props> = ({ navigation, route })
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.formCard}>
-          {/* Transaction Type */}
-          <View style={styles.fieldGroup}>
-            <Text style={styles.fieldLabel}>Transaction Type</Text>
-            <View style={styles.directionRow}>
-              <TouchableOpacity
-                style={[
-                  styles.directionBtn,
-                  direction === 'GIVEN' && styles.directionBtnActive,
-                ]}
-                onPress={() => setDirection('GIVEN')}
-                activeOpacity={0.8}
-              >
-                <Ionicons
-                  name="arrow-up-circle-outline"
-                  size={19}
-                  color={direction === 'GIVEN' ? '#FFFFFF' : '#056B38'}
-                  style={{ marginRight: 6 }}
-                />
-                <Text
-                  style={[
-                    styles.directionBtnText,
-                    direction === 'GIVEN' && styles.directionBtnTextActive,
-                  ]}
-                >
-                  Money Given
-                </Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={[
-                  styles.directionBtn,
-                  direction === 'RECEIVED' && styles.directionBtnActive,
-                ]}
-                onPress={() => setDirection('RECEIVED')}
-                activeOpacity={0.8}
-              >
-                <Ionicons
-                  name="arrow-down-circle-outline"
-                  size={19}
-                  color={direction === 'RECEIVED' ? '#FFFFFF' : '#056B38'}
-                  style={{ marginRight: 6 }}
-                />
-                <Text
-                  style={[
-                    styles.directionBtnText,
-                    direction === 'RECEIVED' && styles.directionBtnTextActive,
-                  ]}
-                >
-                  Money Received
-                </Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-
           {/* Person Name */}
           <View style={styles.fieldGroup}>
             <Text style={styles.fieldLabel}>Person Name</Text>
@@ -396,11 +339,9 @@ export const EditPersonalRecordScreen: React.FC<Props> = ({ navigation, route })
             </View>
           </View>
 
-          {/* Given / Received Date */}
+          {/* Given Date */}
           <View style={styles.fieldGroup}>
-            <Text style={styles.fieldLabel}>
-              {direction === 'RECEIVED' ? 'Date Received' : 'Date Given'}
-            </Text>
+            <Text style={styles.fieldLabel}>Date Given</Text>
             {Platform.OS === 'web' ? (
               React.createElement('input', {
                 type: 'date',
@@ -594,34 +535,6 @@ const styles = StyleSheet.create({
   },
   fieldGroup: {
     marginBottom: 16,
-  },
-  directionRow: {
-    flexDirection: 'row',
-    gap: 10,
-  },
-  directionBtn: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 46,
-    borderRadius: 12,
-    borderWidth: 1.5,
-    borderColor: '#A7F3D0',
-    backgroundColor: '#F0FDF4',
-    paddingHorizontal: 10,
-  },
-  directionBtnActive: {
-    backgroundColor: '#056B38',
-    borderColor: '#056B38',
-  },
-  directionBtnText: {
-    fontSize: 13.5,
-    fontWeight: '700',
-    color: '#056B38',
-  },
-  directionBtnTextActive: {
-    color: '#FFFFFF',
   },
   fieldLabel: {
     fontSize: 13,

@@ -113,7 +113,6 @@ sequelize.authenticate()
     try {
       const { PersonalRecord, PersonalRecordRepayment, PersonRecordRepayment, LenderRecordRepayment } = require("./models");
       await PersonalRecord.sync();
-      await sequelize.query(`ALTER TABLE personal_records ADD COLUMN IF NOT EXISTS direction VARCHAR(20) NOT NULL DEFAULT 'GIVEN';`).catch(() => {});
       await PersonalRecordRepayment.sync();
       await PersonRecordRepayment.sync();
       await LenderRecordRepayment.sync();

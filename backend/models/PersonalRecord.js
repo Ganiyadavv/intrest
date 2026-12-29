@@ -33,14 +33,6 @@ const PersonalRecord = sequelize.define("PersonalRecord", {
     allowNull: false,
     defaultValue: "INTEREST_FREE"
   },
-  direction: {
-    type: DataTypes.STRING(20),
-    allowNull: false,
-    defaultValue: "GIVEN",
-    validate: {
-      isIn: [["GIVEN", "RECEIVED"]]
-    }
-  },
   amount: {
     type: DataTypes.DECIMAL(10, 2),
     allowNull: false,

@@ -16,7 +16,6 @@ exports.createPersonalRecord = async (req, res) => {
       relationship,
       phoneNumber,
       recordType = "INTEREST_FREE",
-      direction = "GIVEN",
       amount,
       givenDate,
       expectedReturnDate,
@@ -44,7 +43,6 @@ exports.createPersonalRecord = async (req, res) => {
     }
 
     const isGift = recordType === "GIFT";
-    const normalizedDirection = String(direction || "GIVEN").toUpperCase() === "RECEIVED" ? "RECEIVED" : "GIVEN";
     const initialStatus = isGift ? "GIFT" : "PENDING";
     const remainingAmount = isGift ? 0.00 : parsedAmount;
 
@@ -54,7 +52,6 @@ exports.createPersonalRecord = async (req, res) => {
       relationship: relationship ? relationship.trim() : "Friend",
       phoneNumber: phoneNumber ? phoneNumber.trim() : null,
       recordType: isGift ? "GIFT" : "INTEREST_FREE",
-      direction: normalizedDirection,
       amount: parsedAmount,
       givenDate,
       expectedReturnDate: isGift ? null : (expectedReturnDate || null),
@@ -147,7 +144,6 @@ exports.updatePersonalRecord = async (req, res) => {
       name,
       relationship,
       phoneNumber,
-      direction,
       amount,
       givenDate,
       expectedReturnDate,
@@ -158,9 +154,6 @@ exports.updatePersonalRecord = async (req, res) => {
     if (name !== undefined) updateData.name = name.trim();
     if (relationship !== undefined) updateData.relationship = relationship.trim();
     if (phoneNumber !== undefined) updateData.phoneNumber = phoneNumber ? phoneNumber.trim() : null;
-    if (direction !== undefined) {
-      updateData.direction = String(direction).toUpperCase() === "RECEIVED" ? "RECEIVED" : "GIVEN";
-    }
     if (givenDate !== undefined) updateData.givenDate = givenDate;
     if (expectedReturnDate !== undefined) updateData.expectedReturnDate = expectedReturnDate || null;
     if (notes !== undefined) updateData.notes = notes ? notes.trim() : null;

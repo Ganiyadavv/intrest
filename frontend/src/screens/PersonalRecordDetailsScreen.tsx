@@ -409,9 +409,7 @@ Tracked securely on DhanaMitra.`;
 
               <View style={styles.dateGivenRow}>
                 <Ionicons name="calendar-outline" size={13} color="#64748B" style={{ marginRight: 4 }} />
-                <Text style={styles.dateGivenText}>
-                  {record.direction === 'RECEIVED' ? 'Received' : 'Given'} on {formatDate(record.givenDate)}
-                </Text>
+                <Text style={styles.dateGivenText}>Given on {formatDate(record.givenDate)}</Text>
               </View>
 
               {!!record.phoneNumber && (
@@ -454,9 +452,7 @@ Tracked securely on DhanaMitra.`;
             {/* 3-Column Amount Card */}
             <View style={styles.statsCard}>
               <View style={styles.statCol}>
-                <Text style={styles.statLabel}>
-                  {record.direction === 'RECEIVED' ? 'Amount Received' : 'Amount Given'}
-                </Text>
+                <Text style={styles.statLabel}>Amount Given</Text>
                 <Text style={styles.statValuePrincipal}>{formatCurrency(principal)}</Text>
               </View>
 
