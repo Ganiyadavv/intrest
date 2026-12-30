@@ -37,7 +37,7 @@ const RELATIONSHIP_OPTIONS: { label: string; value: PersonalRelationship; icon: 
 ];
 
 export const AddPersonalRecordScreen: React.FC<Props> = ({ navigation }) => {
-  const { language } = useLanguage();
+  const { t } = useLanguage();
 
   const [name, setName] = useState('');
   const [relationship, setRelationship] = useState<PersonalRelationship>('Friend');
@@ -220,9 +220,7 @@ export const AddPersonalRecordScreen: React.FC<Props> = ({ navigation }) => {
         </TouchableOpacity>
 
         <View style={styles.headerTitleCol}>
-          <Text style={styles.headerTitle}>
-            {language === 'te' ? 'వ్యక్తిగత రికార్డు జోడించండి' : 'Add Personal Record'}
-          </Text>
+          <Text style={styles.headerTitle}>{t('personal.addTitle')}</Text>
         </View>
 
         <View style={{ width: 40 }} />

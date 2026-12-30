@@ -28,6 +28,7 @@ import { ErrorMessage } from '../components/ErrorMessage';
 import { CustomAlertModal, AlertType } from '../components/CustomAlertModal';
 import { formatCurrency } from '../utils/currency';
 import { sharePaymentScreenshot } from '../utils/shareUtils';
+import { useLanguage } from '../contexts/LanguageContext';
 
 type PersonDetailsNavigationProp = NativeStackNavigationProp<MainStackParamList, 'PersonDetails'>;
 type PersonDetailsRouteProp = RouteProp<MainStackParamList, 'PersonDetails'>;
@@ -61,6 +62,7 @@ const getAvatarColor = (name: string) => {
 };
 
 export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
+  const { t } = useLanguage();
   const { id } = route.params;
   const [person, setPerson] = useState<PersonRecord | null>(null);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
@@ -193,9 +195,9 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handleDelete = () => {
     setModalConfig({
-      title: 'Delete Record',
-      message: 'Are you sure you want to delete this borrower record?',
-      confirmText: 'Delete',
+      title: t('details.deleteRecord'),
+      message: t('details.deleteBorrowerConfirm'),
+      confirmText: t('common.delete'),
       confirmColor: '#DC2626',
       onConfirm: executeDelete,
     });
@@ -218,9 +220,9 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handleUpdateStatus = () => {
     setModalConfig({
-      title: 'Mark Complete',
-      message: 'Are you sure you want to mark this borrower loan as COMPLETED?',
-      confirmText: 'Mark Complete',
+      title: t('details.markComplete'),
+      message: t('details.markCompleteBorrowerConfirm'),
+      confirmText: t('details.markComplete'),
       confirmColor: '#056B38',
       onConfirm: executeStatusUpdate,
     });
@@ -229,9 +231,9 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handleDeleteRepayment = (repaymentId: number | string) => {
     setModalConfig({
-      title: 'Delete Return Entry',
-      message: 'Are you sure you want to remove this partial repayment entry?',
-      confirmText: 'Delete',
+      title: t('details.deleteRepaymentTitle'),
+      message: t('details.deleteRepaymentConfirm'),
+      confirmText: t('common.delete'),
       confirmColor: '#DC2626',
       onConfirm: async () => {
         setModalVisible(false);
@@ -438,7 +440,7 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
         >
           <Ionicons name="chevron-back" size={24} color="#1E293B" />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Borrower Details</Text>
+        <Text style={styles.headerTitle}>{t('borrower.detailsTitle')}</Text>
         {!isRecipient ? (
           <TouchableOpacity
             onPress={handleDelete}
@@ -500,37 +502,43 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
                 },
               ]}
             >
-              {person.status === 'ACCEPTED' ? 'Accepted' : person.status}
+              {person.status === 'ACCEPTED'
+                ? t('common.accepted')
+                : person.status === 'COMPLETED'
+                ? t('common.completed')
+                : person.status === 'REJECTED'
+                ? t('common.rejected')
+                : t('common.pending')}
             </Text>
           </View>
         </View>
 
         {/* 3. CARD: LOAN INFORMATION (Matching Pic 4) */}
         <View style={styles.infoCard}>
-          <Text style={styles.cardHeaderTitle}>Loan Information</Text>
+          <Text style={styles.cardHeaderTitle}>{t('details.loanInfo')}</Text>
 
           <View style={styles.infoRow}>
-            <Text style={styles.infoRowLabel}>Loan Amount</Text>
+            <Text style={styles.infoRowLabel}>{t('borrower.loanAmount')}</Text>
             <Text style={styles.infoRowValue}>{formatCurrency(person.amount)}</Text>
           </View>
 
           <View style={styles.infoRow}>
-            <Text style={styles.infoRowLabel}>Interest Rate</Text>
-            <Text style={styles.infoRowValue}>{person.interestRate}% / month</Text>
+            <Text style={styles.infoRowLabel}>{t('details.interestRate')}</Text>
+            <Text style={styles.infoRowValue}>{person.interestRate}% / {t('common.month')}</Text>
           </View>
 
           <View style={styles.infoRow}>
-            <Text style={styles.infoRowLabel}>Loan Date</Text>
+            <Text style={styles.infoRowLabel}>{t('borrower.loanDate')}</Text>
             <Text style={styles.infoRowValue}>{formattedLoanDate}</Text>
           </View>
 
           <View style={styles.infoRow}>
-            <Text style={styles.infoRowLabel}>Repayment Type</Text>
-            <Text style={styles.infoRowValue}>Monthly</Text>
+            <Text style={styles.infoRowLabel}>{t('details.repaymentType')}</Text>
+            <Text style={styles.infoRowValue}>{t('common.monthly')}</Text>
           </View>
 
           <View style={[styles.infoRow, { borderBottomWidth: 0 }]}>
-            <Text style={styles.infoRowLabel}>Total Payable</Text>
+            <Text style={styles.infoRowLabel}>{t('details.totalPayable')}</Text>
             <Text style={[styles.infoRowValue, { color: '#056B38', fontWeight: '800' }]}>
               {formatCurrency(calcResult.total)}
             </Text>
@@ -539,16 +547,16 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
 
         {/* 4. CARD: PERSONAL DETAILS */}
         <View style={styles.infoCard}>
-          <Text style={styles.cardHeaderTitle}>Personal Details</Text>
+          <Text style={styles.cardHeaderTitle}>{t('details.personalDetails')}</Text>
 
           <View style={styles.infoRow}>
-            <Text style={styles.infoRowLabel}>Father's Name</Text>
-            <Text style={styles.infoRowValue}>{person.fatherName || 'Not provided'}</Text>
+            <Text style={styles.infoRowLabel}>{t('common.fatherName')}</Text>
+            <Text style={styles.infoRowValue}>{person.fatherName || t('common.notProvided')}</Text>
           </View>
 
           {hasAddress && (
             <View style={styles.infoRow}>
-              <Text style={styles.infoRowLabel}>Address</Text>
+              <Text style={styles.infoRowLabel}>{t('common.address')}</Text>
               <Text style={[styles.infoRowValue, { flex: 1, textAlign: 'right' }]} numberOfLines={2}>
                 {[
                   person.village,
@@ -566,7 +574,7 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
 
           {!!cleanNotes(person.notes) && (
             <View style={[styles.infoRow, { borderBottomWidth: 0 }]}>
-              <Text style={styles.infoRowLabel}>Notes</Text>
+              <Text style={styles.infoRowLabel}>{t('common.notes')}</Text>
               <Text style={[styles.infoRowValue, { flex: 1, textAlign: 'right' }]}>{cleanNotes(person.notes)}</Text>
             </View>
           )}
@@ -576,14 +584,14 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
         {!!person.paymentScreenshot && (
           <View style={styles.infoCard}>
             <View style={styles.screenshotHeaderRow}>
-              <Text style={[styles.cardHeaderTitle, { marginBottom: 0 }]}>Payment Screenshot</Text>
+              <Text style={[styles.cardHeaderTitle, { marginBottom: 0 }]}>{t('details.paymentScreenshot')}</Text>
               <TouchableOpacity
                 style={styles.shareScreenshotBtn}
                 onPress={() => sharePaymentScreenshot(person.paymentScreenshot!, person.name)}
                 activeOpacity={0.7}
               >
                 <Ionicons name="share-social-outline" size={15} color="#056B38" style={{ marginRight: 4 }} />
-                <Text style={styles.shareScreenshotBtnText}>Share</Text>
+                <Text style={styles.shareScreenshotBtnText}>{t('common.share')}</Text>
               </TouchableOpacity>
             </View>
             <Image source={{ uri: person.paymentScreenshot }} style={styles.screenshotImage} />
@@ -593,7 +601,7 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
               activeOpacity={0.8}
             >
               <Ionicons name="share-social" size={16} color="#056B38" style={{ marginRight: 6 }} />
-              <Text style={styles.shareScreenshotFullBtnText}>Share Screenshot</Text>
+              <Text style={styles.shareScreenshotFullBtnText}>{t('common.shareScreenshot')}</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -618,7 +626,7 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
             <Ionicons name="calculator-outline" size={20} color="#7C3AED" />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={styles.calcTileTitle}>Open in Interest Calculator</Text>
+            <Text style={styles.calcTileTitle}>{t('details.openCalculator')}</Text>
             <Text style={styles.calcTileSubtitle}>
               {calcResult.years > 0 ? `${calcResult.years}y ` : ''}
               {calcResult.months}m {calcResult.days}d duration ({formatCurrency(calcResult.interest)} interest)
@@ -629,15 +637,15 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
 
         {/* 7. CARD: PAYMENT SUMMARY (Matching Pic 4) */}
         <View style={styles.infoCard}>
-          <Text style={styles.cardHeaderTitle}>Payment Summary</Text>
+          <Text style={styles.cardHeaderTitle}>{t('details.paymentSummary')}</Text>
 
           <View style={styles.infoRow}>
-            <Text style={styles.infoRowLabel}>Paid Amount</Text>
+            <Text style={styles.infoRowLabel}>{t('details.paidAmount')}</Text>
             <Text style={styles.infoRowValue}>{formatCurrency(paidAmount)}</Text>
           </View>
 
           <View style={[styles.infoRow, { borderBottomWidth: 0 }]}>
-            <Text style={styles.infoRowLabel}>Remaining Amount</Text>
+            <Text style={styles.infoRowLabel}>{t('details.remainingAmount')}</Text>
             <Text style={[styles.infoRowValue, { color: isCompleted ? '#16A34A' : '#D97706' }]}>
               {formatCurrency(remainingAmount)}
             </Text>
@@ -665,7 +673,7 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
               activeOpacity={0.85}
             >
               <Ionicons name="add-circle" size={19} color="#FFFFFF" style={{ marginRight: 6 }} />
-              <Text style={styles.recordReturnBtnText}>Record Partial Return</Text>
+              <Text style={styles.recordReturnBtnText}>{t('details.recordPartialReturn')}</Text>
             </TouchableOpacity>
           )}
         </View>
@@ -673,11 +681,11 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
         {/* 8. CARD: RETURN HISTORY */}
         <View style={styles.infoCard}>
           <View style={styles.returnHistoryHeaderRow}>
-            <Text style={[styles.cardHeaderTitle, { marginBottom: 0 }]}>Return History</Text>
+            <Text style={[styles.cardHeaderTitle, { marginBottom: 0 }]}>{t('details.returnHistory')}</Text>
             {person.repayments && person.repayments.length > 0 && (
               <View style={styles.returnCountBadge}>
                 <Text style={styles.returnCountBadgeText}>
-                  {person.repayments.length} {person.repayments.length === 1 ? 'payment' : 'payments'}
+                  {person.repayments.length} {person.repayments.length === 1 ? t('details.payment') : t('details.payments')}
                 </Text>
               </View>
             )}
@@ -712,7 +720,7 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
                     activeOpacity={0.75}
                   >
                     <Ionicons name="image-outline" size={16} color="#056B38" />
-                    <Text style={styles.repProofBtnText}>Proof</Text>
+                    <Text style={styles.repProofBtnText}>{t('common.proof')}</Text>
                   </TouchableOpacity>
                 )}
 
@@ -730,7 +738,7 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
           ) : (
             <View style={styles.emptyRepaymentsBox}>
               <Ionicons name="receipt-outline" size={26} color="#CBD5E1" />
-              <Text style={styles.emptyRepaymentsText}>No partial returns recorded yet.</Text>
+              <Text style={styles.emptyRepaymentsText}>{t('details.noRepayments')}</Text>
             </View>
           )}
         </View>
@@ -771,7 +779,7 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
                 onPress={handleUpdateStatus}
                 activeOpacity={0.85}
               >
-                <Text style={styles.primaryActionBtnText}>Mark Complete</Text>
+                <Text style={styles.primaryActionBtnText}>{t('details.markComplete')}</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -779,7 +787,7 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
                 onPress={() => navigation.navigate('EditPerson', { id: person.id || (person as any)._id || '' })}
                 activeOpacity={0.85}
               >
-                <Text style={styles.secondaryActionBtnText}>Edit</Text>
+                <Text style={styles.secondaryActionBtnText}>{t('common.edit')}</Text>
               </TouchableOpacity>
             </>
           ) : (
@@ -806,14 +814,14 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
           />
           <View style={styles.returnModalCard}>
             <View style={styles.returnModalHandle} />
-            <Text style={styles.returnModalTitle}>Record Partial Return</Text>
+            <Text style={styles.returnModalTitle}>{t('details.recordPartialReturn')}</Text>
             <Text style={styles.returnModalSubtitle}>
-              Remaining balance: {formatCurrency(remainingAmount)}
+              {t('details.remainingBalance')} {formatCurrency(remainingAmount)}
             </Text>
 
             {/* Return Amount Input */}
             <View style={styles.returnInputGroup}>
-              <Text style={styles.returnFieldLabel}>Return Amount (₹) *</Text>
+              <Text style={styles.returnFieldLabel}>{t('details.returnAmountLabel')}</Text>
               <View style={styles.returnInputBox}>
                 <Text style={styles.rupeePrefix}>₹</Text>
                 <TextInput
@@ -829,7 +837,7 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
 
             {/* Given / Return Date */}
             <View style={styles.returnInputGroup}>
-              <Text style={styles.returnFieldLabel}>Return Date *</Text>
+              <Text style={styles.returnFieldLabel}>{t('details.returnDateLabel')}</Text>
               {Platform.OS === 'web' ? (
                 React.createElement('input', {
                   type: 'date',
@@ -893,7 +901,7 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
 
             {/* Notes (Optional) */}
             <View style={styles.returnInputGroup}>
-              <Text style={styles.returnFieldLabel}>Notes (Optional)</Text>
+              <Text style={styles.returnFieldLabel}>{t('common.notesOptional')}</Text>
               <View style={[styles.returnInputBox, { height: 64, alignItems: 'flex-start', paddingVertical: 8 }]}>
                 <TextInput
                   style={[styles.returnTextInput, { textAlignVertical: 'top' }]}
@@ -908,7 +916,7 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
 
             {/* Payment Screenshot Proof */}
             <View style={styles.returnInputGroup}>
-              <Text style={styles.returnFieldLabel}>Payment Screenshot Proof</Text>
+              <Text style={styles.returnFieldLabel}>{t('details.proofLabel')}</Text>
               {returnProof ? (
                 <View style={styles.proofThumbRow}>
                   <Image source={{ uri: returnProof }} style={styles.proofThumb} />
@@ -930,7 +938,7 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
               ) : (
                 <TouchableOpacity style={styles.returnAttachBtn} onPress={pickProofImage} activeOpacity={0.75}>
                   <Ionicons name="camera-outline" size={18} color="#056B38" style={{ marginRight: 6 }} />
-                  <Text style={styles.returnAttachText}>Attach Receipt / UPI Screenshot</Text>
+                  <Text style={styles.returnAttachText}>{t('details.attachProof')}</Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -942,7 +950,7 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
                 onPress={() => setReturnModalVisible(false)}
                 activeOpacity={0.75}
               >
-                <Text style={styles.returnModalCancelText}>Cancel</Text>
+                <Text style={styles.returnModalCancelText}>{t('common.cancel')}</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -954,7 +962,7 @@ export const PersonDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
                 {submittingReturn ? (
                   <ActivityIndicator color="#FFFFFF" size="small" />
                 ) : (
-                  <Text style={styles.returnModalSubmitText}>Save Return</Text>
+                  <Text style={styles.returnModalSubmitText}>{t('details.saveReturn')}</Text>
                 )}
               </TouchableOpacity>
             </View>

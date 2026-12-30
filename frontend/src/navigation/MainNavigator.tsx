@@ -18,11 +18,7 @@ import { PersonDetailsScreen } from '../screens/PersonDetailsScreen';
 import { LenderRecordsScreen } from '../screens/LenderRecordsScreen';
 import { AddLenderRecordScreen } from '../screens/AddLenderRecordScreen';
 import { LenderRecordDetailsScreen } from '../screens/LenderRecordDetailsScreen';
-import { NotificationsScreen } from '../screens/NotificationsScreen';
-import { NotificationDetailsScreen } from '../screens/NotificationDetailsScreen';
 import { EditLenderRecordScreen } from '../screens/EditLenderRecordScreen';
-import { IncomingRequestsScreen } from '../screens/IncomingRequestsScreen';
-import { IncomingRequestDetailsScreen } from '../screens/IncomingRequestDetailsScreen';
 import { PersonalRecordsScreen } from '../screens/PersonalRecordsScreen';
 import { AddPersonalRecordScreen } from '../screens/AddPersonalRecordScreen';
 import { PersonalRecordDetailsScreen } from '../screens/PersonalRecordDetailsScreen';
@@ -99,10 +95,6 @@ export const MainNavigator = () => {
       <Stack.Screen name="AddLenderRecord" component={AddLenderRecordScreen} options={{ headerShown: false }} />
       <Stack.Screen name="EditLenderRecord" component={EditLenderRecordScreen} options={{ headerShown: false }} />
       <Stack.Screen name="LenderRecordDetails" component={LenderRecordDetailsScreen} options={{ headerShown: false }} />
-      <Stack.Screen name="Notifications" component={NotificationsScreen} options={{ headerShown: false }} />
-      <Stack.Screen name="NotificationDetails" component={NotificationDetailsScreen} options={{ headerShown: false }} />
-      <Stack.Screen name="IncomingRequests" component={IncomingRequestsScreen} options={{ headerShown: false }} />
-      <Stack.Screen name="IncomingRequestDetails" component={IncomingRequestDetailsScreen} options={{ headerShown: false }} />
       <Stack.Screen name="PersonalRecords" component={PersonalRecordsScreen} options={{ headerShown: false }} />
       <Stack.Screen name="AddPersonalRecord" component={AddPersonalRecordScreen} options={{ headerShown: false }} />
       <Stack.Screen name="PersonalRecordDetails" component={PersonalRecordDetailsScreen} options={{ headerShown: false }} />

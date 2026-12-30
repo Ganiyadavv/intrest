@@ -21,6 +21,7 @@ import { Loading } from '../components/Loading';
 import { ErrorMessage } from '../components/ErrorMessage';
 import { formatCurrency } from '../utils/currency';
 import { getUser } from '../storage/storage';
+import { useLanguage } from '../contexts/LanguageContext';
 
 type LenderRecordsScreenNavigationProp = NativeStackNavigationProp<MainStackParamList, 'LenderRecords'>;
 
@@ -47,6 +48,7 @@ const getAvatarColor = (name: string) => {
 };
 
 export const LenderRecordsScreen: React.FC<Props> = ({ navigation }) => {
+  const { t } = useLanguage();
   const [records, setRecords] = useState<LenderRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -99,20 +101,20 @@ export const LenderRecordsScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const renderStatusBadge = (status: string) => {
-    let label = 'Pending';
+    let label = t('common.pending');
     let bg = '#FEF3C7';
     let color = '#D97706';
 
     if (status === 'ACCEPTED') {
-      label = 'Accepted';
+      label = t('common.accepted');
       bg = '#DCFCE7';
       color = '#16A34A';
     } else if (status === 'COMPLETED') {
-      label = 'Completed';
+      label = t('common.completed');
       bg = '#DCFCE7';
       color = '#15803D';
     } else if (status === 'REJECTED') {
-      label = 'Rejected';
+      label = t('common.rejected');
       bg = '#FEE2E2';
       color = '#DC2626';
     }
@@ -143,8 +145,8 @@ export const LenderRecordsScreen: React.FC<Props> = ({ navigation }) => {
 
     const rateText =
       item.interestRate && Number(item.interestRate) > 0
-        ? `${item.interestRate}% / month`
-        : '0% (No Interest)';
+        ? `${item.interestRate}% / ${t('common.month')}`
+        : t('common.noInterest');
 
     return (
       <TouchableOpacity
@@ -190,15 +192,8 @@ export const LenderRecordsScreen: React.FC<Props> = ({ navigation }) => {
         >
           <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Lender Records</Text>
-        <TouchableOpacity
-          style={styles.incomingShortcutBtn}
-          onPress={() => navigation.navigate('IncomingRequests')}
-          activeOpacity={0.7}
-        >
-          <Ionicons name="mail-unread-outline" size={16} color="#FFFFFF" style={{ marginRight: 4 }} />
-          <Text style={styles.incomingShortcutText}>Requests</Text>
-        </TouchableOpacity>
+        <Text style={styles.headerTitle}>{t('lender.title')}</Text>
+        <View style={{ width: 40 }} />
       </View>
 
       {/* 2. MAIN CONTENT AREA */}
@@ -209,7 +204,7 @@ export const LenderRecordsScreen: React.FC<Props> = ({ navigation }) => {
             <Ionicons name="search-outline" size={18} color="#94A3B8" style={styles.searchIcon} />
             <TextInput
               style={[styles.searchInput, { outlineStyle: 'none' } as any]}
-              placeholder="Search lenders..."
+              placeholder={t('lender.searchPlaceholder')}
               placeholderTextColor="#94A3B8"
               value={searchQuery}
               onChangeText={setSearchQuery}
@@ -246,12 +241,12 @@ export const LenderRecordsScreen: React.FC<Props> = ({ navigation }) => {
             {(['ALL', 'PENDING', 'ACCEPTED', 'COMPLETED'] as const).map((status) => {
               const label =
                 status === 'ALL'
-                  ? 'All'
+                  ? t('common.all')
                   : status === 'PENDING'
-                    ? 'Pending'
+                    ? t('common.pending')
                     : status === 'ACCEPTED'
-                      ? 'Accepted'
-                      : 'Completed';
+                      ? t('common.accepted')
+                      : t('common.completed');
               const isActive = statusFilter === status;
               return (
                 <TouchableOpacity
@@ -289,11 +284,11 @@ export const LenderRecordsScreen: React.FC<Props> = ({ navigation }) => {
                   <View style={styles.emptyIconCircle}>
                     <Ionicons name="wallet-outline" size={40} color="#94A3B8" />
                   </View>
-                  <Text style={styles.emptyTitle}>No lenders found</Text>
+                  <Text style={styles.emptyTitle}>{t('lender.emptyTitle')}</Text>
                   <Text style={styles.emptySubtitle}>
                     {searchQuery.length > 0 || statusFilter !== 'ALL'
-                      ? 'Try clearing your search or status filter.'
-                      : 'Tap "+ Add Lender" below to create your first lender record.'}
+                      ? t('lender.emptySubSearch')
+                      : t('lender.emptySubNew')}
                   </Text>
                 </View>
               ) : null
@@ -310,7 +305,7 @@ export const LenderRecordsScreen: React.FC<Props> = ({ navigation }) => {
           onPress={() => navigation.navigate('AddLenderRecord')}
         >
           <Ionicons name="add" size={20} color="#FFFFFF" style={{ marginRight: 6 }} />
-          <Text style={styles.addLenderBtnText}>Add Lender</Text>
+          <Text style={styles.addLenderBtnText}>{t('lender.addButton')}</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>

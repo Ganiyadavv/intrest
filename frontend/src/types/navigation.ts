@@ -53,16 +53,6 @@ export type MainStackParamList = {
   AddLenderRecord: undefined;
   EditLenderRecord: { id: string };
   LenderRecordDetails: { id: string };
-  Notifications: undefined;
-  NotificationDetails: { id: string };
-  IncomingRequests: undefined;
-  IncomingRequestDetails: { 
-    id?: string; // notificationId if coming from notification
-    requestId?: number | string; 
-    recordType?: 'LENDER_RECORD' | 'PERSON_RECORD';
-    senderName?: string;
-    senderUserId?: string;
-  };
   PersonalRecords: undefined;
   AddPersonalRecord: undefined;
   EditPersonalRecord: { id: string };

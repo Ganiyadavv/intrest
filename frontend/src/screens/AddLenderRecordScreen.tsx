@@ -22,6 +22,7 @@ import { SuccessMessage } from '../components/SuccessMessage';
 import { lenderRecordService } from '../services/lenderRecordService';
 import { Ionicons } from '@expo/vector-icons';
 import { getUser } from '../storage/storage';
+import { useLanguage } from '../contexts/LanguageContext';
 
 type AddLenderRecordNavigationProp = NativeStackNavigationProp<MainStackParamList, 'AddLenderRecord'>;
 
@@ -30,12 +31,12 @@ interface Props {
 }
 
 export const AddLenderRecordScreen: React.FC<Props> = ({ navigation }) => {
+  const { t } = useLanguage();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
   // Form State
-  const [userId, setUserId] = useState('');
   const [name, setName] = useState('');
   const [fatherName, setFatherName] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
@@ -89,11 +90,6 @@ export const AddLenderRecordScreen: React.FC<Props> = ({ navigation }) => {
   const validateForm = () => {
     const newErrors: { [key: string]: string } = {};
 
-    let formattedUserId = userId.trim().toUpperCase();
-    if (formattedUserId && !/^USR-[A-Z0-9]{8}$/.test(formattedUserId)) {
-      newErrors.userId = 'Invalid User ID format. Example: USR-7K4M9X2Q';
-    }
-
     if (!name.trim()) newErrors.name = 'Lender name is required.';
 
     const phoneRegex = /^\d{10}$/;
@@ -130,11 +126,6 @@ export const AddLenderRecordScreen: React.FC<Props> = ({ navigation }) => {
 
     try {
       const formData = new FormData();
-
-      let formattedUserId = userId.trim().toUpperCase();
-      if (formattedUserId) {
-        formData.append('userId', formattedUserId);
-      }
 
       formData.append('name', name);
       formData.append('phoneNumber', phoneNumber);
@@ -204,7 +195,7 @@ export const AddLenderRecordScreen: React.FC<Props> = ({ navigation }) => {
         >
           <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Add Lender Record</Text>
+        <Text style={styles.headerTitle}>{t('lender.addTitle')}</Text>
         <View style={styles.headerSpacer} />
       </View>
 
@@ -225,7 +216,7 @@ export const AddLenderRecordScreen: React.FC<Props> = ({ navigation }) => {
           <View style={styles.formCard}>
             {/* Lender Name */}
             <View style={styles.fieldGroup}>
-              <Text style={styles.fieldLabel}>Lender Name *</Text>
+              <Text style={styles.fieldLabel}>{t('lender.nameLabel')}</Text>
               <View
                 style={[
                   styles.inputBox,
@@ -252,7 +243,7 @@ export const AddLenderRecordScreen: React.FC<Props> = ({ navigation }) => {
 
             {/* Phone Number */}
             <View style={styles.fieldGroup}>
-              <Text style={styles.fieldLabel}>Phone Number *</Text>
+              <Text style={styles.fieldLabel}>{t('common.phoneNumber')} *</Text>
               <View
                 style={[
                   styles.inputBox,
@@ -280,7 +271,7 @@ export const AddLenderRecordScreen: React.FC<Props> = ({ navigation }) => {
 
             {/* Amount Received */}
             <View style={styles.fieldGroup}>
-              <Text style={styles.fieldLabel}>Amount Received *</Text>
+              <Text style={styles.fieldLabel}>{t('lender.amountReceived')} *</Text>
               <View
                 style={[
                   styles.inputBox,
@@ -308,7 +299,7 @@ export const AddLenderRecordScreen: React.FC<Props> = ({ navigation }) => {
 
             {/* Interest Rate (% per month) */}
             <View style={styles.fieldGroup}>
-              <Text style={styles.fieldLabel}>Interest Rate (% per month) *</Text>
+              <Text style={styles.fieldLabel}>{t('details.interestRate')} (% / {t('common.month')}) *</Text>
               <View
                 style={[
                   styles.inputBox,
@@ -384,37 +375,6 @@ export const AddLenderRecordScreen: React.FC<Props> = ({ navigation }) => {
                   )}
                 </>
               )}
-            </View>
-
-            {/* Link User ID (Optional) */}
-            <View style={styles.fieldGroup}>
-              <Text style={styles.fieldLabel}>User ID (Optional)</Text>
-              <View
-                style={[
-                  styles.inputBox,
-                  focusedField === 'userId' && styles.inputBoxFocused,
-                  errors.userId ? styles.inputBoxError : null,
-                ]}
-              >
-                <Ionicons name="link-outline" size={18} color="#94A3B8" style={styles.inputIconLeft} />
-                <TextInput
-                  style={[styles.textInput, { outlineStyle: 'none' } as any]}
-                  placeholder="USR-XXXXXXXX"
-                  placeholderTextColor="#94A3B8"
-                  value={userId}
-                  onFocus={() => setFocusedField('userId')}
-                  onBlur={() => setFocusedField(null)}
-                  onChangeText={(text) => {
-                    setUserId(text.toUpperCase());
-                    if (errors.userId) setErrors({ ...errors, userId: '' });
-                  }}
-                  autoCapitalize="characters"
-                />
-              </View>
-              <Text style={styles.fieldHelperText}>
-                If provided, a notification will be sent to this user.
-              </Text>
-              {errors.userId ? <Text style={styles.errorText}>{errors.userId}</Text> : null}
             </View>
 
             {/* Notes (Optional) */}
@@ -611,7 +571,7 @@ export const AddLenderRecordScreen: React.FC<Props> = ({ navigation }) => {
               activeOpacity={0.85}
             >
               <Text style={styles.saveBtnText}>
-                {saving ? 'Saving...' : 'Save Lender Record'}
+                {saving ? 'Saving...' : t('lender.saveButton')}
               </Text>
             </TouchableOpacity>
           </View>

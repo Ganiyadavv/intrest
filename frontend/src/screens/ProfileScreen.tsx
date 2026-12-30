@@ -19,6 +19,7 @@ import { Loading } from '../components/Loading';
 import { ErrorMessage } from '../components/ErrorMessage';
 import { ProfileImage } from '../components/ProfileImage';
 import * as Clipboard from 'expo-clipboard';
+import { useLanguage } from '../contexts/LanguageContext';
 
 type ProfileScreenNavigationProp = NativeStackNavigationProp<MainStackParamList, 'Profile'>;
 
@@ -27,6 +28,7 @@ interface Props {
 }
 
 export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
+  const { t } = useLanguage();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -101,10 +103,10 @@ export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
           <TouchableOpacity onPress={() => navigation.goBack()} style={styles.headerIconBtn}>
             <Ionicons name="arrow-back" size={22} color="#FFFFFF" />
           </TouchableOpacity>
-          <Text style={styles.appBarTitle}>My Profile</Text>
+          <Text style={styles.appBarTitle}>{t('profile.title')}</Text>
           <View style={{ width: 38 }} />
         </View>
-        <Loading fullScreen message="Loading Profile..." />
+        <Loading fullScreen message={t('profile.loading')} />
       </SafeAreaView>
     );
   }
@@ -128,7 +130,7 @@ export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
           </View>
           <View style={styles.brandTextCol}>
             <Text style={styles.brandTitleText}>DhanaMitra</Text>
-            <Text style={styles.brandSubtitleText}>My Profile</Text>
+            <Text style={styles.brandSubtitleText}>{t('profile.title')}</Text>
           </View>
         </View>
 

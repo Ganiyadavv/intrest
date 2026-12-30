@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,6 +8,7 @@ import {
   Image,
   ImageBackground,
   Platform,
+  Modal,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -25,6 +26,7 @@ interface Props {
 
 export const PublicHomeScreen: React.FC<Props> = ({ navigation }) => {
   const { language, setLanguage, t } = useLanguage();
+  const [langModalVisible, setLangModalVisible] = useState(false);
 
   useEffect(() => {
     warmUpBackend();
@@ -56,12 +58,12 @@ export const PublicHomeScreen: React.FC<Props> = ({ navigation }) => {
           <View style={styles.headerActions}>
             <TouchableOpacity
               style={styles.languagePill}
-              onPress={() => setLanguage(language === 'en' ? 'te' : 'en')}
+              onPress={() => setLangModalVisible(true)}
               activeOpacity={0.7}
             >
               <Ionicons name="globe-outline" size={14} color="#FFFFFF" style={{ marginRight: 4 }} />
               <Text style={styles.languagePillText}>
-                {language === 'en' ? 'English' : 'తెలుగు'}
+                {language === 'en' ? 'English' : language === 'te' ? 'తెలుగు' : 'हिंदी'}
               </Text>
               <Ionicons name="chevron-down" size={12} color="#FFFFFF" style={{ marginLeft: 3 }} />
             </TouchableOpacity>
@@ -240,6 +242,58 @@ export const PublicHomeScreen: React.FC<Props> = ({ navigation }) => {
           </View>
         </ScrollView>
       </ImageBackground>
+
+      {/* LANGUAGE DROPDOWN MODAL */}
+      <Modal
+        visible={langModalVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setLangModalVisible(false)}
+      >
+        <TouchableOpacity
+          style={styles.langModalOverlay}
+          activeOpacity={1}
+          onPress={() => setLangModalVisible(false)}
+        >
+          <View style={styles.langDropdownCard}>
+            <Text style={styles.langDropdownTitle}>Select Language</Text>
+            {[
+              { code: 'en' as const, label: 'English' },
+              { code: 'te' as const, label: 'తెలుగు (Telugu)' },
+              { code: 'hi' as const, label: 'हिंदी (Hindi)' },
+            ].map((opt, idx) => {
+              const isSelected = language === opt.code;
+              return (
+                <TouchableOpacity
+                  key={opt.code}
+                  style={[
+                    styles.langOptionRow,
+                    isSelected && styles.langOptionRowSelected,
+                    idx === 2 && { borderBottomWidth: 0 },
+                  ]}
+                  onPress={() => {
+                    setLanguage(opt.code);
+                    setLangModalVisible(false);
+                  }}
+                  activeOpacity={0.7}
+                >
+                  <Text
+                    style={[
+                      styles.langOptionText,
+                      isSelected && styles.langOptionTextSelected,
+                    ]}
+                  >
+                    {opt.label}
+                  </Text>
+                  {isSelected && (
+                    <Ionicons name="checkmark-circle" size={18} color="#056B38" />
+                  )}
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        </TouchableOpacity>
+      </Modal>
     </SafeAreaView>
   );
 };
@@ -627,5 +681,51 @@ const styles = StyleSheet.create({
     color: '#056B38',
     fontSize: 12,
     fontWeight: '600',
+  },
+  langModalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(15, 23, 42, 0.45)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 24,
+  },
+  langDropdownCard: {
+    width: '100%',
+    maxWidth: 320,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    padding: 16,
+    ...Platform.select({
+      web: { boxShadow: '0 8px 30px rgba(0,0,0,0.16)' },
+    }),
+  },
+  langDropdownTitle: {
+    fontSize: 15,
+    fontWeight: '800',
+    color: '#1E293B',
+    marginBottom: 10,
+    paddingHorizontal: 4,
+  },
+  langOptionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 12,
+    paddingHorizontal: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F1F5F9',
+    borderRadius: 10,
+  },
+  langOptionRowSelected: {
+    backgroundColor: '#ECFDF5',
+  },
+  langOptionText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#334155',
+  },
+  langOptionTextSelected: {
+    color: '#056B38',
+    fontWeight: '700',
   },
 });

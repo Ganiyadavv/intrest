@@ -20,8 +20,6 @@ import { PersonRecord } from '../types/personRecord';
 import { LenderRecord } from '../types/lenderRecord';
 import { personRecordService } from '../services/personRecordService';
 import { lenderRecordService } from '../services/lenderRecordService';
-import { notificationService } from '../services/notificationService';
-import { requestService } from '../services/requestService';
 import { userService } from '../services/userService';
 import { API_BASE_URL } from '../config/apiConfig';
 import { formatCurrency } from '../utils/currency';
@@ -53,10 +51,9 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
   const [loading, setLoading] = useState(true);
   const [personRecords, setPersonRecords] = useState<PersonRecord[]>([]);
   const [lenderRecords, setLenderRecords] = useState<LenderRecord[]>([]);
-  const [unreadCount, setUnreadCount] = useState(0);
-  const [pendingRequestsCount, setPendingRequestsCount] = useState(0);
   const [addModalVisible, setAddModalVisible] = useState(false);
   const [menuModalVisible, setMenuModalVisible] = useState(false);
+  const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const [profileImgError, setProfileImgError] = useState(false);
   const { language, setLanguage, t } = useLanguage();
 
@@ -82,11 +79,9 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
         setUser(storedUser);
       }
 
-      const [borrowers, lenders, notifications, incoming, freshProfile] = await Promise.all([
+      const [borrowers, lenders, freshProfile] = await Promise.all([
         personRecordService.getPersonRecords().catch(() => []),
         lenderRecordService.getLenderRecords().catch(() => []),
-        notificationService.getNotifications().catch(() => []),
-        requestService.getIncomingRequests().catch(() => []),
         userService.getProfile().catch(() => null),
       ]);
 
@@ -119,16 +114,6 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
 
       setPersonRecords(filterDashboardRecords(borrowers));
       setLenderRecords(filterDashboardRecords(lenders));
-
-      const unread = Array.isArray(notifications)
-        ? notifications.filter((n: any) => n.isRead === false || n.status === 'UNREAD').length
-        : 0;
-      setUnreadCount(unread);
-
-      const pendingIncoming = Array.isArray(incoming)
-        ? incoming.filter((r: any) => r.status === 'PENDING').length
-        : 0;
-      setPendingRequestsCount(pendingIncoming);
     } catch (error) {
       console.log('Error loading dashboard data', error);
     } finally {
@@ -258,23 +243,8 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
           </View>
         </View>
 
-        {/* Right Action Icons: Notification Bell & Profile Avatar */}
+        {/* Right Action Icons: Profile Avatar */}
         <View style={styles.topRightIcons}>
-          <TouchableOpacity
-            style={styles.iconCircleBtn}
-            onPress={() => navigation.navigate('Notifications')}
-            activeOpacity={0.7}
-          >
-            <Ionicons name="notifications-outline" size={22} color="#FFFFFF" />
-            {unreadCount > 0 && (
-              <View style={styles.bellBadge}>
-                <Text style={styles.bellBadgeText}>
-                  {unreadCount > 99 ? '99+' : unreadCount}
-                </Text>
-              </View>
-            )}
-          </TouchableOpacity>
-
           <TouchableOpacity
             style={styles.profileAvatarCircle}
             onPress={() => navigation.navigate('Profile')}
@@ -321,32 +291,6 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
             />
           </View>
 
-          {/* 2.1 PENDING INCOMING REQUESTS NOTIFICATION BANNER */}
-          {pendingRequestsCount > 0 && (
-            <TouchableOpacity
-              style={styles.pendingIncomingBanner}
-              onPress={() => navigation.navigate('IncomingRequests')}
-              activeOpacity={0.85}
-            >
-              <View style={styles.pendingIncomingLeft}>
-                <View style={styles.pendingIncomingIconBox}>
-                  <Ionicons name="mail-unread" size={20} color="#FFFFFF" />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.pendingIncomingTitle}>
-                    {pendingRequestsCount === 1 ? '1 Pending Request' : `${pendingRequestsCount} Pending Requests`}
-                  </Text>
-                  <Text style={styles.pendingIncomingSubtitle}>
-                    Review loan requests waiting for your approval
-                  </Text>
-                </View>
-              </View>
-              <View style={styles.pendingIncomingAction}>
-                <Text style={styles.pendingIncomingActionText}>Review</Text>
-                <Ionicons name="arrow-forward" size={13} color="#056B38" />
-              </View>
-            </TouchableOpacity>
-          )}
 
           {/* 3. QUICK TOOLS SECTION */}
           <View style={styles.sectionHeaderRow}>
@@ -766,7 +710,10 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
         <TouchableOpacity
           style={styles.modalOverlay}
           activeOpacity={1}
-          onPress={() => setMenuModalVisible(false)}
+          onPress={() => {
+            setLangDropdownOpen(false);
+            setMenuModalVisible(false);
+          }}
         >
           <View style={styles.modalContentCard}>
             <View style={styles.modalDragHandle} />
@@ -785,56 +732,59 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
 
             <TouchableOpacity
               style={styles.menuItemRow}
-              onPress={() => {
-                setMenuModalVisible(false);
-                navigation.navigate('IncomingRequests');
-              }}
-            >
-              <Ionicons name="mail-unread-outline" size={22} color="#056B38" />
-              <View style={{ flex: 1, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                <Text style={styles.menuItemText}>Requests</Text>
-                {pendingRequestsCount > 0 && (
-                  <View style={{ backgroundColor: '#DC2626', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 10 }}>
-                    <Text style={{ color: '#FFFFFF', fontSize: 11, fontWeight: '800' }}>{pendingRequestsCount}</Text>
-                  </View>
-                )}
-              </View>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.menuItemRow}
-              onPress={() => {
-                setMenuModalVisible(false);
-                navigation.navigate('PersonalRecords');
-              }}
-            >
-              <FontAwesome5 name="handshake" size={18} color="#056B38" solid style={{ width: 22, textAlign: 'center' }} />
-              <Text style={styles.menuItemText}>{t('menu.personalRecords')}</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.menuItemRow}
-              onPress={() => {
-                setMenuModalVisible(false);
-                navigation.navigate('SearchUser');
-              }}
-            >
-              <Ionicons name="search-outline" size={22} color="#056B38" />
-              <Text style={styles.menuItemText}>{t('menu.searchUsers')}</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.menuItemRow}
-              onPress={() => {
-                setLanguage(language === 'en' ? 'te' : 'en');
-                setMenuModalVisible(false);
-              }}
+              onPress={() => setLangDropdownOpen(!langDropdownOpen)}
+              activeOpacity={0.7}
             >
               <Ionicons name="language-outline" size={22} color="#056B38" />
-              <Text style={styles.menuItemText}>
+              <Text style={[styles.menuItemText, { flex: 1 }]}>
                 {t('menu.language')}
               </Text>
+              <Ionicons
+                name={langDropdownOpen ? 'chevron-up' : 'chevron-down'}
+                size={18}
+                color="#64748B"
+              />
             </TouchableOpacity>
+
+            {langDropdownOpen && (
+              <View style={styles.langDropdownBox}>
+                {[
+                  { code: 'en' as const, label: 'English' },
+                  { code: 'te' as const, label: 'తెలుగు (Telugu)' },
+                  { code: 'hi' as const, label: 'हिंदी (Hindi)' },
+                ].map((opt, idx) => {
+                  const isSelected = language === opt.code;
+                  return (
+                    <TouchableOpacity
+                      key={opt.code}
+                      style={[
+                        styles.langOptionRow,
+                        isSelected && styles.langOptionRowSelected,
+                        idx === 2 && { borderBottomWidth: 0 },
+                      ]}
+                      onPress={() => {
+                        setLanguage(opt.code);
+                        setLangDropdownOpen(false);
+                        setMenuModalVisible(false);
+                      }}
+                      activeOpacity={0.7}
+                    >
+                      <Text
+                        style={[
+                          styles.langOptionText,
+                          isSelected && styles.langOptionTextSelected,
+                        ]}
+                      >
+                        {opt.label}
+                      </Text>
+                      {isSelected && (
+                        <Ionicons name="checkmark-circle" size={18} color="#056B38" />
+                      )}
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            )}
 
             <TouchableOpacity
               style={[styles.menuItemRow, { borderBottomWidth: 0 }]}
@@ -1483,5 +1433,34 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '600',
     color: '#1E293B',
+  },
+  langDropdownBox: {
+    backgroundColor: '#F8FAFC',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    marginVertical: 6,
+    overflow: 'hidden',
+  },
+  langOptionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 11,
+    paddingHorizontal: 14,
+    borderBottomWidth: 1,
+    borderBottomColor: '#E2E8F0',
+  },
+  langOptionRowSelected: {
+    backgroundColor: '#ECFDF5',
+  },
+  langOptionText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#334155',
+  },
+  langOptionTextSelected: {
+    color: '#056B38',
+    fontWeight: '700',
   },
 });

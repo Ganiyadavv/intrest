@@ -23,6 +23,7 @@ import { userService } from '../services/userService';
 import { getUser, saveUser } from '../storage/storage';
 import { isValidEmail } from '../utils/validation';
 import { Loading } from '../components/Loading';
+import { useLanguage } from '../contexts/LanguageContext';
 
 type EditProfileScreenNavigationProp = NativeStackNavigationProp<MainStackParamList, 'EditProfile'>;
 
@@ -113,6 +114,7 @@ const processImageForProfile = async (
 };
 
 export const EditProfileScreen: React.FC<Props> = ({ navigation }) => {
+  const { t } = useLanguage();
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [address, setAddress] = useState('');
@@ -249,7 +251,7 @@ export const EditProfileScreen: React.FC<Props> = ({ navigation }) => {
           <Ionicons name="arrow-back" size={22} color="#FFFFFF" />
         </TouchableOpacity>
 
-        <Text style={styles.appBarTitle}>Edit Profile</Text>
+        <Text style={styles.appBarTitle}>{t('profile.editProfile')}</Text>
 
         <View style={{ width: 38 }} />
       </View>

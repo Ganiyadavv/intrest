@@ -26,6 +26,7 @@ import { personalRecordService } from '../services/personalRecordService';
 import { PersonalRecord, PersonalRecordRepayment } from '../types/personalRecord';
 import { formatCurrency } from '../utils/currency';
 import { CustomAlertModal, AlertType } from '../components/CustomAlertModal';
+import { useLanguage } from '../contexts/LanguageContext';
 
 type PersonalRecordDetailsNavigationProp = NativeStackNavigationProp<
   MainStackParamList,
@@ -39,6 +40,7 @@ interface Props {
 }
 
 export const PersonalRecordDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
+  const { t } = useLanguage();
   const { id } = route.params;
 
   const [record, setRecord] = useState<PersonalRecord | null>(null);
@@ -102,7 +104,7 @@ export const PersonalRecordDetailsScreen: React.FC<Props> = ({ navigation, route
     message: 'Are you sure you want to delete this personal record? All return history will be removed.',
     confirmText: 'Delete',
     confirmColor: '#DC2626',
-    onConfirm: () => {},
+    onConfirm: () => { },
   });
 
   const fetchRecordDetails = useCallback(async () => {
@@ -356,7 +358,7 @@ Tracked securely on DhanaMitra.`;
         </TouchableOpacity>
 
         <View style={styles.headerTitleCol}>
-          <Text style={styles.headerTitle}>Personal Record Details</Text>
+          <Text style={styles.headerTitle}>{t('personal.detailsTitle')}</Text>
         </View>
 
         <TouchableOpacity
@@ -492,8 +494,8 @@ Tracked securely on DhanaMitra.`;
                   record.status === 'FULLY_RETURNED'
                     ? styles.statusBadgeFull
                     : record.status === 'PARTIALLY_RETURNED'
-                    ? styles.statusBadgePartial
-                    : styles.statusBadgePending,
+                      ? styles.statusBadgePartial
+                      : styles.statusBadgePending,
                 ]}
               >
                 <Ionicons
@@ -507,8 +509,8 @@ Tracked securely on DhanaMitra.`;
                     record.status === 'FULLY_RETURNED'
                       ? '#15803D'
                       : record.status === 'PARTIALLY_RETURNED'
-                      ? '#056B38'
-                      : '#B45309'
+                        ? '#056B38'
+                        : '#B45309'
                   }
                   style={{ marginRight: 4 }}
                 />
@@ -518,15 +520,15 @@ Tracked securely on DhanaMitra.`;
                     record.status === 'FULLY_RETURNED'
                       ? styles.statusBadgeTextFull
                       : record.status === 'PARTIALLY_RETURNED'
-                      ? styles.statusBadgeTextPartial
-                      : styles.statusBadgeTextPending,
+                        ? styles.statusBadgeTextPartial
+                        : styles.statusBadgeTextPending,
                   ]}
                 >
                   {record.status === 'FULLY_RETURNED'
                     ? 'Fully Returned'
                     : record.status === 'PARTIALLY_RETURNED'
-                    ? 'Partially Returned'
-                    : 'Pending'}
+                      ? 'Partially Returned'
+                      : 'Pending'}
                 </Text>
               </View>
             </View>
@@ -539,13 +541,13 @@ Tracked securely on DhanaMitra.`;
                 activeOpacity={0.85}
               >
                 <Ionicons name="add-circle" size={22} color="#FFFFFF" style={{ marginRight: 8 }} />
-                <Text style={styles.recordReturnBtnText}>+ Record Return</Text>
+                <Text style={styles.recordReturnBtnText}>+ {t('personal.recordReturn')}</Text>
               </TouchableOpacity>
             )}
 
             {/* RETURN HISTORY LIST */}
             <View style={styles.historySection}>
-              <Text style={styles.sectionHeading}>Return History</Text>
+              <Text style={styles.sectionHeading}>{t('details.returnHistory')}</Text>
 
               {record.repayments && record.repayments.length > 0 ? (
                 record.repayments.map((rep) => (

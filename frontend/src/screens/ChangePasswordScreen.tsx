@@ -17,6 +17,7 @@ import { AppButton } from '../components/AppButton';
 import { ErrorMessage } from '../components/ErrorMessage';
 import { SuccessMessage } from '../components/SuccessMessage';
 import { authService } from '../services/authService';
+import { useLanguage } from '../contexts/LanguageContext';
 
 type ChangePasswordScreenNavigationProp = NativeStackNavigationProp<MainStackParamList, 'ChangePassword'>;
 
@@ -25,6 +26,7 @@ interface Props {
 }
 
 export const ChangePasswordScreen: React.FC<Props> = ({ navigation }) => {
+  const { t } = useLanguage();
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -85,7 +87,7 @@ export const ChangePasswordScreen: React.FC<Props> = ({ navigation }) => {
           <Ionicons name="arrow-back" size={22} color="#FFFFFF" />
         </TouchableOpacity>
 
-        <Text style={styles.appBarTitle}>Change Password</Text>
+        <Text style={styles.appBarTitle}>{t('profile.changePassword')}</Text>
 
         <View style={{ width: 38 }} />
       </View>

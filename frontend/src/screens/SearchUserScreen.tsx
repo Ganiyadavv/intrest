@@ -17,8 +17,10 @@ import * as Clipboard from 'expo-clipboard';
 import { userService } from '../services/userService';
 import { User } from '../types/user';
 import { Loading } from '../components/Loading';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const SearchUserScreen: React.FC = () => {
+  const { t } = useLanguage();
   const navigation = useNavigation();
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(false);
@@ -123,8 +125,8 @@ export const SearchUserScreen: React.FC = () => {
             <Ionicons name="leaf" size={10} color="#4ADE80" style={styles.brandLeafIcon} />
           </View>
           <View style={styles.brandTextCol}>
-            <Text style={styles.brandTitleText}>Search User</Text>
-            <Text style={styles.brandSubtitleText}>Find registered members</Text>
+            <Text style={styles.brandTitleText}>{t('search.title')}</Text>
+            <Text style={styles.brandSubtitleText}>{t('search.subtitle')}</Text>
           </View>
         </View>
 
@@ -146,9 +148,9 @@ export const SearchUserScreen: React.FC = () => {
       >
         {/* 2. SEARCH INPUT CARD */}
         <View style={styles.searchCard}>
-          <Text style={styles.searchCardTitle}>Search by Name or User ID</Text>
+          <Text style={styles.searchCardTitle}>{t('search.cardTitle')}</Text>
           <Text style={styles.searchCardSubtitle}>
-            Enter member name or exact User ID (e.g. USR-XXXX) to locate their profile.
+            {t('search.cardSubtitle')}
           </Text>
 
           <View style={[styles.inputContainer, isInputFocused && styles.inputContainerFocused]}>
@@ -211,11 +213,11 @@ export const SearchUserScreen: React.FC = () => {
             disabled={loading}
           >
             {loading ? (
-              <Text style={styles.searchButtonText}>Searching...</Text>
+              <Text style={styles.searchButtonText}>{t('search.searching')}</Text>
             ) : (
               <>
                 <Ionicons name="search" size={18} color="#FFFFFF" style={{ marginRight: 8 }} />
-                <Text style={styles.searchButtonText}>Search User</Text>
+                <Text style={styles.searchButtonText}>{t('search.button')}</Text>
               </>
             )}
           </TouchableOpacity>

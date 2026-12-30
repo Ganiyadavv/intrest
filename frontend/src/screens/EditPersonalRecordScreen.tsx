@@ -22,6 +22,7 @@ import { MainStackParamList } from '../types/navigation';
 import { personalRecordService } from '../services/personalRecordService';
 import { PersonalRelationship } from '../types/personalRecord';
 import { CustomAlertModal, AlertType } from '../components/CustomAlertModal';
+import { useLanguage } from '../contexts/LanguageContext';
 
 type EditPersonalRecordNavigationProp = NativeStackNavigationProp<
   MainStackParamList,
@@ -42,6 +43,7 @@ const RELATIONSHIP_OPTIONS: { label: string; value: PersonalRelationship; icon: 
 ];
 
 export const EditPersonalRecordScreen: React.FC<Props> = ({ navigation, route }) => {
+  const { t } = useLanguage();
   const { id } = route.params;
 
   const [loading, setLoading] = useState(true);
@@ -230,7 +232,7 @@ export const EditPersonalRecordScreen: React.FC<Props> = ({ navigation, route })
         </TouchableOpacity>
 
         <View style={styles.headerTitleCol}>
-          <Text style={styles.headerTitle}>Edit Personal Record</Text>
+          <Text style={styles.headerTitle}>{t('personal.editTitle')}</Text>
         </View>
 
         <View style={{ width: 40 }} />

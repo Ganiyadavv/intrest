@@ -49,7 +49,7 @@ const getAvatarColor = (name: string) => {
 };
 
 export const PersonalRecordsScreen: React.FC<Props> = ({ navigation }) => {
-  const { language } = useLanguage();
+  const { t } = useLanguage();
 
   const [records, setRecords] = useState<PersonalRecord[]>([]);
   const [loading, setLoading] = useState(true);
@@ -152,7 +152,7 @@ export const PersonalRecordsScreen: React.FC<Props> = ({ navigation }) => {
             </View>
 
             <Text style={styles.cardDate}>
-              Given on {formatDate(item.givenDate)}
+              {t('personal.givenOn')} {formatDate(item.givenDate)}
             </Text>
           </View>
 
@@ -162,26 +162,26 @@ export const PersonalRecordsScreen: React.FC<Props> = ({ navigation }) => {
         {/* Amounts & Status */}
         <View style={styles.cardAmountsRow}>
           <View style={styles.amountCol}>
-            <Text style={styles.amountSub}>Given</Text>
+            <Text style={styles.amountSub}>{t('personal.given')}</Text>
             <Text style={styles.amountMain}>{formatCurrency(principal)}</Text>
           </View>
 
           {!isGift ? (
             <>
               <View style={styles.amountCol}>
-                <Text style={styles.amountSub}>Returned</Text>
+                <Text style={styles.amountSub}>{t('personal.returned')}</Text>
                 <Text style={[styles.amountMain, { color: '#16A34A' }]}>{formatCurrency(returned)}</Text>
               </View>
 
               <View style={styles.amountCol}>
-                <Text style={styles.amountSub}>Remaining</Text>
+                <Text style={styles.amountSub}>{t('personal.remaining')}</Text>
                 <Text style={[styles.amountMain, { color: '#EA580C' }]}>{formatCurrency(remaining)}</Text>
               </View>
             </>
           ) : (
             <View style={styles.amountCol}>
-              <Text style={styles.amountSub}>Type</Text>
-              <Text style={[styles.amountMain, { color: '#7E22CE' }]}>Gift / Help</Text>
+              <Text style={styles.amountSub}>{t('personal.type')}</Text>
+              <Text style={[styles.amountMain, { color: '#7E22CE' }]}>{t('personal.giftHelp')}</Text>
             </View>
           )}
         </View>
@@ -210,10 +210,8 @@ export const PersonalRecordsScreen: React.FC<Props> = ({ navigation }) => {
         </TouchableOpacity>
 
         <View style={styles.headerTitleCol}>
-          <Text style={styles.headerTitle}>
-            {language === 'te' ? 'స్నేహితులు & కుటుంబం' : 'Friend & Family'}
-          </Text>
-          <Text style={styles.headerSubtitle}>Interest-free records & gifts</Text>
+          <Text style={styles.headerTitle}>{t('personal.title')}</Text>
+          <Text style={styles.headerSubtitle}>{t('personal.subtitle')}</Text>
         </View>
 
         <TouchableOpacity
@@ -229,21 +227,21 @@ export const PersonalRecordsScreen: React.FC<Props> = ({ navigation }) => {
         {/* SUMMARY STATS BAR */}
         <View style={styles.summaryBar}>
           <View style={styles.summaryCol}>
-            <Text style={styles.summaryLabel}>Total Given</Text>
+            <Text style={styles.summaryLabel}>{t('personal.totalGiven')}</Text>
             <Text style={styles.summaryValuePrincipal}>{formatCurrency(totalGiven)}</Text>
           </View>
 
           <View style={styles.summaryDivider} />
 
           <View style={styles.summaryCol}>
-            <Text style={styles.summaryLabel}>Returned</Text>
+            <Text style={styles.summaryLabel}>{t('personal.returned')}</Text>
             <Text style={styles.summaryValueReturned}>{formatCurrency(totalReturned)}</Text>
           </View>
 
           <View style={styles.summaryDivider} />
 
           <View style={styles.summaryCol}>
-            <Text style={styles.summaryLabel}>Remaining</Text>
+            <Text style={styles.summaryLabel}>{t('personal.remaining')}</Text>
             <Text style={styles.summaryValueRemaining}>{formatCurrency(totalRemaining)}</Text>
           </View>
         </View>
@@ -254,7 +252,7 @@ export const PersonalRecordsScreen: React.FC<Props> = ({ navigation }) => {
             <Ionicons name="search-outline" size={18} color="#64748B" style={{ marginRight: 8 }} />
             <TextInput
               style={styles.searchInput}
-              placeholder="Search by name, relation, notes..."
+              placeholder={t('personal.searchPlaceholder')}
               placeholderTextColor="#94A3B8"
               value={searchQuery}
               onChangeText={setSearchQuery}
@@ -272,14 +270,14 @@ export const PersonalRecordsScreen: React.FC<Props> = ({ navigation }) => {
           {(['ALL', 'PENDING', 'PARTIALLY_RETURNED', 'FULLY_RETURNED', 'GIFT'] as const).map((chip) => {
             const label =
               chip === 'ALL'
-                ? 'All'
+                ? t('common.all')
                 : chip === 'PENDING'
-                ? 'Pending'
+                ? t('common.pending')
                 : chip === 'PARTIALLY_RETURNED'
-                ? 'Partial'
+                ? t('personal.partial')
                 : chip === 'FULLY_RETURNED'
-                ? 'Returned'
-                : 'Gift';
+                ? t('personal.returned')
+                : t('personal.gift');
             const active = filter === chip;
             return (
               <TouchableOpacity
@@ -298,7 +296,7 @@ export const PersonalRecordsScreen: React.FC<Props> = ({ navigation }) => {
         {loading && !refreshing ? (
           <View style={styles.loadingBox}>
             <ActivityIndicator size="large" color="#056B38" />
-            <Text style={styles.loadingTextDark}>Loading records...</Text>
+            <Text style={styles.loadingTextDark}>{t('personal.loading')}</Text>
           </View>
         ) : (
           <FlatList
@@ -323,7 +321,7 @@ export const PersonalRecordsScreen: React.FC<Props> = ({ navigation }) => {
                   activeOpacity={0.8}
                 >
                   <Ionicons name="add-circle" size={18} color="#FFFFFF" style={{ marginRight: 6 }} />
-                  <Text style={styles.emptyAddBtnText}>Add Personal Record</Text>
+                  <Text style={styles.emptyAddBtnText}>{t('personal.addTitle')}</Text>
                 </TouchableOpacity>
               </View>
             }

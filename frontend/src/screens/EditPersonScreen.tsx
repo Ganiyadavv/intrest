@@ -22,6 +22,7 @@ import { SuccessMessage } from '../components/SuccessMessage';
 import { Loading } from '../components/Loading';
 import { personRecordService } from '../services/personRecordService';
 import { Ionicons } from '@expo/vector-icons';
+import { useLanguage } from '../contexts/LanguageContext';
 
 type EditPersonNavigationProp = NativeStackNavigationProp<MainStackParamList, 'EditPerson'>;
 type EditPersonRouteProp = RouteProp<MainStackParamList, 'EditPerson'>;
@@ -62,6 +63,7 @@ const parseDateString = (str: string | null | undefined): Date | null => {
 };
 
 export const EditPersonScreen: React.FC<Props> = ({ navigation, route }) => {
+  const { t } = useLanguage();
   const { id } = route.params;
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -300,7 +302,7 @@ export const EditPersonScreen: React.FC<Props> = ({ navigation, route }) => {
         >
           <Ionicons name="chevron-back" size={24} color="#1E293B" />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Edit Borrower</Text>
+        <Text style={styles.headerTitle}>{t('borrower.editTitle')}</Text>
         <View style={styles.headerSpacer} />
       </View>
 
@@ -717,7 +719,7 @@ export const EditPersonScreen: React.FC<Props> = ({ navigation, route }) => {
               activeOpacity={0.85}
             >
               <Text style={styles.saveBtnText}>
-                {saving ? 'Updating...' : 'Update Borrower'}
+                {saving ? 'Updating...' : t('borrower.updateButton')}
               </Text>
             </TouchableOpacity>
           </View>

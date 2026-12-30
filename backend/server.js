@@ -93,7 +93,7 @@ const pingKeepAlive = () => {
     }).on("error", () => {
       // ignore network errors silently
     });
-  } catch (_) {}
+  } catch (_) { }
 };
 
 setInterval(pingKeepAlive, PING_INTERVAL);
@@ -103,7 +103,7 @@ setTimeout(pingKeepAlive, 15000); // initial ping 15s after startup
 setInterval(async () => {
   try {
     await sequelize.query('SELECT 1;');
-  } catch (_) {}
+  } catch (_) { }
 }, 4 * 60 * 1000); // every 4 minutes
 
 // Authenticate and connect database in background

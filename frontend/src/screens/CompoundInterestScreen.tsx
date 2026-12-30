@@ -17,6 +17,7 @@ import { ErrorMessage } from '../components/ErrorMessage';
 import { calculateCompoundInterest } from '../utils/compoundInterest';
 import { formatCurrency } from '../utils/currency';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useLanguage } from '../contexts/LanguageContext';
 
 type CompoundInterestScreenNavigationProp = NativeStackNavigationProp<any, 'CompoundInterest'>;
 
@@ -25,6 +26,7 @@ interface Props {
 }
 
 export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
+  const { t } = useLanguage();
   const [principal, setPrincipal] = useState('');
   const [ptr, setPtr] = useState('');
   const [years, setYears] = useState('0');
@@ -168,7 +170,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.safeContainer} edges={['top', 'left', 'right']}>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <ImageBackground
         source={require('../../assets/compound-bg.jpg')}
         style={styles.bgImage}
@@ -181,7 +183,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
             style={styles.headerIconBtn}
             activeOpacity={0.7}
           >
-            <Ionicons name="arrow-back" size={21} color="#064E29" />
+            <Ionicons name="arrow-back" size={21} color="#FFFFFF" />
           </TouchableOpacity>
 
           {/* Brand Center */}
@@ -196,7 +198,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
           </View>
 
           <TouchableOpacity onPress={handleReset} style={styles.headerIconBtn} activeOpacity={0.7}>
-            <Ionicons name="reload" size={18} color="#064E29" />
+            <Ionicons name="reload" size={18} color="#FFFFFF" />
           </TouchableOpacity>
         </View>
 
@@ -213,7 +215,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
           {/* 2. TITLE SECTION WITH GRAPHIC ILLUSTRATION (Matching Pic 2) */}
           <View style={styles.titleSection}>
             <View style={styles.titleLeftCol}>
-              <Text style={styles.screenTitle}>Compound Interest</Text>
+              <Text style={styles.screenTitle}>{t('calc.compoundTitle')}</Text>
               <Text style={styles.screenSubtitle}>
                 Calculate compound interest and growth over time
               </Text>
@@ -593,7 +595,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   safeContainer: {
     flex: 1,
-    backgroundColor: '#E1ECE1',
+    backgroundColor: '#0A4224',
   },
   bgImage: {
     flex: 1,
@@ -601,7 +603,7 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   topAppBar: {
-    backgroundColor: 'transparent',
+    backgroundColor: '#0A4224',
     paddingHorizontal: 16,
     paddingVertical: 12,
     flexDirection: 'row',
@@ -612,11 +614,11 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 19,
-    backgroundColor: 'rgba(255, 255, 255, 0.78)',
+    backgroundColor: 'rgba(255, 255, 255, 0.16)',
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#D6E4D6',
+    borderColor: 'rgba(255, 255, 255, 0.25)',
   },
   brandCenter: {
     flexDirection: 'row',
@@ -662,7 +664,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   brandTitleText: {
-    color: '#064E29',
+    color: '#FFFFFF',
     fontSize: 18,
     fontWeight: '800',
     letterSpacing: 0.3,
