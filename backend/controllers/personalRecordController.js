@@ -82,6 +82,7 @@ exports.getPersonalRecords = async (req, res) => {
           model: PersonalRecordRepayment,
           as: "repayments",
           attributes: ["id", "amount", "returnDate", "notes", "createdAt"],
+          separate: true,
         },
       ],
       order: [["createdAt", "DESC"]],

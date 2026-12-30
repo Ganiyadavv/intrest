@@ -72,6 +72,8 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
   const resolvedProfileUri = user?.profileImage ? resolveProfileImageUri(user.profileImage) : null;
   const hasValidProfileImg = Boolean(resolvedProfileUri) && !profileImgError;
 
+  const lastProfileFetchRef = React.useRef<number>(0);
+
   const loadData = async () => {
     try {
       const storedUser = await getUser();
@@ -79,10 +81,16 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
         setUser(storedUser);
       }
 
+      const now = Date.now();
+      const shouldFetchProfile = !storedUser || now - lastProfileFetchRef.current > 60000;
+      if (shouldFetchProfile) {
+        lastProfileFetchRef.current = now;
+      }
+
       const [borrowers, lenders, freshProfile] = await Promise.all([
         personRecordService.getPersonRecords().catch(() => []),
         lenderRecordService.getLenderRecords().catch(() => []),
-        userService.getProfile().catch(() => null),
+        shouldFetchProfile ? userService.getProfile().catch(() => null) : Promise.resolve(null),
       ]);
 
       if (freshProfile) {

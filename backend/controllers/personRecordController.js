@@ -117,7 +117,7 @@ exports.getPersonRecords = async (req, res) => {
       include: [
         { model: User, as: 'targetUser', attributes: ['userId', 'fullName'] },
         { model: User, as: 'owner', attributes: ['userId', 'fullName'] },
-        { model: PersonRecordRepayment, as: 'repayments', attributes: ['id', 'amount', 'returnDate'] }
+        { model: PersonRecordRepayment, as: 'repayments', attributes: ['id', 'amount', 'returnDate'], separate: true }
       ],
       order: [['createdAt', 'DESC']]
     });

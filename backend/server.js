@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const compression = require("compression");
 const dotenv = require("dotenv");
 const path = require("path");
 
@@ -22,6 +23,7 @@ const requestRoutes = require("./routes/requestRoutes");
 const app = express();
 
 app.use(cors());
+app.use(compression());
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ limit: "50mb", extended: true }));
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
@@ -116,6 +118,15 @@ sequelize.authenticate()
       await PersonalRecordRepayment.sync();
       await PersonRecordRepayment.sync();
       await LenderRecordRepayment.sync();
+      // Ensure performance indexes exist for fast record & repayment queries
+      await Promise.all([
+        sequelize.query('CREATE INDEX IF NOT EXISTS idx_person_records_owner ON person_records ("ownerId");'),
+        sequelize.query('CREATE INDEX IF NOT EXISTS idx_lender_records_owner ON lender_records ("ownerId");'),
+        sequelize.query('CREATE INDEX IF NOT EXISTS idx_personal_records_owner ON personal_records ("ownerId");'),
+        sequelize.query('CREATE INDEX IF NOT EXISTS idx_person_repayments_record ON person_record_repayments ("personRecordId");'),
+        sequelize.query('CREATE INDEX IF NOT EXISTS idx_lender_repayments_record ON lender_record_repayments ("lenderRecordId");'),
+        sequelize.query('CREATE INDEX IF NOT EXISTS idx_personal_repayments_record ON personal_record_repayments ("personalRecordId");'),
+      ]);
     } catch (syncErr) {
       console.warn("Background records sync notice:", syncErr.message);
     }

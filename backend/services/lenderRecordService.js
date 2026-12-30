@@ -93,7 +93,7 @@ class LenderRecordService {
       include: [
         { model: User, as: 'targetUser', attributes: ['userId', 'fullName'] },
         { model: User, as: 'owner', attributes: ['userId', 'fullName'] },
-        { model: LenderRecordRepayment, as: 'repayments', attributes: ['id', 'amount', 'returnDate'] }
+        { model: LenderRecordRepayment, as: 'repayments', attributes: ['id', 'amount', 'returnDate'], separate: true }
       ],
       order: [['createdAt', 'DESC']]
     });
