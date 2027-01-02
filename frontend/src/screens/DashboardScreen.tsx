@@ -579,14 +579,14 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
           <Text style={styles.navTabLabelActive}>{t('nav.dashboard')}</Text>
         </TouchableOpacity>
 
-        {/* Tab 2: Lenders */}
+        {/* Tab 2: Borrowers */}
         <TouchableOpacity
           style={styles.navTabItem}
-          onPress={() => navigation.navigate('LenderRecords')}
+          onPress={() => navigation.navigate('PersonRecords')}
           activeOpacity={0.8}
         >
-          <Ionicons name="people-outline" size={22} color="#64748B" />
-          <Text style={styles.navTabLabel}>{t('nav.lenders')}</Text>
+          <Ionicons name="bar-chart-outline" size={22} color="#64748B" />
+          <Text style={styles.navTabLabel}>{t('nav.borrowers')}</Text>
         </TouchableOpacity>
 
         {/* Center Floating + Button */}
@@ -600,14 +600,14 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
           </TouchableOpacity>
         </View>
 
-        {/* Tab 4: Borrowers */}
+        {/* Tab 4: Lenders */}
         <TouchableOpacity
           style={styles.navTabItem}
-          onPress={() => navigation.navigate('PersonRecords')}
+          onPress={() => navigation.navigate('LenderRecords')}
           activeOpacity={0.8}
         >
-          <Ionicons name="bar-chart-outline" size={22} color="#64748B" />
-          <Text style={styles.navTabLabel}>{t('nav.borrowers')}</Text>
+          <Ionicons name="people-outline" size={22} color="#64748B" />
+          <Text style={styles.navTabLabel}>{t('nav.lenders')}</Text>
         </TouchableOpacity>
 
         {/* Tab 5: Friend & Family Records */}

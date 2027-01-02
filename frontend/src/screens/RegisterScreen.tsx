@@ -9,6 +9,7 @@ import {
   TextInput,
   TouchableOpacity,
   ImageBackground,
+  Modal,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -46,6 +47,7 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
   const [takingLonger, setTakingLonger] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [termsModalVisible, setTermsModalVisible] = useState(false);
 
   useEffect(() => {
     warmUpBackend();
@@ -266,19 +268,24 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
               </View>
 
               {/* Terms and Conditions Checkbox */}
-              <TouchableOpacity
-                style={styles.checkboxRow}
-                onPress={() => setAgreed(!agreed)}
-                activeOpacity={0.7}
-              >
-                <View style={[styles.checkboxBox, agreed && styles.checkboxBoxChecked]}>
-                  {agreed && <Ionicons name="checkmark" size={14} color="#FFFFFF" />}
-                </View>
-                <Text style={styles.checkboxText}>
-                  I agree to the{' '}
+              <View style={styles.checkboxRow}>
+                <TouchableOpacity
+                  style={styles.checkboxToggleArea}
+                  onPress={() => setAgreed(!agreed)}
+                  activeOpacity={0.7}
+                >
+                  <View style={[styles.checkboxBox, agreed && styles.checkboxBoxChecked]}>
+                    {agreed && <Ionicons name="checkmark" size={14} color="#FFFFFF" />}
+                  </View>
+                  <Text style={styles.checkboxText}>I agree to the </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => setTermsModalVisible(true)}
+                  activeOpacity={0.7}
+                >
                   <Text style={styles.termsHighlight}>Terms & Conditions</Text>
-                </Text>
-              </TouchableOpacity>
+                </TouchableOpacity>
+              </View>
 
               {/* Sign Up Button */}
               <TouchableOpacity
@@ -316,6 +323,81 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
           </ScrollView>
         </KeyboardAvoidingView>
       </ImageBackground>
+
+      {/* Terms & Conditions Modal */}
+      <Modal
+        visible={termsModalVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setTermsModalVisible(false)}
+      >
+        <View style={styles.termsModalOverlay}>
+          <View style={styles.termsModalCard}>
+            <View style={styles.termsModalHeader}>
+              <Text style={styles.termsModalTitle}>Terms & Conditions</Text>
+              <TouchableOpacity
+                onPress={() => setTermsModalVisible(false)}
+                style={styles.termsModalCloseBtn}
+                activeOpacity={0.7}
+              >
+                <Ionicons name="close" size={20} color="#64748B" />
+              </TouchableOpacity>
+            </View>
+
+            <ScrollView
+              style={styles.termsModalScroll}
+              contentContainerStyle={styles.termsModalScrollContent}
+              showsVerticalScrollIndicator={true}
+            >
+              <Text style={styles.termsSectionHeading}>1. Acceptance of Terms</Text>
+              <Text style={styles.termsSectionBody}>
+                By creating an account or using the DhanaMitra application, you agree to be bound by these Terms & Conditions. If you do not agree, please do not use the app.
+              </Text>
+
+              <Text style={styles.termsSectionHeading}>2. Purpose of the App (Record-Keeping & Calculators Only)</Text>
+              <Text style={styles.termsSectionBody}>
+                DhanaMitra is a personal financial record-keeping and calculation tool designed to help you calculate Simple Interest, Compound Interest, EMI, and Interest Rates, and to track personal Lender, Borrower, and Friend & Family (interest-free) records. DhanaMitra is not a bank, NBFC, money lender, payment gateway, or financial advisor. We do not disburse loans, collect repayments, or process payments.
+              </Text>
+
+              <Text style={styles.termsSectionHeading}>3. Accuracy of Records & Calculations</Text>
+              <Text style={styles.termsSectionBody}>
+                Calculator results are estimates for informational purposes based on the values you enter. You are solely responsible for verifying all amounts, interest rates, dates, payment screenshots, and agreements with the other party before relying on them.
+              </Text>
+
+              <Text style={styles.termsSectionHeading}>4. Account Security & User Responsibilities</Text>
+              <Text style={styles.termsSectionBody}>
+                You are responsible for maintaining the confidentiality of your login credentials and OTPs. You agree not to enter false, misleading, or unlawful information, or use the app for harassment or illegal lending activities.
+              </Text>
+
+              <Text style={styles.termsSectionHeading}>5. Uploaded Screenshots & Data Privacy</Text>
+              <Text style={styles.termsSectionBody}>
+                Records, notes, and payment screenshots you upload are stored solely to provide your ledger and record-sharing features. Do not upload sensitive banking PINs, passwords, or unrelated confidential documents.
+              </Text>
+
+              <Text style={styles.termsSectionHeading}>6. Limitation of Liability</Text>
+              <Text style={styles.termsSectionBody}>
+                DhanaMitra and its developers are not liable for any financial loss, dispute, missed repayment, or damages arising from transactions recorded in the app or reliance on calculator outputs.
+              </Text>
+
+              <Text style={styles.termsSectionHeading}>7. Changes & Account Termination</Text>
+              <Text style={styles.termsSectionBody}>
+                We may update these Terms & Conditions from time to time. Continued use of the app after updates constitutes acceptance of the revised terms. We reserve the right to suspend accounts that violate these terms.
+              </Text>
+            </ScrollView>
+
+            <TouchableOpacity
+              style={styles.termsModalAcceptBtn}
+              onPress={() => {
+                setAgreed(true);
+                setTermsModalVisible(false);
+              }}
+              activeOpacity={0.85}
+            >
+              <Text style={styles.termsModalAcceptBtnText}>I Agree</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 };
@@ -428,6 +510,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginVertical: 14,
   },
+  checkboxToggleArea: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
   checkboxBox: {
     width: 20,
     height: 20,
@@ -495,5 +581,75 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
     color: '#2C8691',
+  },
+  termsModalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(15, 23, 42, 0.55)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingVertical: 32,
+  },
+  termsModalCard: {
+    width: '100%',
+    maxWidth: 400,
+    maxHeight: '82%',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 20,
+    padding: 18,
+    borderWidth: 1,
+    borderColor: '#abd7dc',
+  },
+  termsModalHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingBottom: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#E2E8F0',
+  },
+  termsModalTitle: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#1E293B',
+  },
+  termsModalCloseBtn: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: '#F1F5F9',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  termsModalScroll: {
+    marginTop: 12,
+    marginBottom: 14,
+  },
+  termsModalScrollContent: {
+    paddingBottom: 6,
+  },
+  termsSectionHeading: {
+    fontSize: 13.5,
+    fontWeight: '700',
+    color: '#2C8691',
+    marginTop: 10,
+    marginBottom: 4,
+  },
+  termsSectionBody: {
+    fontSize: 12.5,
+    color: '#475569',
+    lineHeight: 18,
+  },
+  termsModalAcceptBtn: {
+    backgroundColor: '#5dbbc6',
+    borderRadius: 14,
+    height: 46,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  termsModalAcceptBtnText: {
+    color: '#FFFFFF',
+    fontSize: 15,
+    fontWeight: '700',
   },
 });

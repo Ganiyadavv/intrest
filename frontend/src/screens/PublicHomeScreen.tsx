@@ -54,7 +54,7 @@ export const PublicHomeScreen: React.FC<Props> = ({ navigation }) => {
             </View>
           </View>
 
-          {/* Right Actions: Language Selector + Profile Login Icon */}
+          {/* Right Actions: Language Selector */}
           <View style={styles.headerActions}>
             <TouchableOpacity
               style={styles.languagePill}
@@ -66,14 +66,6 @@ export const PublicHomeScreen: React.FC<Props> = ({ navigation }) => {
                 {language === 'en' ? 'English' : language === 'te' ? 'తెలుగు' : 'हिंदी'}
               </Text>
               <Ionicons name="chevron-down" size={12} color="#FFFFFF" style={{ marginLeft: 3 }} />
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.profileCircleBtn}
-              onPress={() => navigation.navigate('Login')}
-              activeOpacity={0.7}
-            >
-              <Ionicons name="person" size={18} color="#FFFFFF" />
             </TouchableOpacity>
           </View>
         </View>
@@ -383,8 +375,8 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.22)',
-    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+    borderColor: 'rgba(255, 255, 255, 0.35)',
+    backgroundColor: '#2C8691',
   },
   languagePillText: {
     color: '#FFFFFF',

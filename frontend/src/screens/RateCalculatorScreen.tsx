@@ -15,6 +15,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import { ErrorMessage } from '../components/ErrorMessage';
 import { formatCurrency } from '../utils/currency';
+import { handleNumericInputChange } from '../utils/validation';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -28,9 +29,9 @@ export const RateCalculatorScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useLanguage();
   const [principal, setPrincipal] = useState('');
   const [interestAmt, setInterestAmt] = useState('');
-  const [years, setYears] = useState('0');
-  const [months, setMonths] = useState('0');
-  const [days, setDays] = useState('0');
+  const [years, setYears] = useState('');
+  const [months, setMonths] = useState('');
+  const [days, setDays] = useState('');
 
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const [error, setError] = useState('');
@@ -48,6 +49,7 @@ export const RateCalculatorScreen: React.FC<Props> = ({ navigation }) => {
 
   // Helper for numeric duration change
   const handleDurationChange = (val: string, setter: (v: string) => void) => {
+    setError(/[^0-9]/.test(val) ? 'Only numbers are allowed' : '');
     const cleaned = val.replace(/[^0-9]/g, '');
     if (cleaned.length > 1 && cleaned.startsWith('0')) {
       setter(cleaned.replace(/^0+/, ''));
@@ -124,9 +126,9 @@ export const RateCalculatorScreen: React.FC<Props> = ({ navigation }) => {
   const handleReset = () => {
     setPrincipal('');
     setInterestAmt('');
-    setYears('0');
-    setMonths('0');
-    setDays('0');
+    setYears('');
+    setMonths('');
+    setDays('');
     setError('');
     setResult(null);
   };
@@ -227,7 +229,7 @@ export const RateCalculatorScreen: React.FC<Props> = ({ navigation }) => {
                   placeholder="e.g., 20000"
                   placeholderTextColor="#94A3B8"
                   value={principal}
-                  onChangeText={setPrincipal}
+                  onChangeText={(val) => handleNumericInputChange(val, setPrincipal, setError)}
                   onFocus={() => setFocusedField('principal')}
                   onBlur={() => setFocusedField(null)}
                   keyboardType="numeric"
@@ -255,7 +257,7 @@ export const RateCalculatorScreen: React.FC<Props> = ({ navigation }) => {
                   placeholder="e.g., 2000"
                   placeholderTextColor="#94A3B8"
                   value={interestAmt}
-                  onChangeText={setInterestAmt}
+                  onChangeText={(val) => handleNumericInputChange(val, setInterestAmt, setError)}
                   onFocus={() => setFocusedField('interest')}
                   onBlur={() => setFocusedField(null)}
                   keyboardType="numeric"
@@ -290,7 +292,6 @@ export const RateCalculatorScreen: React.FC<Props> = ({ navigation }) => {
                       }}
                       onBlur={() => {
                         setFocusedField(null);
-                        if (years === '') setYears('0');
                       }}
                       onChangeText={(val) => handleDurationChange(val, setYears)}
                       keyboardType="number-pad"
@@ -322,7 +323,6 @@ export const RateCalculatorScreen: React.FC<Props> = ({ navigation }) => {
                       }}
                       onBlur={() => {
                         setFocusedField(null);
-                        if (months === '') setMonths('0');
                       }}
                       onChangeText={(val) => handleDurationChange(val, setMonths)}
                       keyboardType="number-pad"
@@ -354,7 +354,6 @@ export const RateCalculatorScreen: React.FC<Props> = ({ navigation }) => {
                       }}
                       onBlur={() => {
                         setFocusedField(null);
-                        if (days === '') setDays('0');
                       }}
                       onChangeText={(val) => handleDurationChange(val, setDays)}
                       keyboardType="number-pad"

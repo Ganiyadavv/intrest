@@ -91,7 +91,7 @@ export const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
             {/* BRAND & KEY ICON HEADER */}
             <View style={styles.headerBox}>
               <View style={styles.keyIconCircle}>
-                <Ionicons name="key" size={26} color="#2C8691" />
+                <Ionicons name="lock-closed" size={26} color="#2C8691" />
               </View>
               <Text style={styles.titleText}>Forgot Password</Text>
               <Text style={styles.subtitleText}>

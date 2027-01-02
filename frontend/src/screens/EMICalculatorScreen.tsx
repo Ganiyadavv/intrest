@@ -15,6 +15,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import { ErrorMessage } from '../components/ErrorMessage';
 import { formatCurrency } from '../utils/currency';
+import { handleNumericInputChange } from '../utils/validation';
 import { calculateEMI, EMIResult } from '../utils/emiCalculator';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -29,8 +30,8 @@ export const EMICalculatorScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useLanguage();
   const [loanAmount, setLoanAmount] = useState('');
   const [interestRate, setInterestRate] = useState('');
-  const [years, setYears] = useState('1');
-  const [months, setMonths] = useState('0');
+  const [years, setYears] = useState('');
+  const [months, setMonths] = useState('');
 
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const [error, setError] = useState('');
@@ -94,8 +95,8 @@ export const EMICalculatorScreen: React.FC<Props> = ({ navigation }) => {
   const handleReset = () => {
     setLoanAmount('');
     setInterestRate('');
-    setYears('1');
-    setMonths('0');
+    setYears('');
+    setMonths('');
     setError('');
     setResult(null);
   };
@@ -218,7 +219,7 @@ export const EMICalculatorScreen: React.FC<Props> = ({ navigation }) => {
                   placeholder="e.g., 500000"
                   placeholderTextColor="#94A3B8"
                   value={loanAmount}
-                  onChangeText={setLoanAmount}
+                  onChangeText={(val) => handleNumericInputChange(val, setLoanAmount, setError)}
                   onFocus={() => setFocusedField('amount')}
                   onBlur={() => setFocusedField(null)}
                   keyboardType="numeric"
@@ -246,7 +247,7 @@ export const EMICalculatorScreen: React.FC<Props> = ({ navigation }) => {
                   placeholder="e.g., 8.5"
                   placeholderTextColor="#94A3B8"
                   value={interestRate}
-                  onChangeText={setInterestRate}
+                  onChangeText={(val) => handleNumericInputChange(val, setInterestRate, setError)}
                   onFocus={() => setFocusedField('rate')}
                   onBlur={() => setFocusedField(null)}
                   keyboardType="numeric"
@@ -276,10 +277,10 @@ export const EMICalculatorScreen: React.FC<Props> = ({ navigation }) => {
                       styles.tenureInput,
                       { outlineStyle: 'none' } as any,
                     ]}
-                    placeholder="1"
+                    placeholder="0"
                     placeholderTextColor="#94A3B8"
                     value={years}
-                    onChangeText={setYears}
+                    onChangeText={(val) => handleNumericInputChange(val, setYears, setError, false)}
                     onFocus={() => setFocusedField('years')}
                     onBlur={() => setFocusedField(null)}
                     keyboardType="numeric"
@@ -310,7 +311,7 @@ export const EMICalculatorScreen: React.FC<Props> = ({ navigation }) => {
                     placeholder="0"
                     placeholderTextColor="#94A3B8"
                     value={months}
-                    onChangeText={setMonths}
+                    onChangeText={(val) => handleNumericInputChange(val, setMonths, setError, false)}
                     onFocus={() => setFocusedField('months')}
                     onBlur={() => setFocusedField(null)}
                     keyboardType="numeric"

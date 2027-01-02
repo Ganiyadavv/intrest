@@ -317,10 +317,11 @@ export const EditPersonalRecordScreen: React.FC<Props> = ({ navigation, route })
               <TextInput
                 style={[styles.textInput, { outlineStyle: 'none' } as any]}
                 keyboardType="phone-pad"
+                maxLength={10}
                 value={phoneNumber}
                 onFocus={() => setFocusedField('phone')}
                 onBlur={() => setFocusedField(null)}
-                onChangeText={setPhoneNumber}
+                onChangeText={(val) => setPhoneNumber(val.replace(/\D/g, '').slice(0, 10))}
               />
             </View>
           </View>

@@ -260,10 +260,11 @@ export const AddLenderRecordScreen: React.FC<Props> = ({ navigation }) => {
                   onFocus={() => setFocusedField('phoneNumber')}
                   onBlur={() => setFocusedField(null)}
                   onChangeText={(text) => {
-                    setPhoneNumber(text);
+                    setPhoneNumber(text.replace(/\D/g, '').slice(0, 10));
                     if (errors.phoneNumber) setErrors({ ...errors, phoneNumber: '' });
                   }}
                   keyboardType="phone-pad"
+                  maxLength={10}
                 />
               </View>
               {errors.phoneNumber ? <Text style={styles.errorText}>{errors.phoneNumber}</Text> : null}

@@ -16,6 +16,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { ErrorMessage } from '../components/ErrorMessage';
 import { calculateCompoundInterest } from '../utils/compoundInterest';
 import { formatCurrency } from '../utils/currency';
+import { handleNumericInputChange } from '../utils/validation';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -29,9 +30,9 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useLanguage();
   const [principal, setPrincipal] = useState('');
   const [ptr, setPtr] = useState('');
-  const [years, setYears] = useState('0');
-  const [months, setMonths] = useState('0');
-  const [days, setDays] = useState('0');
+  const [years, setYears] = useState('');
+  const [months, setMonths] = useState('');
+  const [days, setDays] = useState('');
   const [compoundsPerYear, setCompoundsPerYear] = useState(12);
 
   const [focusedField, setFocusedField] = useState<string | null>(null);
@@ -51,6 +52,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
 
   // Helper for numeric duration change
   const handleDurationChange = (val: string, setter: (v: string) => void) => {
+    setError(/[^0-9]/.test(val) ? 'Only numbers are allowed' : '');
     const cleaned = val.replace(/[^0-9]/g, '');
     if (cleaned.length > 1 && cleaned.startsWith('0')) {
       setter(cleaned.replace(/^0+/, ''));
@@ -118,9 +120,9 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
   const handleReset = () => {
     setPrincipal('');
     setPtr('');
-    setYears('0');
-    setMonths('0');
-    setDays('0');
+    setYears('');
+    setMonths('');
+    setDays('');
     setCompoundsPerYear(12);
     setError('');
     setResult(null);
@@ -275,7 +277,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
                   placeholder="e.g., 10000"
                   placeholderTextColor="#94A3B8"
                   value={principal}
-                  onChangeText={setPrincipal}
+                  onChangeText={(val) => handleNumericInputChange(val, setPrincipal, setError)}
                   onFocus={() => setFocusedField('principal')}
                   onBlur={() => setFocusedField(null)}
                   keyboardType="numeric"
@@ -303,7 +305,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
                   placeholder="e.g., 10"
                   placeholderTextColor="#94A3B8"
                   value={ptr}
-                  onChangeText={setPtr}
+                  onChangeText={(val) => handleNumericInputChange(val, setPtr, setError)}
                   onFocus={() => setFocusedField('rate')}
                   onBlur={() => setFocusedField(null)}
                   keyboardType="numeric"
@@ -338,7 +340,6 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
                       }}
                       onBlur={() => {
                         setFocusedField(null);
-                        if (years === '') setYears('0');
                       }}
                       onChangeText={(val) => handleDurationChange(val, setYears)}
                       keyboardType="number-pad"
@@ -370,7 +371,6 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
                       }}
                       onBlur={() => {
                         setFocusedField(null);
-                        if (months === '') setMonths('0');
                       }}
                       onChangeText={(val) => handleDurationChange(val, setMonths)}
                       keyboardType="number-pad"
@@ -402,7 +402,6 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
                       }}
                       onBlur={() => {
                         setFocusedField(null);
-                        if (days === '') setDays('0');
                       }}
                       onChangeText={(val) => handleDurationChange(val, setDays)}
                       keyboardType="number-pad"

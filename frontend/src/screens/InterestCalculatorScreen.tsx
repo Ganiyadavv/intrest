@@ -22,6 +22,7 @@ import {
   calculateTotalAmount,
 } from '../utils/interestCalculator';
 import { formatCurrency } from '../utils/currency';
+import { handleNumericInputChange } from '../utils/validation';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RouteProp } from '@react-navigation/native';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -75,9 +76,9 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
 
   const [principal, setPrincipal] = useState(route.params?.principal || '');
   const [ptr, setPtr] = useState(route.params?.rate || '');
-  const [years, setYears] = useState(route.params?.years || '0');
-  const [months, setMonths] = useState(route.params?.months || '0');
-  const [days, setDays] = useState(route.params?.days || '0');
+  const [years, setYears] = useState(route.params?.years || '');
+  const [months, setMonths] = useState(route.params?.months || '');
+  const [days, setDays] = useState(route.params?.days || '');
 
   const [givenDate, setGivenDate] = useState<Date | null>(
     parseDateString(route.params?.givenDate)
@@ -109,6 +110,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
 
   // Helper for numeric duration change
   const handleDurationChange = (val: string, setter: (v: string) => void) => {
+    setError(/[^0-9]/.test(val) ? 'Only numbers are allowed' : '');
     const cleaned = val.replace(/[^0-9]/g, '');
     if (cleaned.length > 1 && cleaned.startsWith('0')) {
       setter(cleaned.replace(/^0+/, ''));
@@ -246,9 +248,9 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
     } else {
       setPrincipal('');
       setPtr('');
-      setYears('0');
-      setMonths('0');
-      setDays('0');
+      setYears('');
+      setMonths('');
+      setDays('');
       setGivenDate(null);
       setEndDate(new Date());
       setError('');
@@ -400,7 +402,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                   editable={!isFromRecord}
                   onFocus={() => !isFromRecord && setFocusedField('principal')}
                   onBlur={() => setFocusedField(null)}
-                  onChangeText={setPrincipal}
+                  onChangeText={(val) => handleNumericInputChange(val, setPrincipal, setError)}
                   keyboardType="numeric"
                 />
                 {isFromRecord && <Ionicons name="lock-closed" size={14} color="#94A3B8" />}
@@ -441,7 +443,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                   editable={!isFromRecord}
                   onFocus={() => !isFromRecord && setFocusedField('ptr')}
                   onBlur={() => setFocusedField(null)}
-                  onChangeText={setPtr}
+                  onChangeText={(val) => handleNumericInputChange(val, setPtr, setError)}
                   keyboardType="numeric"
                 />
                 <Text style={[styles.inputSuffix, isFromRecord && styles.textReadOnly]}>%</Text>
@@ -537,7 +539,6 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                         }}
                         onBlur={() => {
                           setFocusedField(null);
-                          if (years === '') setYears('0');
                         }}
                         onChangeText={(val) => handleDurationChange(val, setYears)}
                         keyboardType="number-pad"
@@ -569,7 +570,6 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                         }}
                         onBlur={() => {
                           setFocusedField(null);
-                          if (months === '') setMonths('0');
                         }}
                         onChangeText={(val) => handleDurationChange(val, setMonths)}
                         keyboardType="number-pad"
@@ -601,7 +601,6 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                         }}
                         onBlur={() => {
                           setFocusedField(null);
-                          if (days === '') setDays('0');
                         }}
                         onChangeText={(val) => handleDurationChange(val, setDays)}
                         keyboardType="number-pad"

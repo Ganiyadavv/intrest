@@ -354,7 +354,7 @@ export const AddPersonalRecordScreen: React.FC<Props> = ({ navigation }) => {
                 onFocus={() => setFocusedField('phone')}
                 onBlur={() => setFocusedField(null)}
                 onChangeText={(val) => {
-                  setPhoneNumber(val);
+                  setPhoneNumber(val.replace(/\D/g, '').slice(0, 10));
                   if (errors.phoneNumber) setErrors((prev) => ({ ...prev, phoneNumber: '' }));
                 }}
               />
