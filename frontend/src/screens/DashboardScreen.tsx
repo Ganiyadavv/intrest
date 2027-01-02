@@ -242,7 +242,7 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
             <Ionicons
               name="leaf"
               size={10}
-              color="#4ADE80"
+              color="#abd7dc"
               style={styles.brandLeafIcon}
             />
           </View>
@@ -266,7 +266,7 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
                 onError={() => setProfileImgError(true)}
               />
             ) : (
-              <Ionicons name="person-outline" size={18} color="#0A4224" />
+              <Ionicons name="person-outline" size={18} color="#2C8691" />
             )}
           </TouchableOpacity>
         </View>
@@ -324,10 +324,10 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
             <TouchableOpacity
               style={styles.toolCard}
               onPress={() => navigation.navigate('CompoundInterest')}
-              activeOpacity={0.7}
+              activeOpacity={0.75}
             >
-              <View style={[styles.toolIconCircle, { backgroundColor: '#ECFDF5' }]}>
-                <Ionicons name="trending-up" size={22} color="#10B981" />
+              <View style={[styles.toolIconCircle, { backgroundColor: '#E6F4F6' }]}>
+                <Ionicons name="trending-up" size={22} color="#2C8691" />
               </View>
               <Text style={styles.toolLabel} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.85}>
                 {t('tools.compoundInterest')}
@@ -411,7 +411,7 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
                           styles.txAvatar,
                           {
                             backgroundColor:
-                              tx.color === '#10B981' ? '#DCFCE7' : '#FEF3C7',
+                              tx.color === '#10B981' ? '#E6F4F6' : '#FEF3C7',
                           },
                         ]}
                       >
@@ -420,7 +420,7 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
                             styles.txAvatarText,
                             {
                               color:
-                                tx.color === '#10B981' ? '#15803D' : '#B45309',
+                                tx.color === '#10B981' ? '#2C8691' : '#B45309',
                             },
                           ]}
                         >
@@ -438,7 +438,7 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
                       <Text
                         style={[
                           styles.txTypeBadge,
-                          { color: tx.type === 'Lender' ? '#16A34A' : '#EA580C' },
+                          { color: tx.type === 'Lender' ? '#2C8691' : '#EA580C' },
                         ]}
                       >
                         {tx.type === 'Lender' ? `↗ ${t('table.lender')}` : `↘ ${t('table.borrower')}`}
@@ -467,7 +467,7 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
                           {
                             backgroundColor:
                               tx.status === 'Accepted' || tx.status === 'Active'
-                                ? '#DCFCE7'
+                                ? '#E6F4F6'
                                 : tx.status === 'Pending'
                                 ? '#FEF3C7'
                                 : tx.status === 'Completed'
@@ -484,7 +484,7 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
                             {
                               backgroundColor:
                                 tx.status === 'Accepted' || tx.status === 'Active'
-                                  ? '#16A34A'
+                                  ? '#2C8691'
                                   : tx.status === 'Pending'
                                   ? '#D97706'
                                   : tx.status === 'Completed'
@@ -501,7 +501,7 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
                             {
                               color:
                                 tx.status === 'Accepted' || tx.status === 'Active'
-                                  ? '#15803D'
+                                  ? '#2C8691'
                                   : tx.status === 'Pending'
                                   ? '#B45309'
                                   : tx.status === 'Completed'
@@ -539,7 +539,7 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
                   onPress={() => setAddModalVisible(true)}
                   activeOpacity={0.8}
                 >
-                  <Ionicons name="add-circle" size={18} color="#056B38" style={{ marginRight: 6 }} />
+                  <Ionicons name="add-circle" size={18} color="#FFFFFF" style={{ marginRight: 6 }} />
                   <Text style={styles.emptyAddBtnText}>{t('modal.addNewRecord')}</Text>
                 </TouchableOpacity>
               </View>
@@ -550,7 +550,7 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
           <View style={styles.ctaBannerCard}>
             <View style={styles.ctaLeftGroup}>
               <View style={styles.ctaIconContainer}>
-                <Ionicons name="shield-checkmark" size={24} color="#16A34A" />
+                <Ionicons name="shield-checkmark" size={24} color="#2C8691" />
               </View>
               <View style={styles.ctaTextGroup}>
                 <Text style={styles.ctaTitle}>Track. Manage. Grow.</Text>
@@ -575,7 +575,7 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
       <View style={styles.bottomNavBar}>
         {/* Tab 1: Dashboard (Active) */}
         <TouchableOpacity style={styles.navTabItem} activeOpacity={0.8}>
-          <Ionicons name="home" size={22} color="#056B38" />
+          <Ionicons name="home" size={22} color="#2C8691" />
           <Text style={styles.navTabLabelActive}>{t('nav.dashboard')}</Text>
         </TouchableOpacity>
 
@@ -652,8 +652,8 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
               }}
               activeOpacity={0.8}
             >
-              <View style={[styles.modalChoiceIconCircle, { backgroundColor: '#DCFCE7' }]}>
-                <Ionicons name="person-add" size={22} color="#16A34A" />
+              <View style={[styles.modalChoiceIconCircle, { backgroundColor: '#E6F4F6' }]}>
+                <Ionicons name="person-add" size={22} color="#2C8691" />
               </View>
               <View style={styles.modalChoiceTextGroup}>
                 <Text style={styles.modalChoiceTitle}>{t('modal.addBorrower')}</Text>
@@ -688,8 +688,8 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
               }}
               activeOpacity={0.8}
             >
-              <View style={[styles.modalChoiceIconCircle, { backgroundColor: '#DCFCE7' }]}>
-                <FontAwesome5 name="handshake" size={20} color="#15803D" solid />
+              <View style={[styles.modalChoiceIconCircle, { backgroundColor: '#E6F4F6' }]}>
+                <FontAwesome5 name="handshake" size={20} color="#2C8691" solid />
               </View>
               <View style={styles.modalChoiceTextGroup}>
                 <Text style={styles.modalChoiceTitle}>{t('modal.addFriendFamily')}</Text>
@@ -734,7 +734,7 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
                 navigation.navigate('Profile');
               }}
             >
-              <Ionicons name="person-circle-outline" size={22} color="#056B38" />
+              <Ionicons name="person-circle-outline" size={22} color="#2C8691" />
               <Text style={styles.menuItemText}>{t('menu.myProfile')}</Text>
             </TouchableOpacity>
 
@@ -743,7 +743,7 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
               onPress={() => setLangDropdownOpen(!langDropdownOpen)}
               activeOpacity={0.7}
             >
-              <Ionicons name="language-outline" size={22} color="#056B38" />
+              <Ionicons name="language-outline" size={22} color="#2C8691" />
               <Text style={[styles.menuItemText, { flex: 1 }]}>
                 {t('menu.language')}
               </Text>
@@ -786,7 +786,7 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
                         {opt.label}
                       </Text>
                       {isSelected && (
-                        <Ionicons name="checkmark-circle" size={18} color="#056B38" />
+                        <Ionicons name="checkmark-circle" size={18} color="#2C8691" />
                       )}
                     </TouchableOpacity>
                   );
@@ -813,10 +813,10 @@ export const DashboardScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   safeContainer: {
     flex: 1,
-    backgroundColor: '#0A4224',
+    backgroundColor: '#5dbbc6',
   },
   topAppBar: {
-    backgroundColor: '#0A4224',
+    backgroundColor: '#5dbbc6',
     paddingHorizontal: 16,
     paddingVertical: 12,
     flexDirection: 'row',
@@ -839,7 +839,7 @@ const styles = StyleSheet.create({
     height: 36,
     borderRadius: 18,
     borderWidth: 1.5,
-    borderColor: '#4ADE80',
+    borderColor: '#abd7dc',
     backgroundColor: 'rgba(255, 255, 255, 0.1)',
     justifyContent: 'center',
     alignItems: 'center',
@@ -866,7 +866,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.3,
   },
   brandSubtitleText: {
-    color: '#4ADE80',
+    color: '#abd7dc',
     fontSize: 12,
     fontWeight: '700',
     marginTop: -2,
@@ -918,7 +918,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     flexGrow: 1,
-    backgroundColor: '#F8FAF8',
+    backgroundColor: '#F8FAFC',
     paddingBottom: 90,
   },
   mainWrapper: {
@@ -938,7 +938,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: '#DCFCE7',
+    borderColor: '#abd7dc',
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -950,8 +950,8 @@ const styles = StyleSheet.create({
         elevation: 3,
       },
       web: {
-        backgroundImage: 'linear-gradient(135deg, #F0FDF4 0%, #FFFFFF 55%, #F0FDF4 100%)',
-        boxShadow: '0 3px 12px rgba(5, 107, 56, 0.06)',
+        backgroundImage: 'linear-gradient(135deg, #F2FAFB 0%, #FFFFFF 55%, #F2FAFB 100%)',
+        boxShadow: '0 3px 12px rgba(93, 187, 198, 0.12)',
       },
     }),
   },
@@ -1019,7 +1019,7 @@ const styles = StyleSheet.create({
   pendingIncomingActionText: {
     fontSize: 12,
     fontWeight: '800',
-    color: '#056B38',
+    color: '#2C8691',
   },
   greetingTextGroup: {
     flex: 1,
@@ -1034,7 +1034,7 @@ const styles = StyleSheet.create({
   welcomeText: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#056B38',
+    color: '#2C8691',
   },
   handWave: {
     fontSize: 15,
@@ -1070,7 +1070,7 @@ const styles = StyleSheet.create({
   sectionLink: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#056B38',
+    color: '#2C8691',
   },
   toolsRow: {
     flexDirection: 'row',
@@ -1232,24 +1232,24 @@ const styles = StyleSheet.create({
   emptyAddBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#5dbbc6',
     borderWidth: 1,
-    borderColor: '#DCFCE7',
+    borderColor: '#5dbbc6',
     borderRadius: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
   },
   emptyAddBtnText: {
-    fontSize: 12,
+    fontSize: 12.5,
     fontWeight: '700',
-    color: '#056B38',
+    color: '#FFFFFF',
   },
   ctaBannerCard: {
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#F2FAFB',
     borderRadius: 16,
     padding: 14,
     borderWidth: 1,
-    borderColor: '#DCFCE7',
+    borderColor: '#abd7dc',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -1265,7 +1265,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
@@ -1276,16 +1276,16 @@ const styles = StyleSheet.create({
   ctaTitle: {
     fontSize: 13,
     fontWeight: '800',
-    color: '#14532D',
+    color: '#0F172A',
   },
   ctaSubtitle: {
     fontSize: 10,
-    color: '#166534',
+    color: '#2C8691',
     marginTop: 2,
     lineHeight: 14,
   },
   ctaActionBtn: {
-    backgroundColor: '#0A4224',
+    backgroundColor: '#5dbbc6',
     borderRadius: 20,
     paddingHorizontal: 12,
     paddingVertical: 8,
@@ -1320,7 +1320,7 @@ const styles = StyleSheet.create({
   navTabLabelActive: {
     fontSize: 10,
     fontWeight: '700',
-    color: '#056B38',
+    color: '#2C8691',
     marginTop: 2,
   },
   navTabLabel: {
@@ -1344,11 +1344,11 @@ const styles = StyleSheet.create({
     width: 52,
     height: 52,
     borderRadius: 26,
-    backgroundColor: '#0A4224',
+    backgroundColor: '#5dbbc6',
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: -22,
-    shadowColor: '#0A4224',
+    shadowColor: '#5dbbc6',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.35,
     shadowRadius: 8,
@@ -1460,7 +1460,7 @@ const styles = StyleSheet.create({
     borderBottomColor: '#E2E8F0',
   },
   langOptionRowSelected: {
-    backgroundColor: '#ECFDF5',
+    backgroundColor: '#E6F4F6',
   },
   langOptionText: {
     fontSize: 14,
@@ -1468,7 +1468,7 @@ const styles = StyleSheet.create({
     color: '#334155',
   },
   langOptionTextSelected: {
-    color: '#056B38',
+    color: '#2C8691',
     fontWeight: '700',
   },
 });

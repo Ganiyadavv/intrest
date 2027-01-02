@@ -31,7 +31,7 @@ interface Props {
 }
 
 const AVATAR_COLORS = [
-  { bg: '#DCFCE7', text: '#15803D' }, // Emerald
+  { bg: '#E6F4F6', text: '#2C8691' }, // Emerald
   { bg: '#DBEAFE', text: '#1D4ED8' }, // Blue
   { bg: '#FEF3C7', text: '#B45309' }, // Amber
   { bg: '#FCE7F3', text: '#BE185D' }, // Pink
@@ -170,7 +170,7 @@ export const PersonalRecordsScreen: React.FC<Props> = ({ navigation }) => {
             <>
               <View style={styles.amountCol}>
                 <Text style={styles.amountSub}>{t('personal.returned')}</Text>
-                <Text style={[styles.amountMain, { color: '#16A34A' }]}>{formatCurrency(returned)}</Text>
+                <Text style={[styles.amountMain, { color: '#2C8691' }]}>{formatCurrency(returned)}</Text>
               </View>
 
               <View style={styles.amountCol}>
@@ -295,7 +295,7 @@ export const PersonalRecordsScreen: React.FC<Props> = ({ navigation }) => {
         {/* RECORDS LIST */}
         {loading && !refreshing ? (
           <View style={styles.loadingBox}>
-            <ActivityIndicator size="large" color="#056B38" />
+            <ActivityIndicator size="large" color="#2C8691" />
             <Text style={styles.loadingTextDark}>{t('personal.loading')}</Text>
           </View>
         ) : (
@@ -306,7 +306,7 @@ export const PersonalRecordsScreen: React.FC<Props> = ({ navigation }) => {
             contentContainerStyle={styles.listContent}
             showsVerticalScrollIndicator={false}
             refreshControl={
-              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#056B38']} />
+              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#2C8691']} />
             }
             ListEmptyComponent={
               <View style={styles.emptyBox}>
@@ -344,7 +344,7 @@ export const PersonalRecordsScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   safeContainer: {
     flex: 1,
-    backgroundColor: '#044E28',
+    backgroundColor: '#5dbbc6',
   },
   topAppBar: {
     paddingHorizontal: 16,
@@ -353,7 +353,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#044E28',
+    backgroundColor: '#5dbbc6',
   },
   backBtn: {
     width: 40,
@@ -380,7 +380,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   headerSubtitle: {
-    color: '#A7F3D0',
+    color: '#E6F4F6',
     fontSize: 11.5,
     fontWeight: '600',
     marginTop: 2,
@@ -421,7 +421,7 @@ const styles = StyleSheet.create({
   summaryValueReturned: {
     fontSize: 14,
     fontWeight: '800',
-    color: '#16A34A',
+    color: '#2C8691',
   },
   summaryValueRemaining: {
     fontSize: 14,
@@ -463,8 +463,8 @@ const styles = StyleSheet.create({
     borderColor: '#E2E8F0',
   },
   chipActive: {
-    backgroundColor: '#056B38',
-    borderColor: '#056B38',
+    backgroundColor: '#5dbbc6',
+    borderColor: '#5dbbc6',
   },
   chipText: {
     fontSize: 11.5,
@@ -585,7 +585,7 @@ const styles = StyleSheet.create({
   },
   cardProgressBarFill: {
     height: '100%',
-    backgroundColor: '#10B981',
+    backgroundColor: '#5dbbc6',
     borderRadius: 3,
   },
   cardProgressText: {
@@ -614,7 +614,7 @@ const styles = StyleSheet.create({
   emptyAddBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     paddingHorizontal: 18,
     paddingVertical: 10,
     borderRadius: 14,
@@ -642,12 +642,12 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     justifyContent: 'center',
     alignItems: 'center',
     ...Platform.select({
       ios: {
-        shadowColor: '#056B38',
+        shadowColor: '#5dbbc6',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.35,
         shadowRadius: 8,

@@ -37,7 +37,7 @@ export const PublicHomeScreen: React.FC<Props> = ({ navigation }) => {
       <StatusBar style="light" />
 
       <ImageBackground
-        source={require('../../assets/public-home-bg.jpg')}
+        source={require('../../assets/login-teal-bg.jpg')}
         style={styles.bgImage}
         resizeMode="cover"
       >
@@ -47,7 +47,7 @@ export const PublicHomeScreen: React.FC<Props> = ({ navigation }) => {
           <View style={styles.brandRow}>
             <View style={styles.brandLogoCircle}>
               <Text style={styles.brandRupeeText}>₹</Text>
-              <Ionicons name="leaf" size={11} color="#16A34A" style={styles.brandLeafIcon} />
+              <Ionicons name="leaf" size={11} color="#5dbbc6" style={styles.brandLeafIcon} />
             </View>
             <View style={styles.brandTextCol}>
               <Text style={styles.brandTitleText}>DhanaMitra</Text>
@@ -86,12 +86,6 @@ export const PublicHomeScreen: React.FC<Props> = ({ navigation }) => {
         >
           {/* HERO BANNER */}
           <View style={styles.heroCard}>
-            <Image
-              source={require('../../assets/hero-money-bag-nobg.png')}
-              style={styles.heroImage}
-              resizeMode="contain"
-            />
-
             <View style={styles.heroTextCol}>
               <Text style={styles.heroTitle}>
                 {language === 'en' ? (
@@ -103,10 +97,17 @@ export const PublicHomeScreen: React.FC<Props> = ({ navigation }) => {
                   t('dashboard.smartInterest')
                 )}
               </Text>
+              <View style={styles.heroAccentBar} />
               <Text style={styles.heroSubtitle}>
                 {t('dashboard.trackLoans')}
               </Text>
             </View>
+
+            <Image
+              source={require('../../assets/hero-rupee-pot-nobg.png')}
+              style={styles.heroImage}
+              resizeMode="contain"
+            />
           </View>
 
           {/* 3. QUICK TOOLS CARD (2x2 GRID) */}
@@ -237,7 +238,7 @@ export const PublicHomeScreen: React.FC<Props> = ({ navigation }) => {
 
           {/* 5. SUBTLE FOOTER TRUST BADGE */}
           <View style={styles.footerNote}>
-            <Ionicons name="shield-checkmark-outline" size={14} color="#056B38" />
+            <Ionicons name="shield-checkmark-outline" size={14} color="#2C8691" />
             <Text style={styles.footerText}>{t('home.trustedPlatform')}</Text>
           </View>
         </ScrollView>
@@ -286,7 +287,7 @@ export const PublicHomeScreen: React.FC<Props> = ({ navigation }) => {
                     {opt.label}
                   </Text>
                   {isSelected && (
-                    <Ionicons name="checkmark-circle" size={18} color="#056B38" />
+                    <Ionicons name="checkmark-circle" size={18} color="#2C8691" />
                   )}
                 </TouchableOpacity>
               );
@@ -301,7 +302,7 @@ export const PublicHomeScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   safeContainer: {
     flex: 1,
-    backgroundColor: '#0F6037',
+    backgroundColor: '#5dbbc6',
   },
   bgImage: {
     flex: 1,
@@ -346,7 +347,7 @@ const styles = StyleSheet.create({
     }),
   },
   brandRupeeText: {
-    color: '#045D30',
+    color: '#2C8691',
     fontSize: 22,
     fontWeight: '800',
   },
@@ -411,37 +412,45 @@ const styles = StyleSheet.create({
   },
   heroCard: {
     backgroundColor: 'transparent',
-    paddingVertical: 10,
-    paddingHorizontal: 6,
+    paddingVertical: 8,
+    paddingHorizontal: 4,
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
     marginTop: 4,
     marginBottom: 14,
   },
   heroImage: {
-    width: 112,
-    height: 104,
-    marginLeft: -4,
+    width: 126,
+    height: 145,
+    marginRight: -2,
   },
   heroTextCol: {
     flex: 1,
-    paddingLeft: 6,
+    paddingRight: 8,
   },
   heroTitle: {
     color: '#0F172A',
-    fontSize: 18.5,
+    fontSize: 20,
     fontWeight: '800',
-    lineHeight: 23,
+    lineHeight: 25,
     textAlign: 'left',
   },
   heroTitleHighlight: {
-    color: '#C48414',
+    color: '#2C8691',
+  },
+  heroAccentBar: {
+    width: 38,
+    height: 3.5,
+    borderRadius: 2,
+    backgroundColor: '#F59E0B',
+    marginTop: 8,
+    marginBottom: 8,
   },
   heroSubtitle: {
     color: '#334155',
     fontSize: 12.2,
     lineHeight: 17,
-    marginTop: 6,
     textAlign: 'left',
   },
   toolsCard: {
@@ -547,7 +556,7 @@ const styles = StyleSheet.create({
     width: 54,
     height: 54,
     borderRadius: 27,
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderWidth: 3.5,
     borderColor: '#FFFFFF',
     justifyContent: 'center',
@@ -636,7 +645,7 @@ const styles = StyleSheet.create({
     lineHeight: 17,
   },
   signInButton: {
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 16,
     paddingVertical: 16,
     flexDirection: 'row',
@@ -644,16 +653,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     ...Platform.select({
       ios: {
-        shadowColor: '#056B38',
+        shadowColor: '#5dbbc6',
         shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.25,
+        shadowOpacity: 0.28,
         shadowRadius: 6,
       },
       android: {
         elevation: 3,
       },
       web: {
-        boxShadow: '0 3px 10px rgba(5, 107, 56, 0.25)',
+        boxShadow: '0 3px 10px rgba(93, 187, 198, 0.28)',
       },
     }),
   },
@@ -678,7 +687,7 @@ const styles = StyleSheet.create({
     borderColor: '#E2E8F0',
   },
   footerText: {
-    color: '#056B38',
+    color: '#2C8691',
     fontSize: 12,
     fontWeight: '600',
   },
@@ -717,7 +726,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   langOptionRowSelected: {
-    backgroundColor: '#ECFDF5',
+    backgroundColor: '#E6F4F6',
   },
   langOptionText: {
     fontSize: 14,
@@ -725,7 +734,7 @@ const styles = StyleSheet.create({
     color: '#334155',
   },
   langOptionTextSelected: {
-    color: '#056B38',
+    color: '#2C8691',
     fontWeight: '700',
   },
 });

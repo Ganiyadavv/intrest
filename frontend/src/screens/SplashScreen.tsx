@@ -7,6 +7,7 @@ import {
   Easing,
   Dimensions,
   Image,
+  ImageBackground,
   Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -87,10 +88,11 @@ export const SplashScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom', 'left', 'right']}>
-      {/* Background Soft Mint Ambient Elements */}
-      <View style={styles.ambientTopCircle} />
-      <View style={styles.ambientBottomCircle} />
-
+      <ImageBackground
+        source={require('../../assets/login-teal-bg.jpg')}
+        style={styles.bgImage}
+        resizeMode="cover"
+      >
       <Animated.View
         style={[
           styles.contentWrapper,
@@ -101,7 +103,7 @@ export const SplashScreen: React.FC<Props> = ({ navigation }) => {
         <View style={styles.brandRow}>
           <View style={styles.brandLogoCircle}>
             <Text style={styles.brandRupeeText}>₹</Text>
-            <Ionicons name="leaf" size={13} color="#056B38" style={styles.brandLeafIcon} />
+            <Ionicons name="leaf" size={13} color="#5dbbc6" style={styles.brandLeafIcon} />
           </View>
           <View style={styles.brandTextCol}>
             <Text style={styles.brandTitleText}>DhanaMitra</Text>
@@ -144,6 +146,7 @@ export const SplashScreen: React.FC<Props> = ({ navigation }) => {
           </View>
         </View>
       </Animated.View>
+      </ImageBackground>
     </SafeAreaView>
   );
 };
@@ -151,28 +154,13 @@ export const SplashScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8FAF8',
+    backgroundColor: '#5dbbc6',
     overflow: 'hidden',
   },
-  ambientTopCircle: {
-    position: 'absolute',
-    top: -80,
-    right: -80,
-    width: 260,
-    height: 260,
-    borderRadius: 130,
-    backgroundColor: '#DCFCE7',
-    opacity: 0.45,
-  },
-  ambientBottomCircle: {
-    position: 'absolute',
-    bottom: -100,
-    left: -100,
-    width: 300,
-    height: 300,
-    borderRadius: 150,
-    backgroundColor: '#ECFDF5',
-    opacity: 0.6,
+  bgImage: {
+    flex: 1,
+    width: '100%',
+    height: '100%',
   },
   contentWrapper: {
     flex: 1,
@@ -193,20 +181,20 @@ const styles = StyleSheet.create({
     height: 48,
     borderRadius: 24,
     borderWidth: 2,
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
     backgroundColor: '#FFFFFF',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
     position: 'relative',
-    shadowColor: '#056B38',
+    shadowColor: '#5dbbc6',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.12,
     shadowRadius: 5,
     elevation: 3,
   },
   brandRupeeText: {
-    color: '#056B38',
+    color: '#2C8691',
     fontSize: 24,
     fontWeight: '800',
   },
@@ -219,13 +207,13 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   brandTitleText: {
-    color: '#056B38',
+    color: '#2C8691',
     fontSize: 26,
     fontWeight: '900',
     letterSpacing: 0.4,
   },
   brandTeluguText: {
-    color: '#056B38',
+    color: '#2C8691',
     fontSize: 18,
     fontWeight: '700',
     marginTop: -2,
@@ -267,13 +255,13 @@ const styles = StyleSheet.create({
     width: 100,
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#E2E8F0',
+    backgroundColor: '#abd7dc',
     overflow: 'hidden',
   },
   progressBarFill: {
     width: '100%',
     height: '100%',
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 2,
   },
 });

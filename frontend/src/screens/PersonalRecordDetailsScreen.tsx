@@ -420,7 +420,7 @@ Tracked securely on DhanaMitra.`;
                   onPress={() => Linking.openURL(`tel:${record.phoneNumber}`)}
                   activeOpacity={0.7}
                 >
-                  <Ionicons name="call" size={12} color="#056B38" style={{ marginRight: 4 }} />
+                  <Ionicons name="call" size={12} color="#2C8691" style={{ marginRight: 4 }} />
                   <Text style={styles.phoneActionText}>{record.phoneNumber}</Text>
                 </TouchableOpacity>
               )}
@@ -434,9 +434,9 @@ Tracked securely on DhanaMitra.`;
               onPress={() => setFullImageUri(record.paymentScreenshot || null)}
               activeOpacity={0.8}
             >
-              <Ionicons name="receipt-outline" size={16} color="#056B38" style={{ marginRight: 6 }} />
+              <Ionicons name="receipt-outline" size={16} color="#2C8691" style={{ marginRight: 6 }} />
               <Text style={styles.proofPillText}>View Payment Proof Screenshot</Text>
-              <Ionicons name="chevron-forward" size={14} color="#056B38" style={{ marginLeft: 'auto' }} />
+              <Ionicons name="chevron-forward" size={14} color="#2C8691" style={{ marginLeft: 'auto' }} />
             </TouchableOpacity>
           )}
 
@@ -507,9 +507,9 @@ Tracked securely on DhanaMitra.`;
                   size={14}
                   color={
                     record.status === 'FULLY_RETURNED'
-                      ? '#15803D'
+                      ? '#2C8691'
                       : record.status === 'PARTIALLY_RETURNED'
-                        ? '#056B38'
+                        ? '#2C8691'
                         : '#B45309'
                   }
                   style={{ marginRight: 4 }}
@@ -553,7 +553,7 @@ Tracked securely on DhanaMitra.`;
                 record.repayments.map((rep) => (
                   <View key={rep.id} style={styles.repaymentCard}>
                     <View style={styles.repIconCircle}>
-                      <Ionicons name="checkmark-circle" size={20} color="#16A34A" />
+                      <Ionicons name="checkmark-circle" size={20} color="#2C8691" />
                     </View>
 
                     <View style={styles.repDetailsCol}>
@@ -568,7 +568,7 @@ Tracked securely on DhanaMitra.`;
                         onPress={() => setFullImageUri(rep.paymentScreenshot || null)}
                         activeOpacity={0.7}
                       >
-                        <Ionicons name="image-outline" size={18} color="#056B38" />
+                        <Ionicons name="image-outline" size={18} color="#2C8691" />
                       </TouchableOpacity>
                     )}
 
@@ -591,7 +591,7 @@ Tracked securely on DhanaMitra.`;
 
             {/* Bottom Info Pill */}
             <View style={styles.bottomInfoPill}>
-              <Ionicons name="shield-checkmark" size={18} color="#056B38" style={{ marginRight: 8 }} />
+              <Ionicons name="shield-checkmark" size={18} color="#2C8691" style={{ marginRight: 8 }} />
               <Text style={styles.bottomInfoText}>
                 This is an interest-free personal record. No interest is calculated on this amount.
               </Text>
@@ -614,7 +614,7 @@ Tracked securely on DhanaMitra.`;
             </View>
 
             <View style={styles.bottomInfoPill}>
-              <Ionicons name="heart" size={18} color="#056B38" style={{ marginRight: 8 }} />
+              <Ionicons name="heart" size={18} color="#2C8691" style={{ marginRight: 8 }} />
               <Text style={styles.bottomInfoText}>
                 This amount was given as financial assistance or a gift to {record.name}. It does not calculate interest or require repayment.
               </Text>
@@ -640,7 +640,7 @@ Tracked securely on DhanaMitra.`;
               }}
               activeOpacity={0.7}
             >
-              <Ionicons name="create-outline" size={20} color="#056B38" style={{ marginRight: 12 }} />
+              <Ionicons name="create-outline" size={20} color="#2C8691" style={{ marginRight: 12 }} />
               <Text style={styles.menuModalText}>Edit Record</Text>
             </TouchableOpacity>
 
@@ -652,7 +652,7 @@ Tracked securely on DhanaMitra.`;
               }}
               activeOpacity={0.7}
             >
-              <Ionicons name="share-social-outline" size={20} color="#056B38" style={{ marginRight: 12 }} />
+              <Ionicons name="share-social-outline" size={20} color="#2C8691" style={{ marginRight: 12 }} />
               <Text style={styles.menuModalText}>Share Record</Text>
             </TouchableOpacity>
 
@@ -744,7 +744,7 @@ Tracked securely on DhanaMitra.`;
                     onPress={() => setShowReturnDatePicker(true)}
                     activeOpacity={0.8}
                   >
-                    <Ionicons name="calendar-outline" size={18} color="#056B38" style={{ marginRight: 8 }} />
+                    <Ionicons name="calendar-outline" size={18} color="#2C8691" style={{ marginRight: 8 }} />
                     <Text style={styles.modalDateText}>{formatDate(toISODate(returnDate))}</Text>
                   </TouchableOpacity>
                   {showReturnDatePicker && (
@@ -789,7 +789,7 @@ Tracked securely on DhanaMitra.`;
                 </View>
               ) : (
                 <TouchableOpacity style={styles.modalAttachBtn} onPress={pickProofImage} activeOpacity={0.7}>
-                  <Ionicons name="camera-outline" size={18} color="#056B38" style={{ marginRight: 6 }} />
+                  <Ionicons name="camera-outline" size={18} color="#2C8691" style={{ marginRight: 6 }} />
                   <Text style={styles.modalAttachText}>Attach Receipt / UPI Screenshot</Text>
                 </TouchableOpacity>
               )}
@@ -905,7 +905,7 @@ Tracked securely on DhanaMitra.`;
 const styles = StyleSheet.create({
   safeContainer: {
     flex: 1,
-    backgroundColor: '#044E28',
+    backgroundColor: '#5dbbc6',
   },
   centerBox: {
     flex: 1,
@@ -930,7 +930,7 @@ const styles = StyleSheet.create({
   retryBtn: {
     paddingHorizontal: 20,
     paddingVertical: 10,
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 12,
   },
   retryBtnText: {
@@ -944,7 +944,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#044E28',
+    backgroundColor: '#5dbbc6',
   },
   backBtn: {
     width: 40,
@@ -971,7 +971,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   headerSubtitle: {
-    color: '#A7F3D0',
+    color: '#E6F4F6',
     fontSize: 12,
     fontWeight: '600',
     marginTop: 2,
@@ -1000,7 +1000,7 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 14,
@@ -1032,7 +1032,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   typeBadgeLoan: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
   },
   typeBadgeGift: {
     backgroundColor: '#F3E8FF',
@@ -1042,7 +1042,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   typeBadgeTextLoan: {
-    color: '#15803D',
+    color: '#2C8691',
   },
   typeBadgeTextGift: {
     color: '#7E22CE',
@@ -1073,7 +1073,7 @@ const styles = StyleSheet.create({
   phoneActionText: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#056B38',
+    color: '#2C8691',
   },
   proofPillBtn: {
     flexDirection: 'row',
@@ -1081,15 +1081,15 @@ const styles = StyleSheet.create({
     marginTop: 12,
     paddingVertical: 8,
     paddingHorizontal: 12,
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#F2FAFB',
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#BBF7D0',
+    borderColor: '#abd7dc',
   },
   proofPillText: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#056B38',
+    color: '#2C8691',
   },
   notesBox: {
     flexDirection: 'row',
@@ -1139,7 +1139,7 @@ const styles = StyleSheet.create({
   statValueReturned: {
     fontSize: 15,
     fontWeight: '800',
-    color: '#16A34A',
+    color: '#2C8691',
   },
   statValueRemaining: {
     fontSize: 15,
@@ -1163,7 +1163,7 @@ const styles = StyleSheet.create({
   progressHeaderText: {
     fontSize: 12.5,
     fontWeight: '700',
-    color: '#15803D',
+    color: '#2C8691',
   },
   progressPercentText: {
     fontSize: 12,
@@ -1178,7 +1178,7 @@ const styles = StyleSheet.create({
   },
   progressBarFill: {
     height: '100%',
-    backgroundColor: '#10B981',
+    backgroundColor: '#5dbbc6',
     borderRadius: 4,
   },
   statusRowCard: {
@@ -1206,7 +1206,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   statusBadgeFull: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
   },
   statusBadgePartial: {
     backgroundColor: '#FEF3C7',
@@ -1219,7 +1219,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   statusBadgeTextFull: {
-    color: '#15803D',
+    color: '#2C8691',
   },
   statusBadgeTextPartial: {
     color: '#B45309',
@@ -1228,7 +1228,7 @@ const styles = StyleSheet.create({
     color: '#475569',
   },
   recordReturnBtn: {
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 16,
     height: 50,
     flexDirection: 'row',
@@ -1237,7 +1237,7 @@ const styles = StyleSheet.create({
     marginBottom: 18,
     ...Platform.select({
       ios: {
-        shadowColor: '#056B38',
+        shadowColor: '#5dbbc6',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.25,
         shadowRadius: 6,
@@ -1279,7 +1279,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#F2FAFB',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
@@ -1326,18 +1326,18 @@ const styles = StyleSheet.create({
   bottomInfoPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#F2FAFB',
     borderRadius: 14,
     padding: 12,
     borderWidth: 1,
-    borderColor: '#BBF7D0',
+    borderColor: '#abd7dc',
     marginTop: 6,
   },
   bottomInfoText: {
     flex: 1,
     fontSize: 12,
     fontWeight: '600',
-    color: '#15803D',
+    color: '#2C8691',
     lineHeight: 16,
   },
   giftCard: {
@@ -1428,7 +1428,7 @@ const styles = StyleSheet.create({
   returnModalSubtitle: {
     fontSize: 12.5,
     fontWeight: '600',
-    color: '#056B38',
+    color: '#2C8691',
     textAlign: 'center',
     marginTop: 3,
     marginBottom: 16,
@@ -1455,7 +1455,7 @@ const styles = StyleSheet.create({
   rupeePrefix: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#056B38',
+    color: '#2C8691',
     marginRight: 6,
   },
   modalTextInput: {
@@ -1492,15 +1492,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: 1.5,
     borderStyle: 'dashed',
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
     borderRadius: 12,
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#F2FAFB',
     paddingVertical: 10,
   },
   modalAttachText: {
     fontSize: 12.5,
     fontWeight: '700',
-    color: '#056B38',
+    color: '#2C8691',
   },
   proofThumbRow: {
     flexDirection: 'row',
@@ -1536,7 +1536,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
   },
   modalSubmitBtnText: {
     fontSize: 14.5,

@@ -248,7 +248,7 @@ export const AddPersonalRecordScreen: React.FC<Props> = ({ navigation }) => {
               <Ionicons
                 name="person-outline"
                 size={20}
-                color={focusedField === 'name' ? '#056B38' : '#64748B'}
+                color={focusedField === 'name' ? '#2C8691' : '#64748B'}
                 style={styles.inputIcon}
               />
               <TextInput
@@ -275,7 +275,7 @@ export const AddPersonalRecordScreen: React.FC<Props> = ({ navigation }) => {
               onPress={() => setShowRelDropdown(!showRelDropdown)}
               activeOpacity={0.8}
             >
-              <Ionicons name="people-outline" size={20} color="#056B38" style={styles.inputIcon} />
+              <Ionicons name="people-outline" size={20} color="#2C8691" style={styles.inputIcon} />
               <Text style={styles.dropdownSelectedText}>{relationship}</Text>
               <Ionicons
                 name={showRelDropdown ? 'chevron-up' : 'chevron-down'}
@@ -303,7 +303,7 @@ export const AddPersonalRecordScreen: React.FC<Props> = ({ navigation }) => {
                     <Ionicons
                       name={opt.icon as any}
                       size={18}
-                      color={relationship === opt.value ? '#056B38' : '#64748B'}
+                      color={relationship === opt.value ? '#2C8691' : '#64748B'}
                       style={{ marginRight: 10 }}
                     />
                     <Text
@@ -318,7 +318,7 @@ export const AddPersonalRecordScreen: React.FC<Props> = ({ navigation }) => {
                       <Ionicons
                         name="checkmark-circle"
                         size={18}
-                        color="#056B38"
+                        color="#2C8691"
                         style={{ marginLeft: 'auto' }}
                       />
                     )}
@@ -341,7 +341,7 @@ export const AddPersonalRecordScreen: React.FC<Props> = ({ navigation }) => {
               <Ionicons
                 name="call-outline"
                 size={20}
-                color={focusedField === 'phone' ? '#056B38' : '#64748B'}
+                color={focusedField === 'phone' ? '#2C8691' : '#64748B'}
                 style={styles.inputIcon}
               />
               <TextInput
@@ -431,7 +431,7 @@ export const AddPersonalRecordScreen: React.FC<Props> = ({ navigation }) => {
                   onPress={() => setShowGivenPicker(true)}
                   activeOpacity={0.8}
                 >
-                  <Ionicons name="calendar-outline" size={20} color="#056B38" style={styles.inputIcon} />
+                  <Ionicons name="calendar-outline" size={20} color="#2C8691" style={styles.inputIcon} />
                   <Text style={styles.datePickerText}>{formatDate(givenDate)}</Text>
                   <Ionicons name="calendar" size={18} color="#94A3B8" style={{ marginLeft: 'auto' }} />
                 </TouchableOpacity>
@@ -464,7 +464,7 @@ export const AddPersonalRecordScreen: React.FC<Props> = ({ navigation }) => {
               <Ionicons
                 name="document-text-outline"
                 size={20}
-                color={focusedField === 'notes' ? '#056B38' : '#64748B'}
+                color={focusedField === 'notes' ? '#2C8691' : '#64748B'}
                 style={[styles.inputIcon, { marginTop: 10 }]}
               />
               <TextInput
@@ -501,7 +501,7 @@ export const AddPersonalRecordScreen: React.FC<Props> = ({ navigation }) => {
                     onPress={pickImage}
                     activeOpacity={0.7}
                   >
-                    <Ionicons name="camera-outline" size={16} color="#056B38" style={{ marginRight: 5 }} />
+                    <Ionicons name="camera-outline" size={16} color="#2C8691" style={{ marginRight: 5 }} />
                     <Text style={styles.screenshotActionBtnText}>Change</Text>
                   </TouchableOpacity>
 
@@ -522,7 +522,7 @@ export const AddPersonalRecordScreen: React.FC<Props> = ({ navigation }) => {
                 activeOpacity={0.7}
               >
                 <View style={styles.uploadIconBadge}>
-                  <Ionicons name="cloud-upload-outline" size={24} color="#056B38" />
+                  <Ionicons name="cloud-upload-outline" size={24} color="#2C8691" />
                 </View>
                 <Text style={styles.uploadPrimaryText}>Upload Payment Screenshot</Text>
                 <Text style={styles.uploadSubText}>PNG, JPG or JPEG proof from gallery</Text>
@@ -535,7 +535,7 @@ export const AddPersonalRecordScreen: React.FC<Props> = ({ navigation }) => {
             <Ionicons
               name="information-circle-outline"
               size={18}
-              color="#056B38"
+              color="#2C8691"
               style={{ marginRight: 8 }}
             />
             <Text style={styles.infoPillText}>
@@ -582,7 +582,7 @@ export const AddPersonalRecordScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   safeContainer: {
     flex: 1,
-    backgroundColor: '#044E28',
+    backgroundColor: '#5dbbc6',
   },
   topAppBar: {
     paddingHorizontal: 16,
@@ -591,7 +591,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#044E28',
+    backgroundColor: '#5dbbc6',
   },
   backBtn: {
     width: 40,
@@ -611,7 +611,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.2,
   },
   headerSubtitle: {
-    color: '#A7F3D0',
+    color: '#E6F4F6',
     fontSize: 12,
     fontWeight: '600',
     marginTop: 2,
@@ -673,7 +673,7 @@ const styles = StyleSheet.create({
     height: 50,
   },
   inputBoxFocused: {
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
     backgroundColor: '#FFFFFF',
     ...Platform.select({
       web: {
@@ -704,7 +704,7 @@ const styles = StyleSheet.create({
   rupeePrefix: {
     fontSize: 17,
     fontWeight: '800',
-    color: '#056B38',
+    color: '#2C8691',
     marginRight: 8,
   },
   errorText: {
@@ -760,7 +760,7 @@ const styles = StyleSheet.create({
     borderBottomColor: '#F1F5F9',
   },
   dropdownItemActive: {
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#F2FAFB',
   },
   dropdownItemText: {
     fontSize: 14,
@@ -768,7 +768,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   dropdownItemTextActive: {
-    color: '#056B38',
+    color: '#2C8691',
     fontWeight: '700',
   },
   datePickerBtn: {
@@ -804,9 +804,9 @@ const styles = StyleSheet.create({
   screenshotUploadDashed: {
     borderWidth: 2,
     borderStyle: 'dashed',
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
     borderRadius: 16,
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#F2FAFB',
     paddingVertical: 22,
     paddingHorizontal: 16,
     alignItems: 'center',
@@ -816,7 +816,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 8,
@@ -824,7 +824,7 @@ const styles = StyleSheet.create({
   uploadPrimaryText: {
     fontSize: 13.5,
     fontWeight: '700',
-    color: '#056B38',
+    color: '#2C8691',
     marginBottom: 2,
   },
   uploadSubText: {
@@ -857,7 +857,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingVertical: 8,
     borderRadius: 10,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
   },
   screenshotRemoveBtn: {
     backgroundColor: '#FEE2E2',
@@ -865,7 +865,7 @@ const styles = StyleSheet.create({
   screenshotActionBtnText: {
     fontSize: 12.5,
     fontWeight: '700',
-    color: '#056B38',
+    color: '#2C8691',
   },
   giftToggleRow: {
     flexDirection: 'row',
@@ -891,9 +891,9 @@ const styles = StyleSheet.create({
   infoPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#F2FAFB',
     borderWidth: 1,
-    borderColor: '#BBF7D0',
+    borderColor: '#abd7dc',
     borderRadius: 12,
     paddingVertical: 10,
     paddingHorizontal: 12,
@@ -903,11 +903,11 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 12,
     fontWeight: '600',
-    color: '#15803D',
+    color: '#2C8691',
     lineHeight: 16,
   },
   saveBtn: {
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 16,
     height: 52,
     flexDirection: 'row',
@@ -915,7 +915,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     ...Platform.select({
       ios: {
-        shadowColor: '#056B38',
+        shadowColor: '#5dbbc6',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.3,
         shadowRadius: 8,

@@ -126,7 +126,7 @@ export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
         <View style={styles.brandCenter}>
           <View style={styles.brandLogoCircle}>
             <Text style={styles.brandRupeeText}>₹</Text>
-            <Ionicons name="leaf" size={10} color="#4ADE80" style={styles.brandLeafIcon} />
+            <Ionicons name="leaf" size={10} color="#abd7dc" style={styles.brandLeafIcon} />
           </View>
           <View style={styles.brandTextCol}>
             <Text style={styles.brandTitleText}>DhanaMitra</Text>
@@ -170,7 +170,7 @@ export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
 
           <View style={styles.heroBadgesRow}>
             <View style={styles.roleBadge}>
-              <Ionicons name="shield-checkmark" size={13} color="#056B38" style={{ marginRight: 4 }} />
+              <Ionicons name="shield-checkmark" size={13} color="#2C8691" style={{ marginRight: 4 }} />
               <Text style={styles.roleBadgeText}>{user?.role || 'MEMBER'}</Text>
             </View>
 
@@ -190,7 +190,7 @@ export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
           >
             <View style={styles.userIdLeft}>
               <View style={styles.userIdIconBox}>
-                <Ionicons name="finger-print" size={18} color="#056B38" />
+                <Ionicons name="finger-print" size={18} color="#2C8691" />
               </View>
               <View>
                 <Text style={styles.userIdLabel}>User ID</Text>
@@ -202,9 +202,9 @@ export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
               <Ionicons
                 name={copiedId ? 'checkmark-circle' : 'copy-outline'}
                 size={14}
-                color={copiedId ? '#15803D' : '#056B38'}
+                color={copiedId ? '#2C8691' : '#2C8691'}
               />
-              <Text style={[styles.copyBtnText, copiedId && { color: '#15803D' }]}>
+              <Text style={[styles.copyBtnText, copiedId && { color: '#2C8691' }]}>
                 {copiedId ? 'Copied' : 'Copy'}
               </Text>
             </View>
@@ -217,7 +217,7 @@ export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
         <View style={styles.sectionCard}>
           <View style={styles.cardHeader}>
             <View style={styles.cardHeaderIconBox}>
-              <Ionicons name="person" size={16} color="#056B38" />
+              <Ionicons name="person" size={16} color="#2C8691" />
             </View>
             <Text style={styles.cardHeaderTitle}>Personal Information</Text>
           </View>
@@ -235,8 +235,8 @@ export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
 
           {/* Phone Number */}
           <View style={styles.infoRow}>
-            <View style={[styles.infoIconBox, { backgroundColor: '#ECFDF5' }]}>
-              <Ionicons name="call-outline" size={18} color="#056B38" />
+            <View style={[styles.infoIconBox, { backgroundColor: '#E6F4F6' }]}>
+              <Ionicons name="call-outline" size={18} color="#2C8691" />
             </View>
             <View style={styles.infoContent}>
               <Text style={styles.infoLabel}>Phone Number</Text>
@@ -246,8 +246,8 @@ export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
 
           {/* Status */}
           <View style={styles.infoRow}>
-            <View style={[styles.infoIconBox, { backgroundColor: '#F0FDF4' }]}>
-              <Ionicons name="shield-checkmark-outline" size={18} color="#16A34A" />
+            <View style={[styles.infoIconBox, { backgroundColor: '#F2FAFB' }]}>
+              <Ionicons name="shield-checkmark-outline" size={18} color="#2C8691" />
             </View>
             <View style={styles.infoContent}>
               <Text style={styles.infoLabel}>Account Status</Text>
@@ -274,7 +274,7 @@ export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
         <View style={styles.sectionCard}>
           <View style={styles.cardHeader}>
             <View style={styles.cardHeaderIconBox}>
-              <Ionicons name="settings-sharp" size={16} color="#056B38" />
+              <Ionicons name="settings-sharp" size={16} color="#2C8691" />
             </View>
             <Text style={styles.cardHeaderTitle}>Account & Settings</Text>
           </View>
@@ -285,8 +285,8 @@ export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
             onPress={() => navigation.navigate('EditProfile')}
             activeOpacity={0.7}
           >
-            <View style={[styles.actionIconBox, { backgroundColor: '#ECFDF5' }]}>
-              <Ionicons name="pencil" size={18} color="#056B38" />
+            <View style={[styles.actionIconBox, { backgroundColor: '#E6F4F6' }]}>
+              <Ionicons name="pencil" size={18} color="#2C8691" />
             </View>
             <View style={styles.actionContent}>
               <Text style={styles.actionTitle}>Edit Profile</Text>
@@ -379,10 +379,10 @@ export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
   },
   topAppBar: {
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     paddingHorizontal: 16,
     paddingVertical: 12,
     flexDirection: 'row',
@@ -413,7 +413,7 @@ const styles = StyleSheet.create({
     height: 34,
     borderRadius: 17,
     borderWidth: 1.5,
-    borderColor: '#4ADE80',
+    borderColor: '#abd7dc',
     backgroundColor: 'rgba(255, 255, 255, 0.1)',
     justifyContent: 'center',
     alignItems: 'center',
@@ -446,13 +446,13 @@ const styles = StyleSheet.create({
   },
   scrollView: {
     flex: 1,
-    backgroundColor: '#F8FAF8',
+    backgroundColor: '#F8FAFC',
   },
   scrollContent: {
     paddingBottom: 40,
   },
   heroSection: {
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     paddingTop: 12,
     paddingBottom: 28,
     paddingHorizontal: 20,
@@ -487,13 +487,13 @@ const styles = StyleSheet.create({
   roleBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#ECFDF5',
+    backgroundColor: '#E6F4F6',
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 12,
   },
   roleBadgeText: {
-    color: '#056B38',
+    color: '#2C8691',
     fontSize: 11,
     fontWeight: '700',
     letterSpacing: 0.5,
@@ -506,7 +506,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   statusBadgeActive: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
   },
   statusBadgeInactive: {
     backgroundColor: '#FEE2E2',
@@ -518,7 +518,7 @@ const styles = StyleSheet.create({
     marginRight: 5,
   },
   statusDotActive: {
-    backgroundColor: '#16A34A',
+    backgroundColor: '#5dbbc6',
   },
   statusDotInactive: {
     backgroundColor: '#DC2626',
@@ -529,7 +529,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   statusTextActive: {
-    color: '#15803D',
+    color: '#2C8691',
   },
   statusTextInactive: {
     color: '#DC2626',
@@ -559,7 +559,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#ECFDF5',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
@@ -588,7 +588,7 @@ const styles = StyleSheet.create({
   },
   copyBtnText: {
     fontSize: 12,
-    color: '#056B38',
+    color: '#2C8691',
     fontWeight: '700',
   },
   sectionCard: {
@@ -617,7 +617,7 @@ const styles = StyleSheet.create({
     width: 26,
     height: 26,
     borderRadius: 13,
-    backgroundColor: '#ECFDF5',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 8,
@@ -659,7 +659,7 @@ const styles = StyleSheet.create({
   activePillSmall: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 10,
@@ -668,7 +668,7 @@ const styles = StyleSheet.create({
   },
   activePillText: {
     fontSize: 11,
-    color: '#15803D',
+    color: '#2C8691',
     fontWeight: '700',
   },
   actionItem: {
@@ -737,7 +737,7 @@ const styles = StyleSheet.create({
   footerBrand: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#056B38',
+    color: '#2C8691',
   },
   footerVersion: {
     fontSize: 11,

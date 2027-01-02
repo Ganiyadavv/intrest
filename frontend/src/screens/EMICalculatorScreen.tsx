@@ -120,11 +120,6 @@ export const EMICalculatorScreen: React.FC<Props> = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.safeContainer} edges={['top', 'left', 'right']}>
       <StatusBar style="light" />
-      <ImageBackground
-        source={require('../../assets/compound-bg.jpg')}
-        style={styles.bgImage}
-        resizeMode="cover"
-      >
         {/* 1. TOP APP BAR */}
         <View style={styles.topAppBar}>
           <TouchableOpacity
@@ -139,7 +134,7 @@ export const EMICalculatorScreen: React.FC<Props> = ({ navigation }) => {
           <View style={styles.brandCenter}>
             <View style={styles.brandLogoCircle}>
               <Text style={styles.brandRupeeText}>₹</Text>
-              <Ionicons name="leaf" size={10} color="#16A34A" style={styles.brandLeafIcon} />
+              <Ionicons name="leaf" size={10} color="#5dbbc6" style={styles.brandLeafIcon} />
             </View>
             <View style={styles.brandTextCol}>
               <Text style={styles.brandTitleText}>DhanaMitra</Text>
@@ -193,7 +188,7 @@ export const EMICalculatorScreen: React.FC<Props> = ({ navigation }) => {
 
                 {/* Calculator icon badge */}
                 <View style={styles.calcBadge}>
-                  <Ionicons name="calculator" size={22} color="#056B38" />
+                  <Ionicons name="calculator" size={22} color="#2C8691" />
                 </View>
               </View>
             </View>
@@ -272,7 +267,7 @@ export const EMICalculatorScreen: React.FC<Props> = ({ navigation }) => {
                   <Ionicons
                     name="calendar-outline"
                     size={18}
-                    color="#056B38"
+                    color="#2C8691"
                     style={styles.inputIconLeft}
                   />
                   <TextInput
@@ -303,7 +298,7 @@ export const EMICalculatorScreen: React.FC<Props> = ({ navigation }) => {
                   <Ionicons
                     name="calendar-outline"
                     size={18}
-                    color="#056B38"
+                    color="#2C8691"
                     style={styles.inputIconLeft}
                   />
                   <TextInput
@@ -341,7 +336,7 @@ export const EMICalculatorScreen: React.FC<Props> = ({ navigation }) => {
               {/* Header */}
               <View style={styles.previewHeader}>
                 <View style={styles.previewIconCircle}>
-                  <Ionicons name="stats-chart" size={18} color="#056B38" />
+                  <Ionicons name="stats-chart" size={18} color="#2C8691" />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.previewTitle}>Your EMI Preview</Text>
@@ -354,7 +349,7 @@ export const EMICalculatorScreen: React.FC<Props> = ({ navigation }) => {
                 <View style={styles.heroEmiHeader}>
                   <Text style={styles.heroEmiLabel}>MONTHLY EMI</Text>
                   <View style={styles.heroEmiBadge}>
-                    <Ionicons name="calendar-outline" size={12} color="#056B38" style={{ marginRight: 4 }} />
+                    <Ionicons name="calendar-outline" size={12} color="#2C8691" style={{ marginRight: 4 }} />
                     <Text style={styles.heroEmiBadgeText}>Per month</Text>
                   </View>
                 </View>
@@ -379,7 +374,7 @@ export const EMICalculatorScreen: React.FC<Props> = ({ navigation }) => {
                 {/* Total Repayment Card */}
                 <View style={styles.breakdownCard}>
                   <View style={styles.breakdownCardHeader}>
-                    <Ionicons name="cash-outline" size={14} color="#056B38" style={{ marginRight: 5 }} />
+                    <Ionicons name="cash-outline" size={14} color="#2C8691" style={{ marginRight: 5 }} />
                     <Text style={styles.breakdownLabel}>Total Repayment</Text>
                   </View>
                   <Text style={styles.breakdownValue}>{formatCurrency(result.totalRepayment)}</Text>
@@ -395,7 +390,7 @@ export const EMICalculatorScreen: React.FC<Props> = ({ navigation }) => {
                 </View>
                 <View style={styles.ratioLabelsRow}>
                   <View style={styles.ratioLegendItem}>
-                    <View style={[styles.legendDot, { backgroundColor: '#056B38' }]} />
+                    <View style={[styles.legendDot, { backgroundColor: '#5dbbc6' }]} />
                     <Text style={styles.legendText}>Principal: {principalRatio}%</Text>
                   </View>
                   <View style={styles.ratioLegendItem}>
@@ -409,7 +404,7 @@ export const EMICalculatorScreen: React.FC<Props> = ({ navigation }) => {
               <View style={styles.previewFooterRow}>
                 <View style={styles.tenureFooterLeft}>
                   <View style={styles.tenureFooterIconBox}>
-                    <Ionicons name="calendar" size={16} color="#056B38" />
+                    <Ionicons name="calendar" size={16} color="#2C8691" />
                   </View>
                   <View>
                     <Text style={styles.tenureFooterLabel}>Total Tenure</Text>
@@ -420,7 +415,7 @@ export const EMICalculatorScreen: React.FC<Props> = ({ navigation }) => {
                 </View>
 
                 <View style={styles.ratioBadge}>
-                  <Ionicons name="shield-checkmark" size={14} color="#056B38" style={{ marginRight: 4 }} />
+                  <Ionicons name="shield-checkmark" size={14} color="#2C8691" style={{ marginRight: 4 }} />
                   <Text style={styles.ratioBadgeText}>Verified</Text>
                 </View>
               </View>
@@ -443,7 +438,6 @@ export const EMICalculatorScreen: React.FC<Props> = ({ navigation }) => {
           </View>
           </ScrollView>
         </KeyboardAvoidingView>
-      </ImageBackground>
     </SafeAreaView>
   );
 };
@@ -451,15 +445,10 @@ export const EMICalculatorScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   safeContainer: {
     flex: 1,
-    backgroundColor: '#0A4224',
-  },
-  bgImage: {
-    flex: 1,
-    width: '100%',
-    height: '100%',
+    backgroundColor: '#5dbbc6',
   },
   topAppBar: {
-    backgroundColor: '#0A4224',
+    backgroundColor: '#5dbbc6',
     paddingHorizontal: 16,
     paddingVertical: 12,
     flexDirection: 'row',
@@ -485,7 +474,7 @@ const styles = StyleSheet.create({
     height: 34,
     borderRadius: 17,
     borderWidth: 1.5,
-    borderColor: '#CBE0CB',
+    borderColor: '#abd7dc',
     backgroundColor: '#FFFFFF',
     justifyContent: 'center',
     alignItems: 'center',
@@ -507,7 +496,7 @@ const styles = StyleSheet.create({
     }),
   },
   brandRupeeText: {
-    color: '#064E29',
+    color: '#2C8691',
     fontSize: 17,
     fontWeight: '800',
   },
@@ -533,7 +522,7 @@ const styles = StyleSheet.create({
   },
   scrollView: {
     flex: 1,
-    backgroundColor: 'transparent',
+    backgroundColor: '#F8FAFC',
   },
   scrollContent: {
     paddingBottom: 36,
@@ -601,7 +590,7 @@ const styles = StyleSheet.create({
     width: 12,
     height: 18,
     borderRadius: 9,
-    backgroundColor: '#4ADE80',
+    backgroundColor: '#abd7dc',
     transform: [{ rotate: '55deg' }],
     opacity: 0.8,
   },
@@ -611,7 +600,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderRadius: 6,
     borderWidth: 1.5,
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
     padding: 4,
     alignItems: 'center',
     justifyContent: 'center',
@@ -624,7 +613,7 @@ const styles = StyleSheet.create({
   clipboardClip: {
     width: 14,
     height: 4,
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 2,
     position: 'absolute',
     top: -3,
@@ -657,7 +646,7 @@ const styles = StyleSheet.create({
     width: 26,
     height: 26,
     borderRadius: 13,
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderWidth: 2,
     borderColor: '#FFFFFF',
     justifyContent: 'center',
@@ -682,7 +671,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: '#FFFFFF',
     borderWidth: 1.5,
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#000',
@@ -733,13 +722,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   inputBoxFocused: {
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
   },
   inputPrefixBadge: {
     width: 32,
     height: 32,
     borderRadius: 8,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
@@ -747,7 +736,7 @@ const styles = StyleSheet.create({
   inputPrefixBadgeText: {
     fontSize: 15,
     fontWeight: '800',
-    color: '#056B38',
+    color: '#2C8691',
   },
   inputIconLeft: {
     marginRight: 10,
@@ -777,7 +766,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   calculateBtn: {
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 16,
     height: 52,
     flexDirection: 'row',
@@ -786,7 +775,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
     ...Platform.select({
       ios: {
-        shadowColor: '#056B38',
+        shadowColor: '#5dbbc6',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.25,
         shadowRadius: 8,
@@ -795,7 +784,7 @@ const styles = StyleSheet.create({
         elevation: 4,
       },
       web: {
-        boxShadow: '0 4px 12px rgba(5, 107, 56, 0.25)',
+        boxShadow: '0 4px 12px rgba(93, 187, 198, 0.25)',
       },
     }),
   },
@@ -836,7 +825,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 10,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
@@ -853,10 +842,10 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   heroEmiBox: {
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#F2FAFB',
     borderRadius: 16,
     borderWidth: 1.5,
-    borderColor: '#DCFCE7',
+    borderColor: '#E6F4F6',
     padding: 16,
     alignItems: 'center',
     marginBottom: 14,
@@ -871,32 +860,32 @@ const styles = StyleSheet.create({
   heroEmiLabel: {
     fontSize: 12,
     fontWeight: '800',
-    color: '#15803D',
+    color: '#2C8691',
     letterSpacing: 0.5,
   },
   heroEmiBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
   },
   heroEmiBadgeText: {
     fontSize: 11,
-    color: '#056B38',
+    color: '#2C8691',
     fontWeight: '700',
   },
   heroEmiAmount: {
     fontSize: 28,
     fontWeight: '900',
-    color: '#056B38',
+    color: '#2C8691',
     marginVertical: 4,
     letterSpacing: -0.5,
   },
   heroEmiSub: {
     fontSize: 12,
-    color: '#166534',
+    color: '#2C8691',
     fontWeight: '600',
   },
   breakdownRow: {
@@ -951,7 +940,7 @@ const styles = StyleSheet.create({
   },
   ratioBarPrincipal: {
     height: '100%',
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
   },
   ratioBarInterest: {
     height: '100%',
@@ -1011,17 +1000,17 @@ const styles = StyleSheet.create({
   ratioBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     borderRadius: 8,
     paddingVertical: 6,
     paddingHorizontal: 10,
     borderWidth: 1,
-    borderColor: '#BBF7D0',
+    borderColor: '#abd7dc',
   },
   ratioBadgeText: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#056B38',
+    color: '#2C8691',
   },
   disclaimerCard: {
     flexDirection: 'row',

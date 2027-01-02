@@ -32,7 +32,7 @@ interface Props {
 const AVATAR_COLORS = [
   { bg: '#FEF3C7', text: '#B45309' }, // Warm amber
   { bg: '#DBEAFE', text: '#1D4ED8' }, // Soft blue
-  { bg: '#DCFCE7', text: '#15803D' }, // Soft green
+  { bg: '#E6F4F6', text: '#2C8691' }, // Soft aqua
   { bg: '#FCE7F3', text: '#BE185D' }, // Soft pink
   { bg: '#EDE9FE', text: '#6D28D9' }, // Soft purple
   { bg: '#CCFBF1', text: '#0F766E' }, // Soft teal
@@ -107,12 +107,12 @@ export const LenderRecordsScreen: React.FC<Props> = ({ navigation }) => {
 
     if (status === 'ACCEPTED') {
       label = t('common.accepted');
-      bg = '#DCFCE7';
-      color = '#16A34A';
+      bg = '#E6F4F6';
+      color = '#2C8691';
     } else if (status === 'COMPLETED') {
       label = t('common.completed');
-      bg = '#DCFCE7';
-      color = '#15803D';
+      bg = '#E6F4F6';
+      color = '#2C8691';
     } else if (status === 'REJECTED') {
       label = t('common.rejected');
       bg = '#FEE2E2';
@@ -230,7 +230,7 @@ export const LenderRecordsScreen: React.FC<Props> = ({ navigation }) => {
             <Ionicons
               name="funnel-outline"
               size={18}
-              color={showFilterPills || statusFilter !== 'ALL' ? '#056B38' : '#64748B'}
+              color={showFilterPills || statusFilter !== 'ALL' ? '#2C8691' : '#64748B'}
             />
           </TouchableOpacity>
         </View>
@@ -315,7 +315,7 @@ export const LenderRecordsScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   safeContainer: {
     flex: 1,
-    backgroundColor: '#044E28',
+    backgroundColor: '#5dbbc6',
   },
   topHeader: {
     flexDirection: 'row',
@@ -324,7 +324,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 8,
     paddingBottom: 14,
-    backgroundColor: '#044E28',
+    backgroundColor: '#5dbbc6',
   },
   backButton: {
     width: 40,
@@ -357,7 +357,7 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     flex: 1,
-    backgroundColor: '#F8FAF8',
+    backgroundColor: '#F8FAFC',
     paddingHorizontal: 16,
     paddingTop: 16,
   },
@@ -410,8 +410,8 @@ const styles = StyleSheet.create({
     }),
   },
   filterButtonActive: {
-    borderColor: '#056B38',
-    backgroundColor: '#F0FDF4',
+    borderColor: '#5dbbc6',
+    backgroundColor: '#F2FAFB',
   },
   filterPillsRow: {
     flexDirection: 'row',
@@ -427,8 +427,8 @@ const styles = StyleSheet.create({
     borderColor: '#E2E8F0',
   },
   filterPillActive: {
-    backgroundColor: '#056B38',
-    borderColor: '#056B38',
+    backgroundColor: '#5dbbc6',
+    borderColor: '#5dbbc6',
   },
   filterPillText: {
     fontSize: 12,
@@ -555,7 +555,7 @@ const styles = StyleSheet.create({
     borderTopColor: '#F1F5F9',
   },
   addLenderBtn: {
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 16,
     paddingVertical: 14,
     flexDirection: 'row',
@@ -563,7 +563,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     ...Platform.select({
       ios: {
-        shadowColor: '#056B38',
+        shadowColor: '#5dbbc6',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.2,
         shadowRadius: 6,
@@ -572,7 +572,7 @@ const styles = StyleSheet.create({
         elevation: 4,
       },
       web: {
-        boxShadow: '0 4px 12px rgba(5, 107, 56, 0.25)',
+        boxShadow: '0 4px 12px rgba(93, 187, 198, 0.25)',
       },
     }),
   },

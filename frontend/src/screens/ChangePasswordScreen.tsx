@@ -104,7 +104,7 @@ export const ChangePasswordScreen: React.FC<Props> = ({ navigation }) => {
           {/* Security Banner Card */}
           <View style={styles.bannerCard}>
             <View style={styles.bannerIconBox}>
-              <Ionicons name="shield-checkmark" size={24} color="#056B38" />
+              <Ionicons name="shield-checkmark" size={24} color="#2C8691" />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.bannerTitle}>Account Security</Text>
@@ -121,7 +121,7 @@ export const ChangePasswordScreen: React.FC<Props> = ({ navigation }) => {
           <View style={styles.formCard}>
             <View style={styles.cardHeader}>
               <View style={styles.cardHeaderIconBox}>
-                <Ionicons name="lock-closed" size={16} color="#056B38" />
+                <Ionicons name="lock-closed" size={16} color="#2C8691" />
               </View>
               <Text style={styles.cardHeaderTitle}>Update Password</Text>
             </View>
@@ -167,10 +167,10 @@ export const ChangePasswordScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
   },
   topAppBar: {
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     paddingHorizontal: 16,
     paddingVertical: 12,
     flexDirection: 'row',
@@ -197,21 +197,21 @@ const styles = StyleSheet.create({
   },
   scrollView: {
     flex: 1,
-    backgroundColor: '#F8FAF8',
+    backgroundColor: '#F8FAFC',
   },
   scrollContent: {
     padding: 16,
     paddingBottom: 40,
   },
   bannerCard: {
-    backgroundColor: '#ECFDF5',
+    backgroundColor: '#E6F4F6',
     borderRadius: 16,
     padding: 16,
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: '#A7F3D0',
+    borderColor: '#abd7dc',
   },
   bannerIconBox: {
     width: 44,
@@ -225,12 +225,12 @@ const styles = StyleSheet.create({
   bannerTitle: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#056B38',
+    color: '#2C8691',
     marginBottom: 2,
   },
   bannerSubtext: {
     fontSize: 12,
-    color: '#15803D',
+    color: '#2C8691',
     lineHeight: 16,
   },
   formCard: {
@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
     width: 26,
     height: 26,
     borderRadius: 13,
-    backgroundColor: '#ECFDF5',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 8,
@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
   },
   updateButton: {
     marginTop: 20,
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 12,
     paddingVertical: 14,
   },

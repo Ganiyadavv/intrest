@@ -270,11 +270,6 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
   return (
     <SafeAreaView style={styles.safeContainer} edges={['top', 'left', 'right']}>
       <StatusBar style="light" />
-      <ImageBackground
-        source={require('../../assets/calculator-bg.jpg')}
-        style={styles.bgImage}
-        resizeMode="cover"
-      >
         {/* 1. TOP APP BAR */}
         <View style={styles.topAppBar}>
           <TouchableOpacity
@@ -289,7 +284,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
           <View style={styles.brandCenter}>
             <View style={styles.brandLogoCircle}>
               <Text style={styles.brandRupeeText}>₹</Text>
-              <Ionicons name="leaf" size={10} color="#16A34A" style={styles.brandLeafIcon} />
+              <Ionicons name="leaf" size={10} color="#5dbbc6" style={styles.brandLeafIcon} />
             </View>
             <View style={styles.brandTextCol}>
               <Text style={styles.brandTitleText}>DhanaMitra</Text>
@@ -336,7 +331,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
 
                 {/* Calculator icon badge */}
                 <View style={styles.calcGraphicBadge}>
-                  <Ionicons name="calculator" size={22} color="#056B38" />
+                  <Ionicons name="calculator" size={22} color="#2C8691" />
                 </View>
 
                 {/* Rupee Coin Badge */}
@@ -391,7 +386,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                 ]}
               >
                 <View style={styles.inputPrefixBadge}>
-                  <Ionicons name="calculator" size={16} color="#056B38" />
+                  <Ionicons name="calculator" size={16} color="#2C8691" />
                 </View>
                 <TextInput
                   style={[
@@ -432,7 +427,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                 ]}
               >
                 <View style={styles.inputPrefixBadge}>
-                  <Ionicons name="time-outline" size={16} color="#056B38" />
+                  <Ionicons name="time-outline" size={16} color="#2C8691" />
                 </View>
                 <TextInput
                   style={[
@@ -475,7 +470,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                   <Ionicons
                     name="time-outline"
                     size={16}
-                    color={calculationMode === 'DURATION' ? '#056B38' : '#64748B'}
+                    color={calculationMode === 'DURATION' ? '#2C8691' : '#64748B'}
                     style={{ marginRight: 6 }}
                   />
                   <Text
@@ -499,7 +494,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                   <Ionicons
                     name="calendar-outline"
                     size={16}
-                    color={calculationMode === 'DATES' ? '#056B38' : '#64748B'}
+                    color={calculationMode === 'DATES' ? '#2C8691' : '#64748B'}
                     style={{ marginRight: 6 }}
                   />
                   <Text
@@ -618,7 +613,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
 
                 {/* Duration Preview Pill */}
                 <View style={styles.durationPreviewPill}>
-                  <Ionicons name="time-outline" size={14} color="#056B38" />
+                  <Ionicons name="time-outline" size={14} color="#2C8691" />
                   <Text style={styles.durationPreviewText}>
                     {(parseInt(years, 10) || 0) === 0 &&
                       (parseInt(months, 10) || 0) === 0 &&
@@ -662,7 +657,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                         }
                       },
                       onFocus: (e: any) => {
-                        e.target.style.borderColor = '#056B38';
+                        e.target.style.borderColor = '#2C8691';
                         e.target.style.borderWidth = '1.5px';
                       },
                       onBlur: (e: any) => {
@@ -693,7 +688,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                         activeOpacity={0.7}
                       >
                         <Text style={styles.datePickerText}>{formattedGivenDate}</Text>
-                        <Ionicons name="calendar-outline" size={18} color="#056B38" />
+                        <Ionicons name="calendar-outline" size={18} color="#2C8691" />
                       </TouchableOpacity>
                       {showStartDatePicker && (
                         <DateTimePicker
@@ -715,7 +710,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                   <View style={styles.labelRow}>
                     <Text style={styles.fieldLabel}>Calculate To Date (End Date)</Text>
                     <View style={styles.editablePill}>
-                      <Ionicons name="calendar" size={11} color="#056B38" />
+                      <Ionicons name="calendar" size={11} color="#2C8691" />
                       <Text style={styles.editablePillText}>Select End Date</Text>
                     </View>
                   </View>
@@ -730,7 +725,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                         }
                       },
                       onFocus: (e: any) => {
-                        e.target.style.borderColor = '#056B38';
+                        e.target.style.borderColor = '#2C8691';
                         e.target.style.borderWidth = '1.5px';
                       },
                       onBlur: (e: any) => {
@@ -761,7 +756,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                         activeOpacity={0.7}
                       >
                         <Text style={styles.datePickerText}>{formattedEndDate}</Text>
-                        <Ionicons name="calendar-outline" size={18} color="#056B38" />
+                        <Ionicons name="calendar-outline" size={18} color="#2C8691" />
                       </TouchableOpacity>
                       {showEndDatePicker && (
                         <DateTimePicker
@@ -781,7 +776,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                 {/* Calculated Duration Display Card */}
                 <View style={styles.durationCard}>
                   <View style={styles.durationIconCircle}>
-                    <Ionicons name="time-outline" size={18} color="#056B38" />
+                    <Ionicons name="time-outline" size={18} color="#2C8691" />
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.durationLabel}>Calculated Duration</Text>
@@ -810,7 +805,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
               {/* Header */}
               <View style={styles.resultHeader}>
                 <View style={styles.resultIconCircle}>
-                  <Ionicons name="trending-up" size={18} color="#056B38" />
+                  <Ionicons name="trending-up" size={18} color="#2C8691" />
                 </View>
                 <Text style={styles.resultTitle}>Simple Interest Result</Text>
               </View>
@@ -824,7 +819,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                     {formatCurrency(result.principal)}
                   </Text>
                   <View style={styles.statBadge}>
-                    <Ionicons name="person-outline" size={11} color="#056B38" style={{ marginRight: 3 }} />
+                    <Ionicons name="person-outline" size={11} color="#2C8691" style={{ marginRight: 3 }} />
                     <Text style={styles.statBadgeText}>Principal</Text>
                   </View>
                 </View>
@@ -838,7 +833,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                     {formatCurrency(result.totalInterest)}
                   </Text>
                   <View style={styles.statBadge}>
-                    <Ionicons name="trending-up" size={11} color="#056B38" style={{ marginRight: 3 }} />
+                    <Ionicons name="trending-up" size={11} color="#2C8691" style={{ marginRight: 3 }} />
                     <Text style={styles.statBadgeText}>Earned</Text>
                   </View>
                 </View>
@@ -852,7 +847,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                     {formatCurrency(result.totalAmount)}
                   </Text>
                   <View style={styles.statBadge}>
-                    <Ionicons name="wallet-outline" size={11} color="#056B38" style={{ marginRight: 3 }} />
+                    <Ionicons name="wallet-outline" size={11} color="#2C8691" style={{ marginRight: 3 }} />
                     <Text style={styles.statBadgeText}>Maturity</Text>
                   </View>
                 </View>
@@ -863,7 +858,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                 {/* Chip 1: Interest Rate */}
                 <View style={styles.detailChip}>
                   <View style={styles.detailChipIconBox}>
-                    <Ionicons name="information-circle-outline" size={14} color="#056B38" />
+                    <Ionicons name="information-circle-outline" size={14} color="#2C8691" />
                   </View>
                   <View>
                     <Text style={styles.detailChipLabel}>Interest Rate</Text>
@@ -874,7 +869,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
                 {/* Chip 2: Time Period */}
                 <View style={styles.detailChip}>
                   <View style={styles.detailChipIconBox}>
-                    <Ionicons name="time-outline" size={14} color="#056B38" />
+                    <Ionicons name="time-outline" size={14} color="#2C8691" />
                   </View>
                   <View>
                     <Text style={styles.detailChipLabel}>Time Period</Text>
@@ -897,7 +892,7 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
 
           {/* 5. FORMULA NOTE CARD (Matching Pic 1 bottom green pill card) */}
           <View style={styles.formulaCard}>
-            <Ionicons name="information-circle" size={18} color="#056B38" style={{ marginRight: 8 }} />
+            <Ionicons name="information-circle" size={18} color="#2C8691" style={{ marginRight: 8 }} />
             <Text style={styles.formulaText}>
               Simple Interest Formula:{' '}
               <Text style={styles.formulaMath}>SI = (P × R × T) / 100</Text>
@@ -905,7 +900,6 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
           </View>
           </ScrollView>
         </KeyboardAvoidingView>
-      </ImageBackground>
     </SafeAreaView>
   );
 };
@@ -913,15 +907,10 @@ export const InterestCalculatorScreen: React.FC<Props> = ({ navigation, route })
 const styles = StyleSheet.create({
   safeContainer: {
     flex: 1,
-    backgroundColor: '#0A4224',
-  },
-  bgImage: {
-    flex: 1,
-    width: '100%',
-    height: '100%',
+    backgroundColor: '#5dbbc6',
   },
   topAppBar: {
-    backgroundColor: '#0A4224',
+    backgroundColor: '#5dbbc6',
     paddingHorizontal: 16,
     paddingVertical: 12,
     flexDirection: 'row',
@@ -947,7 +936,7 @@ const styles = StyleSheet.create({
     height: 34,
     borderRadius: 17,
     borderWidth: 1.5,
-    borderColor: '#CBE0CB',
+    borderColor: '#abd7dc',
     backgroundColor: '#FFFFFF',
     justifyContent: 'center',
     alignItems: 'center',
@@ -969,7 +958,7 @@ const styles = StyleSheet.create({
     }),
   },
   brandRupeeText: {
-    color: '#064E29',
+    color: '#2C8691',
     fontSize: 17,
     fontWeight: '800',
   },
@@ -995,7 +984,7 @@ const styles = StyleSheet.create({
   },
   scrollView: {
     flex: 1,
-    backgroundColor: 'transparent',
+    backgroundColor: '#F8FAFC',
   },
   scrollContent: {
     paddingBottom: 36,
@@ -1063,7 +1052,7 @@ const styles = StyleSheet.create({
     width: 12,
     height: 18,
     borderRadius: 9,
-    backgroundColor: '#4ADE80',
+    backgroundColor: '#abd7dc',
     transform: [{ rotate: '50deg' }],
     opacity: 0.8,
   },
@@ -1073,7 +1062,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderRadius: 6,
     borderWidth: 1.5,
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
     padding: 4,
     alignItems: 'center',
     justifyContent: 'center',
@@ -1086,7 +1075,7 @@ const styles = StyleSheet.create({
   clipboardClip: {
     width: 14,
     height: 4,
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 2,
     position: 'absolute',
     top: -3,
@@ -1121,7 +1110,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: '#FFFFFF',
     borderWidth: 1.5,
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#000',
@@ -1137,7 +1126,7 @@ const styles = StyleSheet.create({
     width: 24,
     height: 24,
     borderRadius: 12,
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderWidth: 1.5,
     borderColor: '#FFFFFF',
     justifyContent: 'center',
@@ -1169,14 +1158,14 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
   },
   personBannerAvatarText: {
     fontSize: 15,
     fontWeight: '800',
-    color: '#15803D',
+    color: '#2C8691',
   },
   personBannerTitle: {
     fontSize: 15,
@@ -1264,14 +1253,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 6,
   },
   editablePillText: {
     fontSize: 11,
-    color: '#15803D',
+    color: '#2C8691',
     fontWeight: '700',
   },
   inputBox: {
@@ -1285,7 +1274,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   inputBoxFocused: {
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
   },
   inputBoxReadOnly: {
     backgroundColor: '#F8FAFC',
@@ -1316,7 +1305,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 8,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
@@ -1383,7 +1372,7 @@ const styles = StyleSheet.create({
     color: '#64748B',
   },
   modeSwitchTabTextActive: {
-    color: '#056B38',
+    color: '#2C8691',
     fontWeight: '800',
   },
   durationInputRow: {
@@ -1412,7 +1401,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
   },
   durationBoxFocused: {
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
     backgroundColor: '#FFFFFF',
   },
   durationTextInput: {
@@ -1435,9 +1424,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#F2FAFB',
     borderWidth: 1,
-    borderColor: '#DCFCE7',
+    borderColor: '#E6F4F6',
     borderRadius: 20,
     paddingVertical: 6,
     paddingHorizontal: 12,
@@ -1447,14 +1436,14 @@ const styles = StyleSheet.create({
   durationPreviewText: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#15803D',
+    color: '#2C8691',
   },
   durationCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#F2FAFB',
     borderWidth: 1,
-    borderColor: '#DCFCE7',
+    borderColor: '#E6F4F6',
     borderRadius: 14,
     padding: 12,
     marginBottom: 16,
@@ -1464,23 +1453,23 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
   },
   durationLabel: {
     fontSize: 11,
-    color: '#166534',
+    color: '#2C8691',
     fontWeight: '600',
   },
   durationValue: {
     fontSize: 14,
     fontWeight: '800',
-    color: '#14532D',
+    color: '#1E5F67',
     marginTop: 2,
   },
   calculateBtn: {
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 16,
     height: 52,
     flexDirection: 'row',
@@ -1489,7 +1478,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
     ...Platform.select({
       ios: {
-        shadowColor: '#056B38',
+        shadowColor: '#5dbbc6',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.25,
         shadowRadius: 8,
@@ -1498,7 +1487,7 @@ const styles = StyleSheet.create({
         elevation: 4,
       },
       web: {
-        boxShadow: '0 4px 12px rgba(5, 107, 56, 0.25)',
+        boxShadow: '0 4px 12px rgba(93, 187, 198, 0.25)',
       },
     }),
   },
@@ -1539,7 +1528,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 10,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
@@ -1547,7 +1536,7 @@ const styles = StyleSheet.create({
   resultTitle: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#056B38',
+    color: '#2C8691',
   },
   statsRow: {
     flexDirection: 'row',
@@ -1577,7 +1566,7 @@ const styles = StyleSheet.create({
   statValueGreen: {
     fontSize: 15,
     fontWeight: '800',
-    color: '#056B38',
+    color: '#2C8691',
     marginBottom: 4,
   },
   statBadge: {
@@ -1614,7 +1603,7 @@ const styles = StyleSheet.create({
     width: 26,
     height: 26,
     borderRadius: 6,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -1649,15 +1638,15 @@ const styles = StyleSheet.create({
   monthlyInterestValue: {
     fontSize: 13,
     fontWeight: '800',
-    color: '#056B38',
+    color: '#2C8691',
   },
   formulaCard: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(240, 253, 244, 0.92)',
+    backgroundColor: 'rgba(242, 250, 251, 0.94)',
     borderWidth: 1,
-    borderColor: '#BBF7D0',
+    borderColor: '#abd7dc',
     borderRadius: 14,
     paddingVertical: 12,
     paddingHorizontal: 16,
@@ -1667,11 +1656,11 @@ const styles = StyleSheet.create({
   },
   formulaText: {
     fontSize: 12,
-    color: '#166534',
+    color: '#2C8691',
     fontWeight: '600',
   },
   formulaMath: {
     fontWeight: '800',
-    color: '#056B38',
+    color: '#2C8691',
   },
 });

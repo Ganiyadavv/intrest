@@ -275,11 +275,11 @@ export const EditProfileScreen: React.FC<Props> = ({ navigation }) => {
                 showCameraBadge={true}
                 onEdit={pickImage}
                 borderWidth={3.5}
-                borderColor="#056B38"
+                borderColor="#5dbbc6"
               />
             </TouchableOpacity>
             <TouchableOpacity style={styles.changePhotoBtn} onPress={pickImage} activeOpacity={0.8}>
-              <Ionicons name="camera" size={15} color="#056B38" style={{ marginRight: 6 }} />
+              <Ionicons name="camera" size={15} color="#2C8691" style={{ marginRight: 6 }} />
               <Text style={styles.changePhotoText}>Change Profile Photo</Text>
             </TouchableOpacity>
           </View>
@@ -291,7 +291,7 @@ export const EditProfileScreen: React.FC<Props> = ({ navigation }) => {
           <View style={styles.formCard}>
             <View style={styles.cardHeader}>
               <View style={styles.cardHeaderIconBox}>
-                <Ionicons name="person" size={16} color="#056B38" />
+                <Ionicons name="person" size={16} color="#2C8691" />
               </View>
               <Text style={styles.cardHeaderTitle}>Personal Details</Text>
             </View>
@@ -315,7 +315,7 @@ export const EditProfileScreen: React.FC<Props> = ({ navigation }) => {
 
             <View style={[styles.cardHeader, { marginTop: 14 }]}>
               <View style={styles.cardHeaderIconBox}>
-                <Ionicons name="location" size={16} color="#056B38" />
+                <Ionicons name="location" size={16} color="#2C8691" />
               </View>
               <Text style={styles.cardHeaderTitle}>Address Information</Text>
             </View>
@@ -372,10 +372,10 @@ export const EditProfileScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
   },
   topAppBar: {
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     paddingHorizontal: 16,
     paddingVertical: 12,
     flexDirection: 'row',
@@ -402,7 +402,7 @@ const styles = StyleSheet.create({
   },
   scrollView: {
     flex: 1,
-    backgroundColor: '#F8FAF8',
+    backgroundColor: '#F8FAFC',
   },
   scrollContent: {
     padding: 16,
@@ -428,16 +428,16 @@ const styles = StyleSheet.create({
   changePhotoBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#ECFDF5',
+    backgroundColor: '#E6F4F6',
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: '#A7F3D0',
+    borderColor: '#abd7dc',
   },
   changePhotoText: {
     fontSize: 13,
-    color: '#056B38',
+    color: '#2C8691',
     fontWeight: '700',
   },
   formCard: {
@@ -464,7 +464,7 @@ const styles = StyleSheet.create({
     width: 26,
     height: 26,
     borderRadius: 13,
-    backgroundColor: '#ECFDF5',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 8,
@@ -479,7 +479,7 @@ const styles = StyleSheet.create({
   },
   updateButton: {
     marginTop: 20,
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 12,
     paddingVertical: 14,
   },

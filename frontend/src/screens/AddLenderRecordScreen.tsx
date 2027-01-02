@@ -413,7 +413,7 @@ export const AddLenderRecordScreen: React.FC<Props> = ({ navigation }) => {
                   <Image source={{ uri: paymentScreenshot }} style={styles.screenshotFullImage} />
                   <View style={styles.screenshotBtnRow}>
                     <TouchableOpacity style={styles.screenshotActionBtn} onPress={pickImage} activeOpacity={0.7}>
-                      <Ionicons name="camera-outline" size={16} color="#056B38" style={{ marginRight: 4 }} />
+                      <Ionicons name="camera-outline" size={16} color="#2C8691" style={{ marginRight: 4 }} />
                       <Text style={styles.screenshotActionBtnText}>Change Screenshot</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
@@ -429,7 +429,7 @@ export const AddLenderRecordScreen: React.FC<Props> = ({ navigation }) => {
               ) : (
                 <TouchableOpacity style={styles.screenshotUploadDashed} onPress={pickImage} activeOpacity={0.7}>
                   <View style={styles.uploadIconBadge}>
-                    <Ionicons name="receipt-outline" size={24} color="#056B38" />
+                    <Ionicons name="receipt-outline" size={24} color="#2C8691" />
                   </View>
                   <Text style={styles.uploadPrimaryText}>Upload Payment Screenshot</Text>
                   <Text style={styles.uploadSubText}>PNG, JPG or JPEG from your gallery</Text>
@@ -584,7 +584,7 @@ export const AddLenderRecordScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   safeContainer: {
     flex: 1,
-    backgroundColor: '#044E28',
+    backgroundColor: '#5dbbc6',
   },
   topHeader: {
     flexDirection: 'row',
@@ -593,7 +593,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 8,
     paddingBottom: 14,
-    backgroundColor: '#044E28',
+    backgroundColor: '#5dbbc6',
   },
   backButton: {
     width: 40,
@@ -614,7 +614,7 @@ const styles = StyleSheet.create({
   },
   scrollView: {
     flex: 1,
-    backgroundColor: '#F8FAF8',
+    backgroundColor: '#F8FAFC',
   },
   scrollContent: {
     paddingHorizontal: 20,
@@ -665,7 +665,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
   },
   inputBoxFocused: {
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
     borderWidth: 1.5,
   },
   inputBoxError: {
@@ -745,7 +745,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 8,
@@ -753,7 +753,7 @@ const styles = StyleSheet.create({
   uploadPrimaryText: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#056B38',
+    color: '#2C8691',
     marginBottom: 2,
   },
   uploadSubText: {
@@ -788,13 +788,13 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#DCFCE7',
-    backgroundColor: '#F0FDF4',
+    borderColor: '#E6F4F6',
+    backgroundColor: '#F2FAFB',
   },
   screenshotActionBtnText: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#056B38',
+    color: '#2C8691',
   },
   screenshotRemoveBtn: {
     borderColor: '#FEE2E2',
@@ -825,7 +825,7 @@ const styles = StyleSheet.create({
     paddingBottom: 14,
   },
   saveBtn: {
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 16,
     height: 52,
     justifyContent: 'center',
@@ -833,7 +833,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
     ...Platform.select({
       ios: {
-        shadowColor: '#056B38',
+        shadowColor: '#5dbbc6',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.25,
         shadowRadius: 8,
@@ -842,7 +842,7 @@ const styles = StyleSheet.create({
         elevation: 4,
       },
       web: {
-        boxShadow: '0 4px 12px rgba(5, 107, 56, 0.25)',
+        boxShadow: '0 4px 12px rgba(93, 187, 198, 0.25)',
       },
     }),
   },

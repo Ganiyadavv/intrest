@@ -134,11 +134,6 @@ export const RateCalculatorScreen: React.FC<Props> = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.safeContainer} edges={['top', 'left', 'right']}>
       <StatusBar style="light" />
-      <ImageBackground
-        source={require('../../assets/compound-bg.jpg')}
-        style={styles.bgImage}
-        resizeMode="cover"
-      >
         {/* 1. TOP APP BAR */}
         <View style={styles.topAppBar}>
           <TouchableOpacity
@@ -153,7 +148,7 @@ export const RateCalculatorScreen: React.FC<Props> = ({ navigation }) => {
           <View style={styles.brandCenter}>
             <View style={styles.brandLogoCircle}>
               <Text style={styles.brandRupeeText}>₹</Text>
-              <Ionicons name="leaf" size={10} color="#16A34A" style={styles.brandLeafIcon} />
+              <Ionicons name="leaf" size={10} color="#5dbbc6" style={styles.brandLeafIcon} />
             </View>
             <View style={styles.brandTextCol}>
               <Text style={styles.brandTitleText}>DhanaMitra</Text>
@@ -192,7 +187,7 @@ export const RateCalculatorScreen: React.FC<Props> = ({ navigation }) => {
 
                 {/* Calculator icon badge */}
                 <View style={styles.calcGraphicBadge}>
-                  <Ionicons name="calculator" size={26} color="#056B38" />
+                  <Ionicons name="calculator" size={26} color="#2C8691" />
                 </View>
 
                 {/* % Coin Badge */}
@@ -371,7 +366,7 @@ export const RateCalculatorScreen: React.FC<Props> = ({ navigation }) => {
 
               {/* Duration Preview Badge */}
               <View style={styles.durationPreviewPill}>
-                <Ionicons name="time-outline" size={14} color="#056B38" />
+                <Ionicons name="time-outline" size={14} color="#2C8691" />
                 <Text style={styles.durationPreviewText}>
                   {(parseInt(years, 10) || 0) === 0 &&
                   (parseInt(months, 10) || 0) === 0 &&
@@ -399,7 +394,7 @@ export const RateCalculatorScreen: React.FC<Props> = ({ navigation }) => {
               {/* Header */}
               <View style={styles.resultHeader}>
                 <View style={styles.resultIconCircle}>
-                  <Ionicons name="trending-up" size={18} color="#056B38" />
+                  <Ionicons name="trending-up" size={18} color="#2C8691" />
                 </View>
                 <Text style={styles.resultTitle}>Rate Calculation Result</Text>
               </View>
@@ -428,7 +423,7 @@ export const RateCalculatorScreen: React.FC<Props> = ({ navigation }) => {
                 {/* Total Amount Card */}
                 <View style={styles.miniStatCard}>
                   <View style={styles.miniStatIconBox}>
-                    <Ionicons name="wallet-outline" size={16} color="#056B38" />
+                    <Ionicons name="wallet-outline" size={16} color="#2C8691" />
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.miniStatLabel}>Total Amount</Text>
@@ -475,7 +470,6 @@ export const RateCalculatorScreen: React.FC<Props> = ({ navigation }) => {
           )}
           </ScrollView>
         </KeyboardAvoidingView>
-      </ImageBackground>
     </SafeAreaView>
   );
 };
@@ -483,15 +477,10 @@ export const RateCalculatorScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   safeContainer: {
     flex: 1,
-    backgroundColor: '#0A4224',
-  },
-  bgImage: {
-    flex: 1,
-    width: '100%',
-    height: '100%',
+    backgroundColor: '#5dbbc6',
   },
   topAppBar: {
-    backgroundColor: '#0A4224',
+    backgroundColor: '#5dbbc6',
     paddingHorizontal: 16,
     paddingVertical: 12,
     flexDirection: 'row',
@@ -517,7 +506,7 @@ const styles = StyleSheet.create({
     height: 34,
     borderRadius: 17,
     borderWidth: 1.5,
-    borderColor: '#CBE0CB',
+    borderColor: '#abd7dc',
     backgroundColor: '#FFFFFF',
     justifyContent: 'center',
     alignItems: 'center',
@@ -539,7 +528,7 @@ const styles = StyleSheet.create({
     }),
   },
   brandRupeeText: {
-    color: '#064E29',
+    color: '#2C8691',
     fontSize: 17,
     fontWeight: '800',
   },
@@ -565,7 +554,7 @@ const styles = StyleSheet.create({
   },
   scrollView: {
     flex: 1,
-    backgroundColor: 'transparent',
+    backgroundColor: '#F8FAFC',
   },
   scrollContent: {
     paddingBottom: 36,
@@ -633,7 +622,7 @@ const styles = StyleSheet.create({
     width: 12,
     height: 18,
     borderRadius: 9,
-    backgroundColor: '#4ADE80',
+    backgroundColor: '#abd7dc',
     transform: [{ rotate: '50deg' }],
     opacity: 0.8,
   },
@@ -643,7 +632,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderRadius: 10,
     borderWidth: 1.5,
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#000',
@@ -659,7 +648,7 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderWidth: 2,
     borderColor: '#FFFFFF',
     justifyContent: 'center',
@@ -682,7 +671,7 @@ const styles = StyleSheet.create({
     width: 24,
     height: 24,
     borderRadius: 12,
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderWidth: 1.5,
     borderColor: '#FFFFFF',
     justifyContent: 'center',
@@ -740,13 +729,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   inputBoxFocused: {
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
   },
   inputPrefixBadge: {
     width: 32,
     height: 32,
     borderRadius: 8,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
@@ -754,7 +743,7 @@ const styles = StyleSheet.create({
   inputPrefixBadgeText: {
     fontSize: 15,
     fontWeight: '800',
-    color: '#056B38',
+    color: '#2C8691',
   },
   textInput: {
     flex: 1,
@@ -795,7 +784,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
   },
   durationBoxFocused: {
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
     backgroundColor: '#FFFFFF',
   },
   durationTextInput: {
@@ -818,9 +807,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#F2FAFB',
     borderWidth: 1,
-    borderColor: '#DCFCE7',
+    borderColor: '#E6F4F6',
     borderRadius: 20,
     paddingVertical: 6,
     paddingHorizontal: 12,
@@ -830,10 +819,10 @@ const styles = StyleSheet.create({
   durationPreviewText: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#15803D',
+    color: '#2C8691',
   },
   calculateBtn: {
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 16,
     height: 52,
     flexDirection: 'row',
@@ -842,7 +831,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
     ...Platform.select({
       ios: {
-        shadowColor: '#056B38',
+        shadowColor: '#5dbbc6',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.25,
         shadowRadius: 8,
@@ -851,7 +840,7 @@ const styles = StyleSheet.create({
         elevation: 4,
       },
       web: {
-        boxShadow: '0 4px 12px rgba(5, 107, 56, 0.25)',
+        boxShadow: '0 4px 12px rgba(93, 187, 198, 0.25)',
       },
     }),
   },
@@ -892,7 +881,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 10,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
@@ -900,13 +889,13 @@ const styles = StyleSheet.create({
   resultTitle: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#056B38',
+    color: '#2C8691',
   },
   rateHighlightBox: {
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#F2FAFB',
     borderRadius: 16,
     borderWidth: 1.5,
-    borderColor: '#DCFCE7',
+    borderColor: '#E6F4F6',
     padding: 16,
     alignItems: 'center',
     marginBottom: 14,
@@ -914,18 +903,18 @@ const styles = StyleSheet.create({
   rateHighlightLabel: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#15803D',
+    color: '#2C8691',
     letterSpacing: 0.5,
   },
   rateHighlightValue: {
     fontSize: 34,
     fontWeight: '900',
-    color: '#056B38',
+    color: '#2C8691',
     marginVertical: 4,
     letterSpacing: -0.5,
   },
   ratePill: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 8,
@@ -934,7 +923,7 @@ const styles = StyleSheet.create({
   ratePillText: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#15803D',
+    color: '#2C8691',
   },
   rateExplanation: {
     fontSize: 12,
@@ -964,7 +953,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 8,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
   },

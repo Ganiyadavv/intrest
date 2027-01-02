@@ -117,7 +117,7 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
       <StatusBar style="light" />
 
       <ImageBackground
-        source={require('../../assets/public-home-bg.jpg')}
+        source={require('../../assets/login-teal-bg.jpg')}
         style={styles.bgImage}
         resizeMode="cover"
       >
@@ -323,7 +323,7 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0F6037',
+    backgroundColor: '#5dbbc6',
   },
   bgImage: {
     flex: 1,
@@ -406,10 +406,10 @@ const styles = StyleSheet.create({
     }),
   },
   inputWrapperFocused: {
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
     ...Platform.select({
       web: {
-        boxShadow: '0 0 0 3px rgba(5, 107, 56, 0.12)',
+        boxShadow: '0 0 0 3px rgba(93, 187, 198, 0.22)',
       },
     }),
   },
@@ -440,8 +440,8 @@ const styles = StyleSheet.create({
     marginRight: 10,
   },
   checkboxBoxChecked: {
-    backgroundColor: '#056B38',
-    borderColor: '#056B38',
+    backgroundColor: '#5dbbc6',
+    borderColor: '#5dbbc6',
   },
   checkboxText: {
     fontSize: 13,
@@ -449,19 +449,19 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   termsHighlight: {
-    color: '#056B38',
+    color: '#2C8691',
     fontWeight: '700',
   },
   signUpBtn: {
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 16,
     height: 52,
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 8,
-    shadowColor: '#056B38',
+    shadowColor: '#5dbbc6',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.25,
+    shadowOpacity: 0.28,
     shadowRadius: 8,
     elevation: 4,
   },
@@ -476,7 +476,7 @@ const styles = StyleSheet.create({
   },
   takingLongerHint: {
     textAlign: 'center',
-    color: '#056B38',
+    color: '#2C8691',
     fontSize: 13,
     fontWeight: '500',
     marginTop: 8,
@@ -494,6 +494,6 @@ const styles = StyleSheet.create({
   signInLink: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#056B38',
+    color: '#2C8691',
   },
 });

@@ -171,11 +171,6 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.safeContainer} edges={['top', 'left', 'right']}>
       <StatusBar style="light" />
-      <ImageBackground
-        source={require('../../assets/compound-bg.jpg')}
-        style={styles.bgImage}
-        resizeMode="cover"
-      >
         {/* 1. TOP APP BAR */}
         <View style={styles.topAppBar}>
           <TouchableOpacity
@@ -190,7 +185,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
           <View style={styles.brandCenter}>
             <View style={styles.brandLogoCircle}>
               <Text style={styles.brandRupeeText}>₹</Text>
-              <Ionicons name="leaf" size={10} color="#16A34A" style={styles.brandLeafIcon} />
+              <Ionicons name="leaf" size={10} color="#5dbbc6" style={styles.brandLeafIcon} />
             </View>
             <View style={styles.brandTextCol}>
               <Text style={styles.brandTitleText}>DhanaMitra</Text>
@@ -235,7 +230,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
                   <Ionicons
                     name="arrow-up"
                     size={20}
-                    color="#056B38"
+                    color="#2C8691"
                     style={styles.chartArrowIcon}
                   />
                 </View>
@@ -270,7 +265,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
                 ]}
               >
                 <View style={styles.inputPrefixBadge}>
-                  <Ionicons name="calculator" size={16} color="#056B38" />
+                  <Ionicons name="calculator" size={16} color="#2C8691" />
                 </View>
                 <TextInput
                   style={[
@@ -298,7 +293,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
                 ]}
               >
                 <View style={styles.inputPrefixBadge}>
-                  <Ionicons name="time-outline" size={16} color="#056B38" />
+                  <Ionicons name="time-outline" size={16} color="#2C8691" />
                 </View>
                 <TextInput
                   style={[
@@ -419,7 +414,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
 
               {/* Duration Preview Pill */}
               <View style={styles.durationPreviewPill}>
-                <Ionicons name="time-outline" size={14} color="#056B38" />
+                <Ionicons name="time-outline" size={14} color="#2C8691" />
                 <Text style={styles.durationPreviewText}>
                   {(parseInt(years, 10) || 0) === 0 &&
                   (parseInt(months, 10) || 0) === 0 &&
@@ -487,7 +482,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
               {/* Header */}
               <View style={styles.resultHeader}>
                 <View style={styles.resultIconCircle}>
-                  <Ionicons name="trending-up" size={18} color="#056B38" />
+                  <Ionicons name="trending-up" size={18} color="#2C8691" />
                 </View>
                 <Text style={styles.resultTitle}>Compound Interest Result</Text>
               </View>
@@ -501,7 +496,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
                     {formatCurrency(result.principal)}
                   </Text>
                   <View style={styles.statBadge}>
-                    <Ionicons name="person-outline" size={11} color="#056B38" style={{ marginRight: 3 }} />
+                    <Ionicons name="person-outline" size={11} color="#2C8691" style={{ marginRight: 3 }} />
                     <Text style={styles.statBadgeText}>Invested</Text>
                   </View>
                 </View>
@@ -515,7 +510,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
                     {formatCurrency(result.compoundInterest)}
                   </Text>
                   <View style={styles.statBadge}>
-                    <Ionicons name="trending-up" size={11} color="#056B38" style={{ marginRight: 3 }} />
+                    <Ionicons name="trending-up" size={11} color="#2C8691" style={{ marginRight: 3 }} />
                     <Text style={styles.statBadgeText}>Earned</Text>
                   </View>
                 </View>
@@ -529,7 +524,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
                     {formatCurrency(result.totalAmount)}
                   </Text>
                   <View style={styles.statBadge}>
-                    <Ionicons name="wallet-outline" size={11} color="#056B38" style={{ marginRight: 3 }} />
+                    <Ionicons name="wallet-outline" size={11} color="#2C8691" style={{ marginRight: 3 }} />
                     <Text style={styles.statBadgeText}>Maturity</Text>
                   </View>
                 </View>
@@ -540,7 +535,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
                 {/* Chip 1: Interest Rate */}
                 <View style={styles.detailChip}>
                   <View style={styles.detailChipIconBox}>
-                    <Ionicons name="information-circle-outline" size={14} color="#056B38" />
+                    <Ionicons name="information-circle-outline" size={14} color="#2C8691" />
                   </View>
                   <View>
                     <Text style={styles.detailChipLabel}>Interest Rate</Text>
@@ -551,7 +546,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
                 {/* Chip 2: Time Period */}
                 <View style={styles.detailChip}>
                   <View style={styles.detailChipIconBox}>
-                    <Ionicons name="time-outline" size={14} color="#056B38" />
+                    <Ionicons name="time-outline" size={14} color="#2C8691" />
                   </View>
                   <View>
                     <Text style={styles.detailChipLabel}>Time Period</Text>
@@ -564,7 +559,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
                 {/* Chip 3: Frequency */}
                 <View style={styles.detailChip}>
                   <View style={styles.detailChipIconBox}>
-                    <Ionicons name="analytics-outline" size={14} color="#056B38" />
+                    <Ionicons name="analytics-outline" size={14} color="#2C8691" />
                   </View>
                   <View>
                     <Text style={styles.detailChipLabel}>Frequency</Text>
@@ -579,7 +574,7 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
 
           {/* 5. FORMULA NOTE CARD (Matching Pic 2 bottom green pill card) */}
           <View style={styles.formulaCard}>
-            <Ionicons name="information-circle" size={18} color="#056B38" style={{ marginRight: 8 }} />
+            <Ionicons name="information-circle" size={18} color="#2C8691" style={{ marginRight: 8 }} />
             <Text style={styles.formulaText}>
               Compound Interest Formula:{' '}
               <Text style={styles.formulaMath}>A = P (1 + R/n)^nt</Text>
@@ -587,7 +582,6 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
           </View>
           </ScrollView>
         </KeyboardAvoidingView>
-      </ImageBackground>
     </SafeAreaView>
   );
 };
@@ -595,15 +589,10 @@ export const CompoundInterestScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   safeContainer: {
     flex: 1,
-    backgroundColor: '#0A4224',
-  },
-  bgImage: {
-    flex: 1,
-    width: '100%',
-    height: '100%',
+    backgroundColor: '#5dbbc6',
   },
   topAppBar: {
-    backgroundColor: '#0A4224',
+    backgroundColor: '#5dbbc6',
     paddingHorizontal: 16,
     paddingVertical: 12,
     flexDirection: 'row',
@@ -629,7 +618,7 @@ const styles = StyleSheet.create({
     height: 34,
     borderRadius: 17,
     borderWidth: 1.5,
-    borderColor: '#CBE0CB',
+    borderColor: '#abd7dc',
     backgroundColor: '#FFFFFF',
     justifyContent: 'center',
     alignItems: 'center',
@@ -651,7 +640,7 @@ const styles = StyleSheet.create({
     }),
   },
   brandRupeeText: {
-    color: '#064E29',
+    color: '#2C8691',
     fontSize: 17,
     fontWeight: '800',
   },
@@ -677,7 +666,7 @@ const styles = StyleSheet.create({
   },
   scrollView: {
     flex: 1,
-    backgroundColor: 'transparent',
+    backgroundColor: '#F8FAFC',
   },
   scrollContent: {
     paddingBottom: 36,
@@ -745,7 +734,7 @@ const styles = StyleSheet.create({
     width: 12,
     height: 18,
     borderRadius: 9,
-    backgroundColor: '#4ADE80',
+    backgroundColor: '#abd7dc',
     transform: [{ rotate: '50deg' }],
     opacity: 0.8,
   },
@@ -759,7 +748,7 @@ const styles = StyleSheet.create({
   },
   chartBar: {
     width: 6,
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 2,
   },
   chartArrowIcon: {
@@ -788,7 +777,7 @@ const styles = StyleSheet.create({
     width: 22,
     height: 6,
     borderRadius: 3,
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderWidth: 1,
     borderColor: '#FFFFFF',
     marginBottom: -2,
@@ -808,7 +797,7 @@ const styles = StyleSheet.create({
     width: 26,
     height: 26,
     borderRadius: 13,
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderWidth: 2,
     borderColor: '#FFFFFF',
     justifyContent: 'center',
@@ -872,13 +861,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   inputBoxFocused: {
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
   },
   inputPrefixBadge: {
     width: 32,
     height: 32,
     borderRadius: 8,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
@@ -922,7 +911,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
   },
   durationBoxFocused: {
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
     backgroundColor: '#FFFFFF',
   },
   durationTextInput: {
@@ -945,9 +934,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#F2FAFB',
     borderWidth: 1,
-    borderColor: '#DCFCE7',
+    borderColor: '#E6F4F6',
     borderRadius: 20,
     paddingVertical: 6,
     paddingHorizontal: 12,
@@ -957,7 +946,7 @@ const styles = StyleSheet.create({
   durationPreviewText: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#15803D',
+    color: '#2C8691',
   },
   frequencyScroll: {
     paddingVertical: 2,
@@ -972,8 +961,8 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   freqButtonActive: {
-    backgroundColor: '#056B38',
-    borderColor: '#056B38',
+    backgroundColor: '#5dbbc6',
+    borderColor: '#5dbbc6',
   },
   freqButtonText: {
     color: '#64748B',
@@ -986,12 +975,12 @@ const styles = StyleSheet.create({
   frequencyDescText: {
     marginTop: 6,
     fontSize: 12,
-    color: '#056B38',
+    color: '#2C8691',
     fontWeight: '600',
     marginLeft: 2,
   },
   calculateBtn: {
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 16,
     height: 52,
     flexDirection: 'row',
@@ -1000,7 +989,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
     ...Platform.select({
       ios: {
-        shadowColor: '#056B38',
+        shadowColor: '#5dbbc6',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.25,
         shadowRadius: 8,
@@ -1009,7 +998,7 @@ const styles = StyleSheet.create({
         elevation: 4,
       },
       web: {
-        boxShadow: '0 4px 12px rgba(5, 107, 56, 0.25)',
+        boxShadow: '0 4px 12px rgba(93, 187, 198, 0.25)',
       },
     }),
   },
@@ -1050,7 +1039,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 10,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
@@ -1058,7 +1047,7 @@ const styles = StyleSheet.create({
   resultTitle: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#056B38',
+    color: '#2C8691',
   },
   statsRow: {
     flexDirection: 'row',
@@ -1088,7 +1077,7 @@ const styles = StyleSheet.create({
   statValueGreen: {
     fontSize: 15,
     fontWeight: '800',
-    color: '#056B38',
+    color: '#2C8691',
     marginBottom: 4,
   },
   statBadge: {
@@ -1125,7 +1114,7 @@ const styles = StyleSheet.create({
     width: 26,
     height: 26,
     borderRadius: 6,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E6F4F6',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -1144,9 +1133,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(240, 253, 244, 0.92)',
+    backgroundColor: 'rgba(242, 250, 251, 0.94)',
     borderWidth: 1,
-    borderColor: '#BBF7D0',
+    borderColor: '#abd7dc',
     borderRadius: 14,
     paddingVertical: 12,
     paddingHorizontal: 16,
@@ -1156,11 +1145,11 @@ const styles = StyleSheet.create({
   },
   formulaText: {
     fontSize: 12,
-    color: '#166534',
+    color: '#2C8691',
     fontWeight: '600',
   },
   formulaMath: {
     fontWeight: '800',
-    color: '#056B38',
+    color: '#2C8691',
   },
 });

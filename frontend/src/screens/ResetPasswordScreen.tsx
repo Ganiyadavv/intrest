@@ -9,6 +9,7 @@ import {
   TouchableOpacity,
   Pressable,
   TextInput,
+  ImageBackground,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -122,6 +123,11 @@ export const ResetPasswordScreen: React.FC<Props> = ({ navigation, route }) => {
   return (
     <SafeAreaView style={styles.safeContainer} edges={['top', 'left', 'right']}>
       <StatusBar style="light" />
+      <ImageBackground
+        source={require('../../assets/login-teal-bg.jpg')}
+        style={styles.bgImage}
+        resizeMode="cover"
+      >
       {/* 1. TOP APP BAR */}
       <View style={styles.topAppBar}>
         <TouchableOpacity
@@ -135,7 +141,7 @@ export const ResetPasswordScreen: React.FC<Props> = ({ navigation, route }) => {
         <View style={styles.brandCenter}>
           <View style={styles.brandLogoCircle}>
             <Text style={styles.brandRupeeText}>₹</Text>
-            <Ionicons name="leaf" size={10} color="#4ADE80" style={styles.brandLeafIcon} />
+            <Ionicons name="leaf" size={10} color="#abd7dc" style={styles.brandLeafIcon} />
           </View>
           <View style={styles.brandTextCol}>
             <Text style={styles.brandTitleText}>DhanaMitra</Text>
@@ -159,7 +165,7 @@ export const ResetPasswordScreen: React.FC<Props> = ({ navigation, route }) => {
           {/* 2. ICON & TITLE HEADER */}
           <View style={styles.headerBox}>
             <View style={styles.keyIconCircle}>
-              <Ionicons name="lock-closed" size={28} color="#056B38" />
+              <Ionicons name="lock-closed" size={28} color="#2C8691" />
             </View>
             <Text style={styles.titleText}>Reset Password</Text>
             <Text style={styles.subtitleText}>
@@ -173,7 +179,7 @@ export const ResetPasswordScreen: React.FC<Props> = ({ navigation, route }) => {
           {/* SUCCESS BANNER */}
           {!!successMsg && (
             <View style={styles.successCard}>
-              <Ionicons name="checkmark-circle" size={40} color="#16A34A" style={{ marginBottom: 12 }} />
+              <Ionicons name="checkmark-circle" size={40} color="#5dbbc6" style={{ marginBottom: 12 }} />
               <Text style={styles.successTitle}>Password Updated!</Text>
               <Text style={styles.successText}>{successMsg}</Text>
               <TouchableOpacity
@@ -201,7 +207,7 @@ export const ResetPasswordScreen: React.FC<Props> = ({ navigation, route }) => {
                 <Ionicons
                   name="shield-outline"
                   size={20}
-                  color={focusedField === 'otp' ? '#056B38' : '#94A3B8'}
+                  color={focusedField === 'otp' ? '#2C8691' : '#94A3B8'}
                   style={styles.inputIcon}
                 />
                 <TextInput
@@ -236,7 +242,7 @@ export const ResetPasswordScreen: React.FC<Props> = ({ navigation, route }) => {
                 <Ionicons
                   name="lock-closed-outline"
                   size={20}
-                  color={focusedField === 'newPassword' ? '#056B38' : '#94A3B8'}
+                  color={focusedField === 'newPassword' ? '#2C8691' : '#94A3B8'}
                   style={styles.inputIcon}
                 />
                 <TextInput
@@ -277,7 +283,7 @@ export const ResetPasswordScreen: React.FC<Props> = ({ navigation, route }) => {
                 <Ionicons
                   name="lock-closed-outline"
                   size={20}
-                  color={focusedField === 'confirmPassword' ? '#056B38' : '#94A3B8'}
+                  color={focusedField === 'confirmPassword' ? '#2C8691' : '#94A3B8'}
                   style={styles.inputIcon}
                 />
                 <TextInput
@@ -353,12 +359,13 @@ export const ResetPasswordScreen: React.FC<Props> = ({ navigation, route }) => {
               onPress={() => navigation.navigate('Login')}
               activeOpacity={0.7}
             >
-              <Ionicons name="arrow-back" size={16} color="#056B38" style={{ marginRight: 6 }} />
+              <Ionicons name="arrow-back" size={16} color="#2C8691" style={{ marginRight: 6 }} />
               <Text style={styles.backToLoginText}>Back to Login</Text>
             </TouchableOpacity>
           )}
         </ScrollView>
       </KeyboardAvoidingView>
+      </ImageBackground>
     </SafeAreaView>
   );
 };
@@ -366,10 +373,15 @@ export const ResetPasswordScreen: React.FC<Props> = ({ navigation, route }) => {
 const styles = StyleSheet.create({
   safeContainer: {
     flex: 1,
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
+  },
+  bgImage: {
+    flex: 1,
+    width: '100%',
+    height: '100%',
   },
   topAppBar: {
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     paddingHorizontal: 16,
     paddingVertical: 12,
     flexDirection: 'row',
@@ -397,7 +409,7 @@ const styles = StyleSheet.create({
     height: 34,
     borderRadius: 17,
     borderWidth: 1.5,
-    borderColor: '#4ADE80',
+    borderColor: '#abd7dc',
     backgroundColor: 'rgba(255, 255, 255, 0.1)',
     justifyContent: 'center',
     alignItems: 'center',
@@ -433,7 +445,7 @@ const styles = StyleSheet.create({
   },
   scrollView: {
     flex: 1,
-    backgroundColor: '#F8FAF8',
+    backgroundColor: 'transparent',
   },
   scrollContent: {
     padding: 20,
@@ -449,13 +461,13 @@ const styles = StyleSheet.create({
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: '#ECFDF5',
+    backgroundColor: '#E6F4F6',
     borderWidth: 2,
-    borderColor: '#A7F3D0',
+    borderColor: '#abd7dc',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 16,
-    shadowColor: '#056B38',
+    shadowColor: '#5dbbc6',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -476,7 +488,7 @@ const styles = StyleSheet.create({
     maxWidth: 320,
   },
   maskedEmailText: {
-    color: '#056B38',
+    color: '#2C8691',
     fontWeight: '700',
   },
   formCard: {
@@ -515,10 +527,10 @@ const styles = StyleSheet.create({
     }),
   },
   inputWrapperFocused: {
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
     ...Platform.select({
       web: {
-        boxShadow: '0 0 0 3px rgba(5, 107, 56, 0.12)',
+        boxShadow: '0 0 0 3px rgba(93, 187, 198, 0.16)',
       },
     }),
   },
@@ -546,14 +558,14 @@ const styles = StyleSheet.create({
     padding: 6,
   },
   resetButton: {
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 12,
     paddingVertical: 14,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 8,
-    shadowColor: '#056B38',
+    shadowColor: '#5dbbc6',
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.2,
     shadowRadius: 5,
@@ -576,7 +588,7 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   resendText: {
-    color: '#056B38',
+    color: '#2C8691',
     fontSize: 13,
     fontWeight: '700',
   },
@@ -611,7 +623,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   goToLoginBtn: {
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 12,
     paddingVertical: 12,
     paddingHorizontal: 28,
@@ -630,6 +642,6 @@ const styles = StyleSheet.create({
   backToLoginText: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#056B38',
+    color: '#2C8691',
   },
 });

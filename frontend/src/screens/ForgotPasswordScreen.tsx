@@ -62,7 +62,7 @@ export const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
       <StatusBar style="light" />
 
       <ImageBackground
-        source={require('../../assets/public-home-bg.jpg')}
+        source={require('../../assets/login-teal-bg.jpg')}
         style={styles.bgImage}
         resizeMode="cover"
       >
@@ -91,7 +91,7 @@ export const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
             {/* BRAND & KEY ICON HEADER */}
             <View style={styles.headerBox}>
               <View style={styles.keyIconCircle}>
-                <Ionicons name="key" size={26} color="#056B38" />
+                <Ionicons name="key" size={26} color="#2C8691" />
               </View>
               <Text style={styles.titleText}>Forgot Password</Text>
               <Text style={styles.subtitleText}>
@@ -116,7 +116,7 @@ export const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
                   <Ionicons
                     name="mail-outline"
                     size={20}
-                    color={isEmailFocused ? '#056B38' : '#94A3B8'}
+                    color={isEmailFocused ? '#2C8691' : '#94A3B8'}
                     style={styles.inputIcon}
                   />
                   <TextInput
@@ -159,7 +159,7 @@ export const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
                 onPress={() => navigation.goBack()}
                 activeOpacity={0.7}
               >
-                <Ionicons name="arrow-back" size={16} color="#056B38" style={{ marginRight: 6 }} />
+                <Ionicons name="arrow-back" size={16} color="#2C8691" style={{ marginRight: 6 }} />
                 <Text style={styles.backToLoginText}>Back to Login</Text>
               </TouchableOpacity>
             </View>
@@ -173,7 +173,7 @@ export const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   safeContainer: {
     flex: 1,
-    backgroundColor: '#0F6037',
+    backgroundColor: '#5dbbc6',
   },
   bgImage: {
     flex: 1,
@@ -226,15 +226,15 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: '#DFF0E0',
+    backgroundColor: '#E6F4F6',
     borderWidth: 2,
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 16,
     ...Platform.select({
       ios: {
-        shadowColor: '#056B38',
+        shadowColor: '#5dbbc6',
         shadowOffset: { width: 0, height: 3 },
         shadowOpacity: 0.12,
         shadowRadius: 6,
@@ -243,7 +243,7 @@ const styles = StyleSheet.create({
         elevation: 3,
       },
       web: {
-        boxShadow: '0 3px 10px rgba(5, 107, 56, 0.12)',
+        boxShadow: '0 3px 10px rgba(93, 187, 198, 0.14)',
       },
     }),
   },
@@ -290,10 +290,10 @@ const styles = StyleSheet.create({
     }),
   },
   inputWrapperFocused: {
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
     ...Platform.select({
       web: {
-        boxShadow: '0 0 0 3px rgba(5, 107, 56, 0.12)',
+        boxShadow: '0 0 0 3px rgba(93, 187, 198, 0.16)',
       },
     }),
   },
@@ -314,14 +314,14 @@ const styles = StyleSheet.create({
     }),
   },
   sendButton: {
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 16,
     height: 52,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 6,
-    shadowColor: '#056B38',
+    shadowColor: '#5dbbc6',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.25,
     shadowRadius: 8,
@@ -346,6 +346,6 @@ const styles = StyleSheet.create({
   backToLoginText: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#056B38',
+    color: '#2C8691',
   },
 });

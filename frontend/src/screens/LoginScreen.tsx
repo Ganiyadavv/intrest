@@ -101,7 +101,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation, route }) => {
       <StatusBar style="light" />
 
       <ImageBackground
-        source={require('../../assets/public-home-bg.jpg')}
+        source={require('../../assets/login-teal-bg.jpg')}
         style={styles.bgImage}
         resizeMode="cover"
       >
@@ -131,7 +131,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation, route }) => {
               <View style={styles.logoCircle}>
                 <Text style={styles.rupeeSymbol}>₹</Text>
                 <View style={styles.leafIconContainer}>
-                  <Ionicons name="leaf" size={12} color="#056B38" />
+                  <Ionicons name="leaf" size={12} color="#5dbbc6" />
                 </View>
               </View>
               <View style={styles.brandTextGroup}>
@@ -261,7 +261,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation, route }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0F6037',
+    backgroundColor: '#5dbbc6',
   },
   bgImage: {
     flex: 1,
@@ -313,31 +313,31 @@ const styles = StyleSheet.create({
     height: 58,
     borderRadius: 29,
     borderWidth: 2,
-    borderColor: '#056B38',
-    backgroundColor: '#DFF0E0',
+    borderColor: '#5dbbc6',
+    backgroundColor: '#abd7dc',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 8,
     position: 'relative',
     ...Platform.select({
       ios: {
-        shadowColor: '#056B38',
+        shadowColor: '#5dbbc6',
         shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.12,
+        shadowOpacity: 0.18,
         shadowRadius: 6,
       },
       android: {
         elevation: 3,
       },
       web: {
-        boxShadow: '0 3px 10px rgba(5, 107, 56, 0.12)',
+        boxShadow: '0 3px 10px rgba(93, 187, 198, 0.2)',
       },
     }),
   },
   rupeeSymbol: {
     fontSize: 28,
     fontWeight: '800',
-    color: '#056B38',
+    color: '#2C8691',
   },
   leafIconContainer: {
     position: 'absolute',
@@ -350,14 +350,14 @@ const styles = StyleSheet.create({
   brandTitle: {
     fontSize: 24,
     fontWeight: '800',
-    color: '#0F472B',
+    color: '#1E6B75',
     letterSpacing: 0.3,
     textAlign: 'center',
   },
   brandSubtitle: {
     fontSize: 20,
     fontWeight: '700',
-    color: '#008744',
+    color: '#2C8691',
     marginTop: 1,
   },
   welcomeContainer: {
@@ -404,7 +404,7 @@ const styles = StyleSheet.create({
   forgotText: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#056B38',
+    color: '#2C8691',
   },
   inputWrapper: {
     flexDirection: 'row',
@@ -422,10 +422,10 @@ const styles = StyleSheet.create({
     }),
   },
   inputWrapperFocused: {
-    borderColor: '#056B38',
+    borderColor: '#5dbbc6',
     ...Platform.select({
       web: {
-        boxShadow: '0 0 0 3px rgba(5, 107, 56, 0.12)',
+        boxShadow: '0 0 0 3px rgba(93, 187, 198, 0.22)',
       },
     }),
   },
@@ -440,15 +440,15 @@ const styles = StyleSheet.create({
     marginLeft: 6,
   },
   signInBtn: {
-    backgroundColor: '#056B38',
+    backgroundColor: '#5dbbc6',
     borderRadius: 16,
     height: 52,
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 10,
-    shadowColor: '#056B38',
+    shadowColor: '#5dbbc6',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.25,
+    shadowOpacity: 0.28,
     shadowRadius: 8,
     elevation: 4,
   },
@@ -463,7 +463,7 @@ const styles = StyleSheet.create({
   },
   takingLongerHint: {
     textAlign: 'center',
-    color: '#056B38',
+    color: '#2C8691',
     fontSize: 13,
     fontWeight: '500',
     marginTop: 8,
@@ -481,6 +481,6 @@ const styles = StyleSheet.create({
   signUpText: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#056B38',
+    color: '#2C8691',
   },
 });
